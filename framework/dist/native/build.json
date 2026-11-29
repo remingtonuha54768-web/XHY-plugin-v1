@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "platform": "win32",
+  "arch": "x64",
+  "compiler": ".NET Framework csc 4.x",
+  "compilerSha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+  "sourceSha256": "d14458562c9d5382b668d0564c0b9d9fe29e458c8445840639bf083955ed501f",
+  "buildScriptSha256": "0ee14894ed43fb15e289bc766bcdc125bd224e3d9ea1b478badf34d07dfcf883",
+  "executableSha256": "b6a852986a3c7cf106e6fd3023e7cf149f38adafd070e519bdf70a79965ee9f5"
+}

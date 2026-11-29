@@ -1,4 +1,0 @@
-interface:
-  display_name: "按证书编号更新图片"
-  short_description: "按证书编号核对并更新证书图片或两类证件照，支持预览、回查和中断恢复"
-  default_prompt: "使用 $cert-image-update，按表格中的证书编号核对并更新指定协会和模板的图片，先明确图片所在位置。"

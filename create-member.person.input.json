@@ -1,9 +1,0 @@
-{
-  "type": "person",
-  "shId": "请替换目标协会ID",
-  "branchId": "0",
-  "username": "请替换个人姓名",
-  "mobile": "请替换11位手机号",
-  "jobId": "请替换当前会员等级ID",
-  "fields": {"user": {}, "member": {}}
-}

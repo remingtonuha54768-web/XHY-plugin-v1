@@ -1,6 +1,0 @@
-{
-  "documentRole": {"kind": "synthetic"},
-  "fields": [],
-  "candidates": [{"candidateId": "synthetic-1", "candidateType": "text", "valueText": "fixture"}],
-  "existingPlaceholders": []
-}

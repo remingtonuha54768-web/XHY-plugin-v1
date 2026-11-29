@@ -1,4 +1,0 @@
-interface:
-  display_name: "协会易后台工具"
-  short_description: "管理协会后台会话、业务任务与相册恢复，探查未知接口并维护接口契约"
-  default_prompt: "使用 $xiehuiyi-automatic，根据当前目标协会选择工具，完成业务操作或接口探查并核验结果。"

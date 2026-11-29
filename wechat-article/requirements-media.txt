@@ -1,4 +1,0 @@
--r requirements.txt
-# Optional legacy COS uploader and browser download recovery.
-cos-python-sdk-v5==1.9.44
-patchright==1.62.2

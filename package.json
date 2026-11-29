@@ -1,7 +1,6 @@
 {
   "name": "shanghuiyi-admin-tools",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
   "description": "协会易后台接口文档、Windows 本地鉴权与 DeepSeek Harness 原生域插件",
   "keywords": [
     "dsh",
@@ -26,52 +25,7 @@
     }
   },
   "engines": {
-    "node": ">=22.13"
-  },
-  "scripts": {
-    "test": "node scripts/run-tests.cjs",
-    "test:unit": "node scripts/run-tests.cjs --unit",
-    "test:browser": "node scripts/run-tests.cjs --browser",
-    "test:extra": "node scripts/run-tests.cjs --extra",
-    "manifest:source": "node scripts/generate-source-manifest.cjs",
-    "sign:check": "node sign.cjs --self-test",
-    "catalog:check": "node xhy.cjs catalog validate && node scripts/sync-admin-endpoint-catalog.cjs check",
-    "test:contracts": "node --test tests/contracts.test.cjs",
-    "test:album-run": "node --test tests/album-run.test.cjs",
-    "test:discovery": "node --test tests/api-discovery.test.cjs",
-    "test:member-fields": "node --test tests/member-fields.test.cjs",
-    "test:compatibility": "node --test tests/cli-compatibility.test.cjs tests/legacy-cli-freeze.test.cjs",
-    "test:retention": "node --test tests/retained-runtime.test.cjs",
-    "test:public": "node --test tests/cli-public.test.cjs tests/skills.test.cjs tests/distribution.test.cjs",
-    "test:impact": "node --test tests/impact.test.cjs",
-    "test:recovery": "node --test tests/recovery.test.cjs",
-    "dependencies:check": "node scripts/dependency-registry.cjs check",
-    "test:site": "node --test tests/site-read.test.cjs tests/site-plan.test.cjs tests/site-run.test.cjs tests/site-navigation.test.cjs tests/site-page-audit.test.cjs tests/site-style-dependency.test.cjs tests/site-svg.test.cjs tests/site-links.test.cjs tests/site-carousel.test.cjs tests/site-w4-closeout.test.cjs tests/site-restore.test.cjs tests/site-iterations.test.cjs tests/site-cli-mapping.test.cjs tests/site-evidence-recheck.test.cjs tests/site-flow-fixes.test.cjs",
-    "test:wechat": "python -B wechat-article/tests/run_tests.py",
-    "framework": "node framework/dist/apps/cli/main.js",
-    "test:framework": "npm --prefix framework test",
-    "framework:acceptance": "node scripts/framework-acceptance.cjs",
-    "test:framework:cross-stage": "node scripts/check-framework-cross-stage.cjs",
-    "test:framework:volume": "node scripts/check-framework-volume.cjs",
-    "test:article-module": "node scripts/check-article-module.cjs",
-    "test:article-cli": "node scripts/check-article-cli.cjs",
-    "test:article-skill": "node scripts/check-article-skill.cjs",
-    "test:person-module": "node --test tests/person-module.test.cjs",
-    "test:person-cli": "node scripts/check-person-module.cjs",
-    "test:write-modules": "node --test tests/write-modules.test.cjs",
-    "framework:host-lab": "node scripts/framework-host-lab.cjs",
-    "test:framework:host": "node tests/framework-host-scenarios.cjs",
-    "test:framework:host-expiry": "node tests/framework-host-expiry-scenarios.cjs",
-    "framework:host-audit": "node scripts/framework-host-audit.cjs",
-    "test:read-modules": "node --test tests/read-modules.test.cjs",
-    "test:member-modules": "node --test tests/member-modules.test.cjs",
-    "test:journal-module": "node --test tests/journal-module.test.cjs",
-    "test:article-read-modules": "node --test tests/article-read-modules.test.cjs",
-    "test:cert-module": "node --test tests/cert-module.test.cjs",
-    "test:dsh-plugin": "node --test tests/dsh-plugin.test.cjs",
-    "dsh:package": "node scripts/package-dsh.mjs",
-    "dsh:benchmark": "node scripts/benchmark-dsh.mjs",
-    "dsh:ui": "node dsh-plugin/standalone-ui.mjs"
+    "node": ">=24.0.0"
   },
   "dependencies": {
     "ajv": "8.20.0",
@@ -79,5 +33,33 @@
     "lossless-json": "4.3.0",
     "parse5": "7.3.0",
     "patchright": "1.63.0"
-  }
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "files": [
+    ".gitattributes",
+    "README.md",
+    "功能清单.md",
+    "dsh-plugin",
+    "plugins",
+    "article-convert",
+    "packages",
+    "contracts",
+    "shy-api.cjs",
+    "protect.ps1",
+    "sign.cjs",
+    "chamber-session-path.cjs",
+    "credential-protect.cjs",
+    "session-store.cjs",
+    "mobile-store.cjs",
+    "test-fixtures/dsh-article-convert.json",
+    "test-fixtures/ssl-test-only.key",
+    "test-fixtures/ssl-test-only.pem",
+    "framework",
+    "dsh-release.json"
+  ]
 }

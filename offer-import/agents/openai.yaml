@@ -1,4 +1,0 @@
-interface:
-  display_name: "协会易任职名单导入"
-  short_description: "读取任职名单，按手机号核对个人与会籍，批量新增或关联任职并回查结果"
-  default_prompt: "使用 $offer-import 将这份名单导入指定协会的任职列表，先核对手机号、机构、职务和会籍，再按我的要求执行并回查。"
