@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "capabilityId",
+    "status",
+    "effect",
+    "executionBoundary",
+    "identity",
+    "data",
+    "observedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "capabilityId": {
+      "const": "member.inspect"
+    },
+    "status": {
+      "const": "completed"
+    },
+    "effect": {
+      "const": "read"
+    },
+    "executionBoundary": {
+      "const": "isolated"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shId",
+        "branchId",
+        "adminId"
+      ],
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "branchId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "memberId",
+        "memberType",
+        "formId",
+        "counts",
+        "reportFile",
+        "reportSha256"
+      ],
+      "properties": {
+        "memberId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "memberType": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "formId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fields",
+            "jobs",
+            "supported"
+          ],
+          "properties": {
+            "fields": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "jobs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "supported": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "reportFile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "reportSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "observedAt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    }
+  }
+}

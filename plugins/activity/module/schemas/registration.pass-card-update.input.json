@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "target": {
+      "type": "object",
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "shId"
+      ],
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "branchId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "branchId",
+        "adminId"
+      ],
+      "additionalProperties": false
+    },
+    "args": {
+      "type": "object",
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "expectedSettings": {
+          "type": "object",
+          "properties": {
+            "configured": {
+              "type": "boolean"
+            },
+            "themeColor": {
+              "type": "string"
+            },
+            "showJob": {
+              "type": "boolean"
+            },
+            "showExpireTime": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "configured",
+            "themeColor",
+            "showJob",
+            "showExpireTime"
+          ],
+          "additionalProperties": false
+        },
+        "changes": {
+          "type": "object",
+          "properties": {
+            "themeColor": {
+              "type": "string"
+            },
+            "showJob": {
+              "type": "boolean"
+            },
+            "showExpireTime": {
+              "type": "boolean"
+            }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "activityId",
+        "expectedSettings",
+        "changes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "target",
+    "identity",
+    "args"
+  ],
+  "additionalProperties": false
+}

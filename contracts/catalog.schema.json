@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "catalogVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "services": {
+      "type": "object",
+      "properties": {
+        "admin": {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "const": "https://www.shanghuiyi.com"
+            },
+            "basePath": {
+              "const": "/admin"
+            },
+            "authKind": {
+              "const": "admin"
+            }
+          },
+          "required": [
+            "origin",
+            "basePath",
+            "authKind"
+          ],
+          "additionalProperties": false
+        },
+        "resource": {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "const": "https://www.shanghuiyi.com"
+            },
+            "basePath": {
+              "const": "/resource"
+            },
+            "authKind": {
+              "const": "admin"
+            }
+          },
+          "required": [
+            "origin",
+            "basePath",
+            "authKind"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "admin"
+      ],
+      "additionalProperties": false
+    },
+    "contractFiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "adapterId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "adapterVersion": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "adapterId",
+          "adapterVersion"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "capabilityId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "enum": [
+              "read",
+              "write"
+            ]
+          },
+          "authKind": {
+            "const": "admin"
+          },
+          "lifecycle": {
+            "enum": [
+              "candidate",
+              "ready",
+              "deprecated",
+              "disabled"
+            ]
+          },
+          "implementationId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contractIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9.-]+$"
+            }
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9.-]+$"
+            }
+          },
+          "testRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "capabilityId",
+          "title",
+          "mode",
+          "authKind",
+          "lifecycle",
+          "contractIds",
+          "dependencies",
+          "testRefs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidenceId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]+$"
+          },
+          "contractId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]+$"
+          },
+          "kind": {
+            "enum": [
+              "static-source",
+              "offline-fixture",
+              "online-read",
+              "online-write",
+              "online-readback"
+            ]
+          },
+          "environment": {
+            "enum": [
+              "synthetic",
+              "production",
+              "source"
+            ]
+          },
+          "observedAt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcome": {
+            "enum": [
+              "passed",
+              "inconclusive",
+              "failed"
+            ]
+          },
+          "aspects": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "scope": {
+            "type": "object"
+          },
+          "sourceRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "evidenceId",
+          "contractId",
+          "kind",
+          "environment",
+          "observedAt",
+          "outcome",
+          "aspects",
+          "scope",
+          "sourceRef",
+          "notes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assessmentId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]+$"
+          },
+          "contractId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]+$"
+          },
+          "state": {
+            "enum": [
+              "unassessed",
+              "observed",
+              "suspected-drift",
+              "confirmed-drift"
+            ]
+          },
+          "scope": {
+            "type": "object"
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9.-]+$"
+            }
+          },
+          "observedAt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supersedes": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]+$"
+          }
+        },
+        "required": [
+          "assessmentId",
+          "contractId",
+          "state",
+          "scope",
+          "evidenceRefs",
+          "observedAt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "catalogVersion",
+    "services",
+    "contractFiles",
+    "bindings",
+    "capabilities",
+    "evidence",
+    "assessments"
+  ],
+  "additionalProperties": false
+}

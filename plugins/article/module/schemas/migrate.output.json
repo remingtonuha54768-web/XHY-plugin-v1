@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "capabilityId", "status", "effect", "executionBoundary", "writeTracking", "identity", "publication", "records", "counts", "reportFile", "reportSha256", "observedAt"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "capabilityId": { "const": "article.migrate" },
+    "status": { "const": "completed" },
+    "effect": { "const": "write" },
+    "executionBoundary": { "const": "isolated" },
+    "writeTracking": { "const": "framework-broker" },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId", "branchId", "adminId"],
+      "properties": {
+        "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "branchId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "adminId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    },
+    "publication": { "enum": ["draft", "published"] },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index", "articleId", "status"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "articleId": { "type": ["string", "null"], "pattern": "^[0-9]{1,20}$" },
+          "status": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "maxLength": 200 }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "requestAccepted", "recordVerified", "contentVerified", "partial", "unknown", "blocked"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "requestAccepted": { "type": "integer", "minimum": 0 },
+        "recordVerified": { "type": "integer", "minimum": 0 },
+        "contentVerified": { "type": "integer", "minimum": 0 },
+        "partial": { "type": "integer", "minimum": 0 },
+        "unknown": { "type": "integer", "minimum": 0 },
+        "blocked": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "reportFile": { "type": "string", "minLength": 1, "maxLength": 1024 },
+    "reportSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "observedAt": { "type": "string", "minLength": 1, "maxLength": 64 }
+  }
+}

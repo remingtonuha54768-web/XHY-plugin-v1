@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "siteId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "mobile": { "type": "string", "maxLength": 50 },
+    "email": { "type": "string", "maxLength": 100 },
+    "address": { "type": "string", "maxLength": 200 }
+  },
+  "required": ["shId", "siteId", "mobile", "email", "address"],
+  "additionalProperties": false
+}

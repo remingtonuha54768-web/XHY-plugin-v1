@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.fees.stats.inspect.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/activity_user/statActivityFeeCount",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-fees-stats.input.json",
+  "responseEnvelope": "errno-data"
+}

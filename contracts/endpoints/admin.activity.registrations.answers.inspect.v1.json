@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.registrations.answers.inspect.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/form/pageWithAnswer",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-registration-answers-inspect.input.json",
+  "responseEnvelope": "errno-data"
+}

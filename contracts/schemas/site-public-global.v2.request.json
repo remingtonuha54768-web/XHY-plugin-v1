@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "siteId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "appletCodeSwitch": {
+      "type": "number"
+    },
+    "articleShowType": {
+      "type": "number"
+    },
+    "floatImage": {
+      "type": "string"
+    },
+    "floatLink": {
+      "type": "string"
+    },
+    "menuAside": {
+      "type": "number"
+    },
+    "menuStyleType": {
+      "type": "number"
+    },
+    "themeColor": {
+      "type": "string"
+    },
+    "openGrayStyle": {
+      "type": "boolean"
+    },
+    "viewDisplay": {
+      "type": "boolean"
+    },
+    "showForeword": {
+      "type": "boolean"
+    },
+    "toppingColor": {
+      "type": "boolean"
+    },
+    "titleBackImg": {
+      "type": "string"
+    },
+    "titleStyle": {
+      "type": "number"
+    },
+    "globalBgImg": {
+      "type": "string"
+    },
+    "floatType": {
+      "type": "number"
+    },
+    "flipSpeed": {
+      "type": "number"
+    },
+    "themeWidth": {
+      "type": "number"
+    },
+    "moduleStyle": {
+      "type": "string"
+    },
+    "allowCopy": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "shId",
+    "siteId",
+    "appletCodeSwitch",
+    "articleShowType",
+    "floatImage",
+    "floatLink",
+    "menuAside",
+    "menuStyleType",
+    "themeColor",
+    "openGrayStyle",
+    "viewDisplay",
+    "showForeword",
+    "toppingColor",
+    "titleBackImg",
+    "titleStyle",
+    "globalBgImg",
+    "floatType",
+    "flipSpeed",
+    "themeWidth",
+    "moduleStyle"
+  ],
+  "additionalProperties": false
+}

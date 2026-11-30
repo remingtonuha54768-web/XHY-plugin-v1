@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "capabilityId", "status", "effect", "executionBoundary", "identity", "data", "observedAt"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "capabilityId": { "const": "invoice.detail.inspect" },
+    "status": { "const": "completed" },
+    "effect": { "const": "read" },
+    "executionBoundary": { "const": "isolated" },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId", "branchId", "adminId"],
+      "properties": {
+        "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "branchId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "adminId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["invoiceId", "notifyId", "invoiceHeader", "status", "invoiceValue", "reportFile", "reportSha256"],
+      "properties": {
+        "invoiceId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "notifyId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "invoiceHeader": { "type": "string" },
+        "status": { "type": "string" },
+        "invoiceValue": { "type": "string" },
+        "reportFile": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "reportSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "observedAt": { "type": "string", "minLength": 1, "maxLength": 64 }
+  }
+}

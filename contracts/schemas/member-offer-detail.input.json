@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "offerId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+  },
+  "required": ["shId", "offerId"],
+  "additionalProperties": false
+}

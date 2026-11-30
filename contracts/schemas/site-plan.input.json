@@ -1,0 +1,434 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "site-plan/v1"
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "siteId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        }
+      },
+      "required": [
+        "shId",
+        "siteId"
+      ],
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "branchId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        }
+      },
+      "required": [
+        "branchId",
+        "adminId"
+      ],
+      "additionalProperties": false
+    },
+    "baseSnapshotDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "design": {
+      "type": "object"
+    },
+    "authorizationNote": {
+      "type": "string"
+    },
+    "modules": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "operation": {
+            "enum": [
+              "create",
+              "update",
+              "status",
+              "delete",
+              "retain"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "showType": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "parentKey": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "settings": {
+            "type": "object"
+          },
+          "contentFile": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "assetBindings": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "operation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "publicSettings": {
+      "type": "object",
+      "properties": {
+        "global": {
+          "type": "object"
+        },
+        "head": {
+          "type": "object"
+        },
+        "foot": {
+          "type": "object"
+        },
+        "navigation": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "role": {
+            "enum": [
+              "official-logo",
+              "photo",
+              "generated-decoration",
+              "design-mark",
+              "other"
+            ]
+          },
+          "reuseReceipt": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "configVersion": {
+                "const": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20971520
+              },
+              "mime": {
+                "enum": [
+                  "image/png",
+                  "image/jpeg",
+                  "image/gif",
+                  "image/svg+xml",
+                  "text/html; charset=utf-8"
+                ]
+              }
+            },
+            "required": [
+              "key",
+              "url",
+              "configVersion",
+              "sha256",
+              "bytes",
+              "mime"
+            ],
+            "additionalProperties": false
+          },
+          "kind": {
+            "enum": [
+              "image",
+              "html"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "file"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "styles": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "providerKey": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "affects": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            }
+          },
+          "scope": {
+            "enum": [
+              "module",
+              "home-module-container",
+              "site"
+            ]
+          },
+          "domDependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "providerKey",
+          "file",
+          "affects",
+          "scope"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "pages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "home",
+              "category",
+              "article"
+            ]
+          }
+        },
+        "widths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 240,
+            "maximum": 3840
+          }
+        },
+        "motion": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "moduleKey": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "kind": {
+                "enum": [
+                  "css",
+                  "svg-static",
+                  "svg-css",
+                  "svg-native",
+                  "external-svg"
+                ]
+              },
+              "states": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "default",
+                    "hover",
+                    "focus",
+                    "reduced-motion"
+                  ]
+                }
+              },
+              "timesMs": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 120000
+                }
+              },
+              "auditKey": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48
+              },
+              "selector": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "moduleKey",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "semantic": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "consistency": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "site",
+            "scoped"
+          ]
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "initializePublicSettings": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "global",
+          "head",
+          "foot"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "target",
+    "identity",
+    "baseSnapshotDigest",
+    "modules"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

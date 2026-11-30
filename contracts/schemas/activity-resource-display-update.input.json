@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "onShow": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "autoGroupNo": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "groupVisible": {
+      "const": false
+    }
+  },
+  "required": [
+    "shId",
+    "id"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "onShow": {
+          "const": 0
+        },
+        "groupVisible": {
+          "const": false
+        },
+        "autoGroupNo": false
+      },
+      "required": [
+        "onShow",
+        "groupVisible"
+      ]
+    },
+    {
+      "properties": {
+        "onShow": {
+          "const": 1
+        },
+        "autoGroupNo": false,
+        "groupVisible": false
+      },
+      "required": [
+        "onShow"
+      ]
+    },
+    {
+      "properties": {
+        "onShow": false,
+        "groupVisible": false,
+        "autoGroupNo": {}
+      },
+      "required": [
+        "autoGroupNo"
+      ]
+    }
+  ]
+}

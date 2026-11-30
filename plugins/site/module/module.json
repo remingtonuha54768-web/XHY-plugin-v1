@@ -1,0 +1,726 @@
+{
+  "manifestVersion": 1,
+  "id": "site",
+  "version": "2.0.1",
+  "hostApi": "^1.0.0",
+  "kind": "business",
+  "runtime": {
+    "kind": "node",
+    "entry": "worker.mjs",
+    "version": ">=24.0.0"
+  },
+  "provides": [
+    {
+      "interface": "site.footer.bgcolor/v1",
+      "operation": "footer.bgcolor",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.footer.contact/v1",
+      "operation": "footer.contact",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.footer.contact-info/v1",
+      "operation": "footer.contact-info",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.footer.inspect/v1",
+      "operation": "footer.inspect",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.footer.meta/v1",
+      "operation": "footer.meta",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.footer.qr/v1",
+      "operation": "footer.qr",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.footer.qr-images/v1",
+      "operation": "footer.qr-images",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.footer.update/v1",
+      "operation": "footer.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.global.inspect/v1",
+      "operation": "global.inspect",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.global.update/v1",
+      "operation": "global.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.head.bgcolor/v1",
+      "operation": "head.bgcolor",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.head.display/v1",
+      "operation": "head.display",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.head.logo/v1",
+      "operation": "head.logo",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.head.nav/v1",
+      "operation": "head.nav",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.head.style/v1",
+      "operation": "head.style",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.head.update/v1",
+      "operation": "head.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.inspect/v1",
+      "operation": "inspect",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.module.create/v1",
+      "operation": "module.create",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.module.online/v1",
+      "operation": "module.online",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.module.remove/v1",
+      "operation": "module.remove",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.module.settings/v1",
+      "operation": "module.settings",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.module.update/v1",
+      "operation": "module.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.nav.update/v1",
+      "operation": "nav.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.build/v1",
+      "operation": "build",
+      "version": "1.0.2"
+    },
+    {
+      "interface": "site.website.list/v1",
+      "operation": "website.list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.website.baidu-code.get/v1",
+      "operation": "website.baidu-code.get",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.website.config.update/v1",
+      "operation": "website.config.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.website.ssl.deploy/v1",
+      "operation": "website.ssl.deploy",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "site.website.ssl.verify/v1",
+      "operation": "website.ssl.verify",
+      "version": "1.0.0"
+    }
+  ],
+  "requires": [
+    {
+      "interface": "xhy.identity/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    },
+    {
+      "interface": "xhy.admin.read/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    },
+    {
+      "interface": "xhy.admin.write/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    },
+    {
+      "interface": "xhy.admin.upload/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    },
+    {
+      "interface": "xhy.super.read/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    },
+    {
+      "interface": "xhy.super.write/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    }
+  ],
+  "operations": [
+    {
+      "id": "footer.bgcolor",
+      "group": "footer",
+      "summary": "官网页尾背景色模块（site.footer.bgcolor）",
+      "inputSchema": "schemas/footer.bgcolor.input.json",
+      "outputSchema": "schemas/footer.bgcolor.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "footer.contact",
+      "group": "footer",
+      "summary": "官网页尾联系方式开关模块（site.footer.contact）",
+      "inputSchema": "schemas/footer.contact.input.json",
+      "outputSchema": "schemas/footer.contact.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "footer.contact-info",
+      "group": "footer",
+      "summary": "官网页尾联系方式内容模块（site.footer.contact-info）",
+      "inputSchema": "schemas/footer.contact-info.input.json",
+      "outputSchema": "schemas/footer.contact-info.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "footer.inspect",
+      "group": "footer",
+      "summary": "官网页尾配置只读模块（site.footer.inspect）",
+      "inputSchema": "schemas/footer.inspect.input.json",
+      "outputSchema": "schemas/footer.inspect.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "footer.meta",
+      "group": "footer",
+      "summary": "官网页尾备案号模块（site.footer.meta）",
+      "inputSchema": "schemas/footer.meta.input.json",
+      "outputSchema": "schemas/footer.meta.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "footer.qr",
+      "group": "footer",
+      "summary": "官网页尾二维码标题模块（site.footer.qr）",
+      "inputSchema": "schemas/footer.qr.input.json",
+      "outputSchema": "schemas/footer.qr.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "footer.qr-images",
+      "group": "footer",
+      "summary": "官网页尾二维码图片地址模块（site.footer.qr-images）",
+      "inputSchema": "schemas/footer.qr-images.input.json",
+      "outputSchema": "schemas/footer.qr-images.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "footer.update",
+      "group": "footer",
+      "summary": "官网页尾版权文字更新模块（site.footer.update）",
+      "inputSchema": "schemas/footer.update.input.json",
+      "outputSchema": "schemas/footer.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "global.inspect",
+      "group": "global",
+      "summary": "官网全局配置只读模块（site.global.inspect）",
+      "inputSchema": "schemas/global.inspect.input.json",
+      "outputSchema": "schemas/global.inspect.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "global.update",
+      "group": "global",
+      "summary": "官网全局主题色更新模块（site.global.update）",
+      "inputSchema": "schemas/global.update.input.json",
+      "outputSchema": "schemas/global.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "head.bgcolor",
+      "group": "head",
+      "summary": "官网页头背景色模块（site.head.bgcolor）",
+      "inputSchema": "schemas/head.bgcolor.input.json",
+      "outputSchema": "schemas/head.bgcolor.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "head.display",
+      "group": "head",
+      "summary": "官网页头显示开关模块（site.head.display）",
+      "inputSchema": "schemas/head.display.input.json",
+      "outputSchema": "schemas/head.display.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "head.logo",
+      "group": "head",
+      "summary": "官网页头 Logo 地址模块（site.head.logo）",
+      "inputSchema": "schemas/head.logo.input.json",
+      "outputSchema": "schemas/head.logo.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "head.nav",
+      "group": "head",
+      "summary": "官网页头导航样式模块（site.head.nav）",
+      "inputSchema": "schemas/head.nav.input.json",
+      "outputSchema": "schemas/head.nav.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "head.style",
+      "group": "head",
+      "summary": "官网页头字体色/高度模块（site.head.style）",
+      "inputSchema": "schemas/head.style.input.json",
+      "outputSchema": "schemas/head.style.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "head.update",
+      "group": "head",
+      "summary": "官网页头搜索开关模块（site.head.update）",
+      "inputSchema": "schemas/head.update.input.json",
+      "outputSchema": "schemas/head.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "inspect",
+      "group": "core",
+      "summary": "官网只读盘点模块（site.inspect）",
+      "inputSchema": "schemas/inspect.input.json",
+      "outputSchema": "schemas/inspect.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "module.create",
+      "group": "module",
+      "summary": "官网功能模块新增模块（site.module.create）",
+      "inputSchema": "schemas/module.create.input.json",
+      "outputSchema": "schemas/module.create.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "module.online",
+      "group": "module",
+      "summary": "官网功能模块上线状态模块（site.module.online）",
+      "inputSchema": "schemas/module.online.input.json",
+      "outputSchema": "schemas/module.online.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "module.remove",
+      "group": "module",
+      "summary": "官网功能模块删除模块（site.module.remove）",
+      "inputSchema": "schemas/module.remove.input.json",
+      "outputSchema": "schemas/module.remove.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "module.settings",
+      "group": "module",
+      "summary": "官网功能模块设置扩展模块（site.module.settings）",
+      "inputSchema": "schemas/module.settings.input.json",
+      "outputSchema": "schemas/module.settings.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "module.update",
+      "group": "module",
+      "summary": "官网功能模块编辑模块（site.module.update）",
+      "inputSchema": "schemas/module.update.input.json",
+      "outputSchema": "schemas/module.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "nav.update",
+      "group": "nav",
+      "summary": "官网导航栏模块（site.nav.update）",
+      "inputSchema": "schemas/nav.update.input.json",
+      "outputSchema": "schemas/nav.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "build",
+      "group": "build",
+      "summary": "官网构建框架模块（site.build）",
+      "inputSchema": "schemas/build.input.json",
+      "outputSchema": "schemas/build.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "website.list",
+      "group": "website-super",
+      "summary": "超管官网站点列表查询（website-cli list）",
+      "inputSchema": "schemas/website.list.input.json",
+      "outputSchema": "schemas/website.list.output.json",
+      "effect": "externalRead",
+      "identityType": "super",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "website.baidu-code.get",
+      "group": "website-super",
+      "summary": "超管官网站点百度验证码查询（website-cli get-baidu-code）",
+      "inputSchema": "schemas/website.baidu-code.get.input.json",
+      "outputSchema": "schemas/website.baidu-code.get.output.json",
+      "effect": "externalRead",
+      "identityType": "super",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "website.config.update",
+      "group": "website-super",
+      "summary": "超管官网 HTTPS/百度/域名配置修改（website-cli）",
+      "inputSchema": "schemas/website.config.update.input.json",
+      "outputSchema": "schemas/website.config.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "super",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site-super"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 90000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "website.ssl.deploy",
+      "group": "website-super",
+      "summary": "超管官网 SSL 证书校验与部署（website-cli ssl）",
+      "inputSchema": "schemas/website.ssl.deploy.input.json",
+      "outputSchema": "schemas/website.ssl.deploy.output.json",
+      "effect": "externalWrite",
+      "identityType": "super",
+      "executor": "isolated",
+      "resourceScopes": [
+        "site-ssl"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "website.ssl.verify",
+      "group": "website-super",
+      "summary": "官网线上 TLS 证书指纹核验（website-cli verify-ssl）",
+      "inputSchema": "schemas/website.ssl.verify.input.json",
+      "outputSchema": "schemas/website.ssl.verify.output.json",
+      "effect": "externalRead",
+      "identityType": "super",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    }
+  ],
+  "contributes": [],
+  "configSchema": "schemas/config.json",
+  "limits": {
+    "timeoutMs": 120000,
+    "memoryMiB": 1024,
+    "maxProcesses": 8,
+    "maxParallel": 2
+  },
+  "tests": {
+    "entry": "selftest.mjs"
+  }
+}

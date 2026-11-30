@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target", "identity", "args"],
+  "properties": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId"],
+      "properties": {
+        "shId": { "type": "string", "pattern": "^[1-9][0-9]{0,19}$" },
+        "branchId": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,19})$" }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adminId"],
+      "properties": { "adminId": { "type": "string", "pattern": "^[1-9][0-9]{0,19}$" } }
+    },
+    "args": {
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [
+        { "type": "object", "properties": { "outTradeNos": {} }, "required": ["outTradeNos"] },
+        { "type": "object", "properties": { "notifyIds": {} }, "required": ["notifyIds"] }
+      ],
+      "properties": {
+        "outTradeNos": {
+          "type": "array", "minItems": 1, "maxItems": 100, "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^\\S(?:.*\\S)?$" }
+        },
+        "notifyIds": {
+          "type": "array", "minItems": 1, "maxItems": 100, "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[1-9][0-9]{0,19}$" }
+        },
+        "batchKey": { "type": "string", "pattern": "^[a-zA-Z0-9._-]{1,128}$" },
+        "dryRun": { "type": "boolean", "default": true }
+      }
+    }
+  }
+}

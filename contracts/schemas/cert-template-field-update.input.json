@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "formId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "fieldId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "fieldName": { "type": "string", "minLength": 1, "maxLength": 100 }
+  },
+  "required": ["shId", "formId", "fieldId", "fieldName"],
+  "additionalProperties": false
+}

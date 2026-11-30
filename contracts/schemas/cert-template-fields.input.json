@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "formId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "recordId": { "const": "" }
+  },
+  "required": ["shId", "formId", "recordId"],
+  "additionalProperties": false
+}

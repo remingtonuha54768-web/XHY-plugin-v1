@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "siteId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "parentId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    }
+  },
+  "required": [
+    "shId",
+    "siteId",
+    "parentId"
+  ],
+  "additionalProperties": false
+}

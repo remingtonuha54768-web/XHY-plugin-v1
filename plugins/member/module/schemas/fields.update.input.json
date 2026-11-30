@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target", "identity", "records"],
+  "properties": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId"],
+      "properties": {
+        "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "branchId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adminId"],
+      "properties": { "adminId": { "type": "string", "pattern": "^[0-9]{1,20}$" } }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["memberId", "changes"],
+        "properties": {
+          "memberId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+          "changes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": { "type": "object" }
+          }
+        }
+      }
+    }
+  }
+}

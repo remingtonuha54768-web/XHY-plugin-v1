@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.fees.records.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/memberShip/getRecordByMemberId",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/member-fees-records.input.json",
+  "responseEnvelope": "errno-data"
+}

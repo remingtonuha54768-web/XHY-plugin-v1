@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "capabilityId", "status", "effect", "executionBoundary", "writeTracking", "identity", "data", "observedAt"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "capabilityId": { "const": "article.publish" },
+    "status": { "const": "completed" },
+    "effect": { "const": "write" },
+    "executionBoundary": { "const": "isolated" },
+    "writeTracking": { "const": "framework-broker" },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId", "branchId", "adminId"],
+      "properties": {
+        "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "branchId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "adminId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["changedCount", "online", "verifiedCount", "publishReportFile", "verifyReportFile"],
+      "properties": {
+        "changedCount": { "type": "integer", "minimum": 1 },
+        "online": { "enum": [0, 1] },
+        "verifiedCount": { "type": "integer", "minimum": 1 },
+        "publishReportFile": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "verifyReportFile": { "type": "string", "minLength": 1, "maxLength": 1024 }
+      }
+    },
+    "observedAt": { "type": "string", "minLength": 1, "maxLength": 64 }
+  }
+}

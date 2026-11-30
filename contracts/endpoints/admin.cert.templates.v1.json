@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.cert.templates.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/cert/certList",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/cert-templates.input.json",
+  "responseEnvelope": "errno-data"
+}

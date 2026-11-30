@@ -1,0 +1,7 @@
+{
+  "type": "object",
+  "properties": {
+    "type": { "enum": [1, 2] }
+  },
+  "additionalProperties": false
+}

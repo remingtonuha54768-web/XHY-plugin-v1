@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.registrations.print.fields.list.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/activity_user/getPrintFields",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-registration-print-fields.input.json",
+  "responseEnvelope": "errno-data"
+}

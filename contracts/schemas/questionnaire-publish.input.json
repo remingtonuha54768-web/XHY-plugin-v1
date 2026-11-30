@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "id": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "publishStatus": { "enum": [0, 1, 2] }
+  },
+  "required": ["shId", "id", "publishStatus"],
+  "additionalProperties": false
+}

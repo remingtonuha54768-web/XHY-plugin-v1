@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "ids": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "certId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+  },
+  "required": ["ids", "certId"],
+  "additionalProperties": false
+}

@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "siteId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "recordNo": { "type": "string", "maxLength": 100 },
+    "policeNo": { "type": "string", "maxLength": 100 }
+  },
+  "required": ["shId", "siteId", "recordNo", "policeNo"],
+  "additionalProperties": false
+}

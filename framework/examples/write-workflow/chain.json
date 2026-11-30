@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "synthetic-write-postprocess",
+  "maxParallel": 2,
+  "failurePolicy": "continueIndependent",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "text",
+      "sourceId"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "sourceId": {
+        "type": "string",
+        "pattern": "^[0-9]+$"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "text",
+      "sourceId"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "sourceId": {
+        "type": "string",
+        "pattern": "^[0-9]+$"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "write",
+      "select": {
+        "module": "synthetic.workflow-writer-node",
+        "operation": "write"
+      },
+      "needs": [],
+      "inputs": {
+        "text": {
+          "input": "/text"
+        },
+        "sourceId": {
+          "input": "/sourceId"
+        }
+      }
+    },
+    {
+      "id": "after",
+      "select": {
+        "extension": "synthetic.decorate/v1",
+        "mode": "observe",
+        "properties": {
+          "engine": {
+            "literal": "PYTHON"
+          }
+        }
+      },
+      "needs": [
+        "write"
+      ],
+      "inputs": {
+        "text": {
+          "node": "write",
+          "path": "/text"
+        },
+        "sourceId": {
+          "node": "write",
+          "path": "/sourceId"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "text": {
+      "node": "write",
+      "path": "/text"
+    },
+    "sourceId": {
+      "node": "write",
+      "path": "/sourceId"
+    }
+  }
+}

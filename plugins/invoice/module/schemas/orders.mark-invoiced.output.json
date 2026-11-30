@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "orders", "writeAccepted", "businessVerified"],
+  "properties": {
+    "status": { "enum": ["preview", "approvalRequired", "blocked", "verified", "needsReview"] },
+    "writeAccepted": { "type": ["boolean", "null"] },
+    "businessVerified": { "type": "boolean" },
+    "reason": { "type": "string" },
+    "orders": {
+      "type": "array", "minItems": 1, "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["eligible"],
+        "properties": {
+          "outTradeNo": { "type": "string" },
+          "notifyId": { "type": "string" },
+          "eligible": { "type": "boolean" },
+          "requiresApproval": { "type": "boolean" },
+          "invoiceStatus": { "type": ["integer", "null"] },
+          "reason": { "type": "string" },
+          "verified": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "array",
+  "minItems": 1,
+  "maxItems": 20,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["memberId", "shId"],
+    "properties": {
+      "memberId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+      "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+    }
+  }
+}

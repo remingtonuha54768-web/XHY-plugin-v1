@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.cert.template.page.remove.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/form/deletePage",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/cert-template-page-remove.input.json",
+  "responseEnvelope": "errno-data"
+}

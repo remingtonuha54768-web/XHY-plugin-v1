@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.article.list.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/infoApp/article/list",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/article-list.input.json",
+  "responseEnvelope": "errno-data"
+}

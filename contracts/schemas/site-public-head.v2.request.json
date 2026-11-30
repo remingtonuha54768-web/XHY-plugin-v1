@@ -1,0 +1,85 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "siteId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "logo": {
+      "type": "string"
+    },
+    "showWeather": {
+      "type": "boolean"
+    },
+    "navType": {
+      "type": "number"
+    },
+    "bgImg": {
+      "type": "string"
+    },
+    "headHeight": {
+      "type": "number"
+    },
+    "navFont": {
+      "type": "string"
+    },
+    "navFontSize": {
+      "type": "number"
+    },
+    "navSingleWidth": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "navWidth": {
+      "type": "number"
+    },
+    "pcWebShowLogin": {
+      "type": "boolean"
+    },
+    "canUserApply": {
+      "type": "boolean"
+    },
+    "bgColor": {
+      "type": "string"
+    },
+    "fontColor": {
+      "type": "string"
+    },
+    "pcWebShowSearch": {
+      "type": "boolean"
+    },
+    "showMemberCount": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "shId",
+    "siteId",
+    "logo",
+    "showWeather",
+    "navType",
+    "bgImg",
+    "headHeight",
+    "navFont",
+    "navFontSize",
+    "navSingleWidth",
+    "navWidth",
+    "pcWebShowLogin",
+    "canUserApply",
+    "bgColor",
+    "fontColor",
+    "pcWebShowSearch",
+    "showMemberCount"
+  ],
+  "additionalProperties": false
+}

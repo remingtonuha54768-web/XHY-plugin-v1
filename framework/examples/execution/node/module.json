@@ -1,0 +1,7 @@
+{
+  "manifestVersion": 1, "id": "synthetic.execution-node", "version": "1.0.0", "hostApi": "^1.0.0", "kind": "business",
+  "runtime": { "kind": "node", "entry": "worker.mjs", "version": ">=24.0.0" },
+  "provides": [{ "interface": "synthetic.execution/v1", "operation": "run" }], "requires": [],
+  "operations": [{ "id": "run", "inputSchema": "input.json", "outputSchema": "output.json", "effect": "local", "identityType": "none", "resourceScopes": [], "retryPolicy": "never" }],
+  "contributes": [], "limits": { "timeoutMs": 5000, "memoryMiB": 512, "maxProcesses": 8, "maxParallel": 4 }, "tests": { "entry": "worker.mjs" }
+}

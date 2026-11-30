@@ -1,0 +1,54 @@
+{
+  "manifestVersion": 1,
+  "id": "synthetic.reader-python",
+  "version": "1.0.0",
+  "hostApi": "^1.0.0",
+  "kind": "business",
+  "runtime": {
+    "kind": "python",
+    "entry": "worker.py",
+    "version": ">=3.10.0 <4"
+  },
+  "provides": [
+    {
+      "interface": "synthetic.reader/v1",
+      "operation": "read"
+    }
+  ],
+  "requires": [
+    {
+      "interface": "synthetic.identity/v1",
+      "version": "^1.0.0",
+      "optional": false,
+      "scope": "identity"
+    },
+    {
+      "interface": "synthetic.request/v1",
+      "version": "^1.0.0",
+      "optional": false,
+      "scope": "invocation"
+    }
+  ],
+  "operations": [
+    {
+      "id": "read",
+      "inputSchema": "input.json",
+      "outputSchema": "output.json",
+      "effect": "externalRead",
+      "identityType": "synthetic",
+      "resourceScopes": [],
+      "retryPolicy": "never"
+    }
+  ],
+  "configSchema": "config.json",
+  "contributes": [],
+  "limits": {
+    "timeoutMs": 15000,
+    "memoryMiB": 512,
+    "maxProcesses": 2,
+    "maxParallel": 4
+  },
+  "tests": {
+    "entry": "worker.py"
+  }
+}

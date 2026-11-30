@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "shootingTime": {
+      "type": "string",
+      "minLength": 1
+    },
+    "thumbImg": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "const": 1
+    },
+    "tagId": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "publishStatus": {
+      "const": 0
+    },
+    "photoCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "addPhotoList": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "title",
+    "shootingTime",
+    "thumbImg",
+    "type",
+    "tagId",
+    "source",
+    "publishStatus",
+    "photoCount",
+    "addPhotoList"
+  ],
+  "additionalProperties": false
+}

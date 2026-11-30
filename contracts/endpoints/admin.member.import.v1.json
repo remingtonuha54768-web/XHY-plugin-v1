@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.import.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/import_exl/import",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/member-import.input.json",
+  "responseEnvelope": "errno-data"
+}

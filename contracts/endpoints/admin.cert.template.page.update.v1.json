@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.cert.template.page.update.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/form/updatePage",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/cert-template-page-update.input.json",
+  "responseEnvelope": "errno-data"
+}

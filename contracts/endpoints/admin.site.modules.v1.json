@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.site.modules.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/infoApp/web/getModules",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/site-modules.request.json",
+  "responseEnvelope": "errno-data"
+}

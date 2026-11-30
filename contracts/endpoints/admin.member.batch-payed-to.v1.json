@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.batch-payed-to.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/user/batchUpdatePayedTo",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/member-batch-payed-to.input.json",
+  "responseEnvelope": "errno-data"
+}

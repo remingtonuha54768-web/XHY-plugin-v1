@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "auditStatus": {
+      "enum": [
+        -1,
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "branchId": {
+      "type": "string",
+      "pattern": "^(-1|0|[1-9][0-9]{0,19})$"
+    },
+    "keyword": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "shId",
+    "page",
+    "limit",
+    "auditStatus",
+    "branchId"
+  ],
+  "additionalProperties": false
+}

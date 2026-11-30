@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.album.photo.add.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/album_photo/add",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/album-photo-add.input.json",
+  "responseEnvelope": "errno-data"
+}

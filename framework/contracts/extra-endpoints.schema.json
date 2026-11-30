@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "endpoints"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "endpoints": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["method", "path", "effect"],
+        "properties": {
+          "method": { "enum": ["get", "form", "json"] },
+          "path": { "type": "string", "pattern": "^(?:/[A-Za-z0-9_-]+)+$", "maxLength": 240 },
+          "effect": { "enum": ["read", "write"] }
+        }
+      }
+    }
+  }
+}

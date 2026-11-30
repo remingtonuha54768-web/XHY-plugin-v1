@@ -1,0 +1,7 @@
+# DeepSeek Harness bundle patch for shanghuiyi-admin-tools (XHY Admin).
+# Mounts the Host half via the bare package name so DSH's client module loader
+# automatically attaches `./client` (`dsh-plugin/client.js`) in Web profiles.
+- insert:
+    - id: xhy-admin
+      name: shanghuiyi-admin-tools
+      config: {}

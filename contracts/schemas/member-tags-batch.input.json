@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "subjectType": { "const": 1 },
+    "subjectIds": { "type": "string", "pattern": "^[0-9]{1,20}(,[0-9]{1,20})*$" }
+  },
+  "required": ["shId", "subjectType", "subjectIds"],
+  "additionalProperties": false
+}

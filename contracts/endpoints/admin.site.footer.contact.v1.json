@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.site.footer.contact.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/infoApp/web/updateFootSetting",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/site-footer-contact.input.json",
+  "responseEnvelope": "errno-data"
+}

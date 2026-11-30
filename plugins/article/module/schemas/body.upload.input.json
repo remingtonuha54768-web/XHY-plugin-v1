@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target", "identity", "args"],
+  "properties": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId"],
+      "properties": {
+        "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "branchId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adminId"],
+      "properties": { "adminId": { "type": "string", "pattern": "^[0-9]{1,20}$" } }
+    },
+    "args": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["articleId", "expectedTitle", "htmlFile", "expectedSnippet"],
+      "properties": {
+        "articleId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "expectedTitle": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "htmlFile": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "expectedSnippet": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    }
+  }
+}

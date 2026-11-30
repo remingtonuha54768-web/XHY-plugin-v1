@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "certName": { "type": "string", "minLength": 1, "maxLength": 100 }
+  },
+  "required": ["shId", "certName"],
+  "additionalProperties": false
+}

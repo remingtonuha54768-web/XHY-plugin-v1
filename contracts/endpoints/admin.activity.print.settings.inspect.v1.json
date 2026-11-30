@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.print.settings.inspect.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/activity/getPrinterSetting",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-print-settings-inspect.input.json",
+  "responseEnvelope": "errno-data"
+}

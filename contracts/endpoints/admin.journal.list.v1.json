@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.journal.list.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/periodical/getList",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/journal-list.input.json",
+  "responseEnvelope": "errno-data"
+}

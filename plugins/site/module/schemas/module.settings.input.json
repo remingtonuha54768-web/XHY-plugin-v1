@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target", "identity", "args"],
+  "properties": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId", "siteId"],
+      "properties": {
+        "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "siteId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "branchId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adminId"],
+      "properties": { "adminId": { "type": "string", "pattern": "^[0-9]{1,20}$" } }
+    },
+    "args": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["moduleId", "settings"],
+      "properties": {
+        "moduleId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "settings": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string", "maxLength": 100 },
+            "moduleWidth": { "type": "string", "pattern": "^[0-9]{1,3}%$" },
+            "showColumnsNum": { "type": "integer", "minimum": 1, "maximum": 20 },
+            "articleIds": { "type": "string", "maxLength": 500 },
+            "categorySn": { "type": "string", "maxLength": 100 },
+            "selectType": { "type": "integer", "minimum": 0, "maximum": 10 }
+          }
+        }
+      }
+    }
+  }
+}

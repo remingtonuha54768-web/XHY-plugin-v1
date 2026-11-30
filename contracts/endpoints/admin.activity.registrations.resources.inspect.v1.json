@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.registrations.resources.inspect.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/banquet/signUserAllocateResource",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-registration-resources-inspect.input.json",
+  "responseEnvelope": "errno-data"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractId", "ok", "errno", "data", "dataBytes"],
+  "properties": {
+    "contractId": { "type": "string" },
+    "ok": { "type": "boolean" },
+    "errno": { "type": "integer" },
+    "errmsg": { "type": "string", "maxLength": 512 },
+    "data": {},
+    "dataBytes": { "type": "integer", "minimum": 0 },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifactId", "sha256", "bytes"],
+      "properties": {
+        "artifactId": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

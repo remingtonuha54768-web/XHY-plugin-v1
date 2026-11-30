@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "groupVisible": {
+      "type": "boolean"
+    },
+    "groupInsideVisible": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "shId",
+    "id"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "groupVisible": {
+          "type": "boolean"
+        },
+        "groupInsideVisible": false
+      },
+      "required": [
+        "groupVisible"
+      ]
+    },
+    {
+      "properties": {
+        "groupVisible": false,
+        "groupInsideVisible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "groupInsideVisible"
+      ]
+    }
+  ]
+}

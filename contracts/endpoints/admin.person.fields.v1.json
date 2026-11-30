@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.person.fields.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/user/manage/userFields",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/person-fields.input.json",
+  "responseEnvelope": "errno-data"
+}

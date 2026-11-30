@@ -1,0 +1,85 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "formId": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "pageId": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "subjectType": {
+      "const": 7
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "fieldName": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "paramType": {
+      "enum": [
+        "input",
+        "radio"
+      ]
+    },
+    "option": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object"
+      }
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "sortOrder": {
+      "type": "integer"
+    },
+    "formParamLimit": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "refId": {},
+    "tipMsg": {},
+    "checkUnique": {},
+    "modifyAudit": {},
+    "expertShow": {},
+    "canExport": {},
+    "sampleFileUrl": {},
+    "fieldProperty": {},
+    "fullTips": {},
+    "width": {},
+    "scoreLimit": {},
+    "scoreCalcType": {},
+    "originFieldName": {},
+    "regEx": {},
+    "defaultValue": {},
+    "counterEnable": {},
+    "editable": {},
+    "onShow": {},
+    "bzType": {}
+  },
+  "required": [
+    "shId",
+    "formId",
+    "pageId",
+    "subjectType",
+    "paramType",
+    "fieldName",
+    "required",
+    "option"
+  ],
+  "additionalProperties": false
+}

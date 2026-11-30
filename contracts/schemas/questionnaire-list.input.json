@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "page": { "type": "integer", "minimum": 1 },
+    "limit": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "title": { "type": "string", "maxLength": 100 },
+    "type": { "const": 0 }
+  },
+  "required": ["shId", "page", "limit", "title", "type"],
+  "additionalProperties": false
+}

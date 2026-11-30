@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "capabilityId", "status", "effect", "executionBoundary", "writeTracking", "identity", "data", "observedAt"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "capabilityId": { "const": "person.photos.upload" },
+    "status": { "const": "completed" },
+    "effect": { "const": "write" },
+    "executionBoundary": { "const": "isolated" },
+    "writeTracking": { "const": "framework-broker" },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId", "branchId", "adminId"],
+      "properties": {
+        "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "branchId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "adminId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    },
+    "chamberName": { "type": "string" },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preview", "ready", "photoCount", "verifiedCount", "report", "reportFile", "reportSha256"],
+      "properties": {
+        "preview": { "const": false },
+        "ready": { "type": "boolean" },
+        "photoCount": { "type": "integer", "minimum": 0 },
+        "verifiedCount": { "type": "integer", "minimum": 0 },
+        "report": { "type": "object" },
+        "reportFile": { "type": "string", "minLength": 1 },
+        "reportSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "observedAt": { "type": "string", "minLength": 1 }
+  }
+}

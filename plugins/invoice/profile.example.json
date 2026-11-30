@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "invoice-domain-native-profile",
+  "platformProviders": [
+    {
+      "id": "xhy-admin-prod",
+      "kind": "xhy-admin",
+      "origin": "https://www.shanghuiyi.com",
+      "sessionDir": "C:\\Users\\<用户名>\\AppData\\Local\\XiehuiyiAdminTools\\chamber-sessions",
+      "protectScript": "D:\\DSH-XHY-plugin\\protect.ps1",
+      "frameworkDigest": "<当前 frameworkDigest>"
+    }
+  ],
+  "modules": [
+    {
+      "id": "invoice",
+      "version": "2.1.7",
+      "allowEffects": ["externalRead"],
+      "config": {
+        "schemaVersion": 1
+      }
+    }
+  ],
+  "bindings": {}
+}

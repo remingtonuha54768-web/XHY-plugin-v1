@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.questionnaire.answers.export.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/questionnaire/exportCommitRecordWithSearch",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/questionnaire-answers-export.input.json",
+  "responseEnvelope": "errno-data"
+}

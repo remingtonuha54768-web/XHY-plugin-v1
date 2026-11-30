@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.cert.template.defaults.inspect.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/cert/getDefaultCert",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/cert-template-defaults-inspect.input.json",
+  "responseEnvelope": "errno-data"
+}

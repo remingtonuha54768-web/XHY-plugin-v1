@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.cert.records.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/cert/searchMemberCerts",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/cert-records.input.json",
+  "responseEnvelope": "errno-data"
+}

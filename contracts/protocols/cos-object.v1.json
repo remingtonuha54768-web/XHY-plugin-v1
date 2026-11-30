@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "protocol.cos.object.v1",
+  "effect": "write",
+  "method": "PUT",
+  "authorizationContract": "resource.cos.authorize.v1",
+  "target": "exact-key-returned-by-authorization",
+  "integrity": "sha256-download-readback",
+  "automaticRetry": false
+}

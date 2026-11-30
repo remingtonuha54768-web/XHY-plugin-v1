@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.update.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/activity/update",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/activity-update.input.json",
+  "responseEnvelope": "errno-data"
+}

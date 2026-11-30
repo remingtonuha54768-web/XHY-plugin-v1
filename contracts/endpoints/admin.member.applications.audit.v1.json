@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.applications.audit.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/process/audit",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/member-application-audit.input.json",
+  "responseEnvelope": "errno-data"
+}

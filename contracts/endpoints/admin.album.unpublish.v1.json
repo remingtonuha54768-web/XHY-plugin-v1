@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.album.unpublish.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/album/publish",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/album-unpublish.input.json",
+  "responseEnvelope": "errno-data"
+}

@@ -1,0 +1,4 @@
+{ "type": "object", "additionalProperties": false, "required": ["tenantId", "subjectId", "key", "value"], "properties": {
+  "tenantId": { "type": "string", "pattern": "^[a-zA-Z0-9._-]{1,100}$" }, "subjectId": { "type": "string", "pattern": "^[a-zA-Z0-9._-]{1,100}$" },
+  "key": { "type": "string", "pattern": "^[a-zA-Z0-9._-]{1,100}$" }, "value": { "type": "string", "maxLength": 4096 }
+} }

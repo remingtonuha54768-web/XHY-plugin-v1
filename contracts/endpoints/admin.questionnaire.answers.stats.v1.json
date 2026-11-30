@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.questionnaire.answers.stats.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/form/answerStat",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/questionnaire-answers-stats.input.json",
+  "responseEnvelope": "errno-data"
+}

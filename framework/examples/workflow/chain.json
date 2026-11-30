@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1, "id": "cross-language-chain", "maxParallel": 2, "failurePolicy": "continueIndependent",
+  "inputSchema": { "type": "object", "additionalProperties": false, "required": ["text", "sourceId"], "properties": { "text": { "type": "string", "maxLength": 1000 }, "sourceId": { "type": "string", "pattern": "^[0-9]+$" } } },
+  "outputSchema": { "type": "object", "additionalProperties": false, "required": ["text", "sourceId"], "properties": { "text": { "type": "string", "maxLength": 1000 }, "sourceId": { "type": "string", "pattern": "^[0-9]+$" } } },
+  "nodes": [
+    { "id": "normalize", "select": { "interface": "synthetic.text/v1" }, "needs": [], "inputs": { "text": { "input": "/text" }, "sourceId": { "input": "/sourceId" } } },
+    { "id": "convert", "select": { "module": "synthetic.transform-python", "operation": "transform" }, "needs": ["normalize"], "inputs": { "text": { "node": "normalize", "path": "/text" }, "sourceId": { "node": "normalize", "path": "/sourceId" } } }
+  ],
+  "outputs": { "text": { "node": "convert", "path": "/text" }, "sourceId": { "node": "convert", "path": "/sourceId" } }
+}

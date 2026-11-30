@@ -1,0 +1,548 @@
+{
+  "manifestVersion": 1,
+  "id": "article",
+  "version": "2.0.1",
+  "hostApi": "^1.0.0",
+  "kind": "business",
+  "runtime": {
+    "kind": "node",
+    "entry": "worker.mjs",
+    "version": ">=24.0.0"
+  },
+  "provides": [
+    {
+      "interface": "article.body.edit/v1",
+      "operation": "body.edit",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.body.upload/v1",
+      "operation": "body.upload",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.categories/v1",
+      "operation": "categories",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.category.create/v1",
+      "operation": "category.create",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.category.online/v1",
+      "operation": "category.online",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.category.remove/v1",
+      "operation": "category.remove",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.category.settings/v1",
+      "operation": "category.settings",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.category.sort/v1",
+      "operation": "category.sort",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.category.update/v1",
+      "operation": "category.update",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.copy/v1",
+      "operation": "copy",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.delete/v1",
+      "operation": "delete",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.detail/v1",
+      "operation": "detail",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.draft.create/v1",
+      "operation": "draft.create",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.drafts.create/v1",
+      "operation": "drafts.create",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.edit/v1",
+      "operation": "edit",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.list/v1",
+      "operation": "list",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.news.export/v1",
+      "operation": "news.export",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.publish/v1",
+      "operation": "publish",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.schedules.cancel/v1",
+      "operation": "schedules.cancel",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.schedules.create/v1",
+      "operation": "schedules.create",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "article.migrate/v1",
+      "operation": "migrate",
+      "version": "2.0.0"
+    }
+  ],
+  "requires": [
+    {
+      "interface": "xhy.identity/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.read/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.write/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.upload/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.ledger/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    }
+  ],
+  "operations": [
+    {
+      "id": "body.edit",
+      "group": "body",
+      "summary": "文章正文替换（article.body.edit）",
+      "inputSchema": "schemas/body.edit.input.json",
+      "outputSchema": "schemas/body.edit.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "body.upload",
+      "group": "body",
+      "summary": "文章正文直传 COS 并替换（article.body.upload）",
+      "inputSchema": "schemas/body.upload.input.json",
+      "outputSchema": "schemas/body.upload.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "categories",
+      "group": "categories",
+      "summary": "文章栏目树只读查询（article.categories）",
+      "inputSchema": "schemas/categories.input.json",
+      "outputSchema": "schemas/categories.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "category.create",
+      "group": "category",
+      "summary": "文章栏目新增（article.category.create）",
+      "inputSchema": "schemas/category.create.input.json",
+      "outputSchema": "schemas/category.create.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article-category"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "category.online",
+      "group": "category",
+      "summary": "文章栏目上线/下线（article.category.online）",
+      "inputSchema": "schemas/category.online.input.json",
+      "outputSchema": "schemas/category.online.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article-category"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "category.remove",
+      "group": "category",
+      "summary": "文章栏目删除（article.category.remove）",
+      "inputSchema": "schemas/category.remove.input.json",
+      "outputSchema": "schemas/category.remove.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article-category"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "category.settings",
+      "group": "category",
+      "summary": "文章栏目设置（article.category.settings）",
+      "inputSchema": "schemas/category.settings.input.json",
+      "outputSchema": "schemas/category.settings.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article-category"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "category.sort",
+      "group": "category",
+      "summary": "文章栏目排序（article.category.sort）",
+      "inputSchema": "schemas/category.sort.input.json",
+      "outputSchema": "schemas/category.sort.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article-category"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "category.update",
+      "group": "category",
+      "summary": "文章栏目编辑（article.category.update）",
+      "inputSchema": "schemas/category.update.input.json",
+      "outputSchema": "schemas/category.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article-category"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "copy",
+      "group": "core",
+      "summary": "文章复制（article.copy）",
+      "inputSchema": "schemas/copy.input.json",
+      "outputSchema": "schemas/copy.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "delete",
+      "group": "core",
+      "summary": "文章批量删除（article.delete）",
+      "inputSchema": "schemas/delete.input.json",
+      "outputSchema": "schemas/delete.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "detail",
+      "group": "core",
+      "summary": "文章详情只读查询（article.detail）",
+      "inputSchema": "schemas/detail.input.json",
+      "outputSchema": "schemas/detail.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "draft.create",
+      "group": "draft",
+      "summary": "文章草稿创建（article.draft.create）",
+      "inputSchema": "schemas/draft.create.input.json",
+      "outputSchema": "schemas/draft.create.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "drafts.create",
+      "group": "drafts",
+      "summary": "文章多篇草稿创建（article.drafts.create）",
+      "inputSchema": "schemas/drafts.create.input.json",
+      "outputSchema": "schemas/drafts.create.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "edit",
+      "group": "core",
+      "summary": "文章标题/摘要/栏目/发布时间编辑（article.edit）",
+      "inputSchema": "schemas/edit.input.json",
+      "outputSchema": "schemas/edit.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "list",
+      "group": "core",
+      "summary": "文章列表只读查询（article.list）",
+      "inputSchema": "schemas/list.input.json",
+      "outputSchema": "schemas/list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "news.export",
+      "group": "news",
+      "summary": "新闻文章摘要导出只读（article.news.export）",
+      "inputSchema": "schemas/news.export.input.json",
+      "outputSchema": "schemas/news.export.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 4,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "publish",
+      "group": "core",
+      "summary": "文章上线/下线（article.publish）",
+      "inputSchema": "schemas/publish.input.json",
+      "outputSchema": "schemas/publish.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 1,
+        "memoryMiB": 512
+      }
+    },
+    {
+      "id": "schedules.cancel",
+      "group": "schedules",
+      "summary": "文章批量取消定时发布（article.schedules.cancel）",
+      "inputSchema": "schemas/schedules.cancel.input.json",
+      "outputSchema": "schemas/schedules.cancel.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "schedules.create",
+      "group": "schedules",
+      "summary": "文章批量定时发布（article.schedules.create）",
+      "inputSchema": "schemas/schedules.create.input.json",
+      "outputSchema": "schemas/schedules.create.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "migrate",
+      "group": "migrate",
+      "summary": "文章迁移（article.migrate）",
+      "inputSchema": "schemas/migrate.input.json",
+      "outputSchema": "schemas/migrate.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "article"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    }
+  ],
+  "contributes": [],
+  "configSchema": "schemas/config.json",
+  "limits": {
+    "timeoutMs": 120000,
+    "memoryMiB": 1024,
+    "maxProcesses": 8,
+    "maxParallel": 2
+  },
+  "tests": {
+    "entry": "selftest.mjs"
+  }
+}

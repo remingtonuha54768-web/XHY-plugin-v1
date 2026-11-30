@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target", "identity", "args"],
+  "properties": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId"],
+      "properties": {
+        "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "branchId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adminId"],
+      "properties": { "adminId": { "type": "string", "pattern": "^[0-9]{1,20}$" } }
+    },
+    "args": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["certId", "confirmCertId"],
+      "properties": {
+        "certId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "confirmCertId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    }
+  }
+}

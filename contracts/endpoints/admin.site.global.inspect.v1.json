@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.site.global.inspect.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/infoApp/web/globalSetting",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/site-global-inspect.input.json",
+  "responseEnvelope": "errno-data"
+}

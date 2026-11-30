@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xhy.local/contracts/module/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifestVersion", "id", "version", "hostApi", "kind", "runtime", "provides", "requires", "operations", "contributes", "limits", "tests"],
+  "properties": {
+    "manifestVersion": { "const": 1 },
+    "id": { "$ref": "#/$defs/id" },
+    "version": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "hostApi": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "kind": { "const": "business" },
+    "runtime": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "entry"],
+      "properties": { "kind": { "enum": ["node", "python"] }, "entry": { "$ref": "#/$defs/path" }, "version": { "type": "string", "minLength": 1, "maxLength": 80 } }
+    },
+    "provides": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["interface", "operation"],
+        "properties": { "interface": { "$ref": "#/$defs/interface" }, "operation": { "$ref": "#/$defs/id" }, "version": { "type": "string", "minLength": 1, "maxLength": 80 } }
+      }
+    },
+    "requires": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["interface", "version", "optional", "scope"],
+        "properties": { "interface": { "$ref": "#/$defs/interface" }, "version": { "type": "string", "minLength": 1, "maxLength": 80 }, "optional": { "type": "boolean" }, "scope": { "enum": ["task", "identity", "invocation"] } }
+      }
+    },
+    "operations": {
+      "type": "array", "minItems": 1, "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "inputSchema", "outputSchema", "effect", "identityType", "resourceScopes", "retryPolicy"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" }, "inputSchema": { "$ref": "#/$defs/path" }, "outputSchema": { "$ref": "#/$defs/path" },
+          "effect": { "enum": ["none", "local", "externalRead", "externalWrite"] },
+          "identityType": { "enum": ["none", "synthetic", "source-wechat", "association", "mms", "super", "deployment"] },
+          "resourceScopes": { "type": "array", "uniqueItems": true, "maxItems": 100, "items": { "$ref": "#/$defs/id" } },
+          "retryPolicy": { "enum": ["never", "safe-read"] },
+          "executor": { "enum": ["isolated", "legacy-isolated", "legacy-write-isolated"] },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "group": { "$ref": "#/$defs/id" },
+          "limits": {
+            "type": "object", "additionalProperties": false,
+            "properties": {
+              "timeoutMs": { "type": "integer", "minimum": 1, "maximum": 86400000 },
+              "memoryMiB": { "type": "integer", "minimum": 16, "maximum": 65536 },
+              "maxProcesses": { "type": "integer", "minimum": 1, "maximum": 128 },
+              "maxParallel": { "type": "integer", "minimum": 1, "maximum": 128 }
+            }
+          }
+        }
+      }
+    },
+    "contributes": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["extension", "operation", "priority", "match"],
+        "properties": { "extension": { "$ref": "#/$defs/interface" }, "operation": { "$ref": "#/$defs/id" }, "priority": { "type": "integer", "minimum": -1000, "maximum": 1000 }, "match": { "type": "object", "maxProperties": 32 } }
+      }
+    },
+    "configSchema": { "$ref": "#/$defs/path" },
+    "limits": {
+      "type": "object", "additionalProperties": false, "required": ["timeoutMs", "memoryMiB", "maxProcesses", "maxParallel"],
+      "properties": { "timeoutMs": { "type": "integer", "minimum": 1, "maximum": 86400000 }, "memoryMiB": { "type": "integer", "minimum": 16, "maximum": 65536 }, "maxProcesses": { "type": "integer", "minimum": 1, "maximum": 128 }, "maxParallel": { "type": "integer", "minimum": 1, "maximum": 128 } }
+    },
+    "tests": {
+      "type": "object", "additionalProperties": false, "required": ["entry"], "properties": { "entry": { "$ref": "#/$defs/path" } }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$", "maxLength": 100 },
+    "interface": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*/v[1-9][0-9]*$", "maxLength": 120 },
+    "path": { "type": "string", "minLength": 1, "maxLength": 240 }
+  }
+}

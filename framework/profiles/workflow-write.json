@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "synthetic-write-postprocess",
+  "modules": [
+    {
+      "id": "synthetic.workflow-writer-node",
+      "version": "1.0.0",
+      "config": {
+        "ignoreEffectError": true
+      }
+    },
+    {
+      "id": "synthetic.extension-python",
+      "version": "1.0.0",
+      "config": {
+        "fail": true
+      }
+    }
+  ],
+  "bindings": {}
+}

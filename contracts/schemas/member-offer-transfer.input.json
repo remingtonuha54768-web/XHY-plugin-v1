@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "offerIds": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "branchId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "jobIds": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "transferType": { "const": 2 }
+  },
+  "required": ["shId", "offerIds", "branchId", "jobIds", "transferType"],
+  "additionalProperties": false
+}

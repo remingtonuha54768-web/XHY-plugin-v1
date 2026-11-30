@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "categoryName": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "parentSn": { "type": "integer", "minimum": 0 }
+  },
+  "required": ["shId", "categoryName", "parentSn"],
+  "additionalProperties": false
+}

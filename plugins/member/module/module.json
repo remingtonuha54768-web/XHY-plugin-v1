@@ -1,0 +1,956 @@
+{
+  "manifestVersion": 1,
+  "id": "member",
+  "version": "2.0.1",
+  "hostApi": "^1.0.0",
+  "kind": "business",
+  "runtime": {
+    "kind": "node",
+    "entry": "worker.mjs",
+    "version": ">=24.0.0"
+  },
+  "provides": [
+    {
+      "interface": "member.applications.list/v1",
+      "operation": "applications.list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.applications.detail/v1",
+      "operation": "applications.detail",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.applications.audit/v1",
+      "operation": "applications.audit",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.batch.allocate-admin/v1",
+      "operation": "batch.allocate-admin",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.batch.depart/v1",
+      "operation": "batch.depart",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.batch.expire/v1",
+      "operation": "batch.expire",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.batch.member-no/v1",
+      "operation": "batch.member-no",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.batch.payed-to/v1",
+      "operation": "batch.payed-to",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.create/v1",
+      "operation": "create",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.depart/v1",
+      "operation": "depart",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.export/v1",
+      "operation": "export",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.fees.import/v1",
+      "operation": "fees.import",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.fees.inspect/v1",
+      "operation": "fees.inspect",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.fields.list/v1",
+      "operation": "fields.list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.fields.update/v1",
+      "operation": "fields.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.follows.create/v1",
+      "operation": "follows.create",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.follows.delete/v1",
+      "operation": "follows.delete",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.follows.types.list/v1",
+      "operation": "follows.types.list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.follows.update/v1",
+      "operation": "follows.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.follows.list/v1",
+      "operation": "follows.list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.import/v1",
+      "operation": "import",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.inspect/v1",
+      "operation": "inspect",
+      "version": "1.0.1"
+    },
+    {
+      "interface": "member.list/v1",
+      "operation": "list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.offers.batch.depart/v1",
+      "operation": "offers.batch.depart",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.offers.delete/v1",
+      "operation": "offers.delete",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.offers.depart/v1",
+      "operation": "offers.depart",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.offers.detail/v1",
+      "operation": "offers.detail",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.offers.quick.create/v1",
+      "operation": "offers.quick.create",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.offers.transfer/v1",
+      "operation": "offers.transfer",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.offers.list/v1",
+      "operation": "offers.list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.regions.list/v1",
+      "operation": "regions.list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.tags.list/v1",
+      "operation": "tags.list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.tags.update/v1",
+      "operation": "tags.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.pool.read/v1",
+      "operation": "pool.read",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.pool.create/v1",
+      "operation": "pool.create",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.pool.delete/v1",
+      "operation": "pool.delete",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.expert.inspect/v1",
+      "operation": "expert.inspect",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.expert.check/v1",
+      "operation": "expert.check",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.expert.apply/v1",
+      "operation": "expert.apply",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "member.expert.verify/v1",
+      "operation": "expert.verify",
+      "version": "1.0.0"
+    }
+  ],
+  "requires": [
+    {
+      "interface": "xhy.identity/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    },
+    {
+      "interface": "xhy.admin.read/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    },
+    {
+      "interface": "xhy.admin.write/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    },
+    {
+      "interface": "xhy.admin.upload/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    },
+    {
+      "interface": "xhy.super.read/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    },
+    {
+      "interface": "xhy.super.write/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": true
+    }
+  ],
+  "operations": [
+    {
+      "id": "applications.list",
+      "group": "applications",
+      "summary": "入会申请查询与单节点审核",
+      "inputSchema": "schemas/applications.list.input.json",
+      "outputSchema": "schemas/applications.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 200000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "applications.detail",
+      "group": "applications",
+      "summary": "入会申请查询与单节点审核",
+      "inputSchema": "schemas/applications.detail.input.json",
+      "outputSchema": "schemas/applications.detail.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 200000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "applications.audit",
+      "group": "applications",
+      "summary": "入会申请查询与单节点审核",
+      "inputSchema": "schemas/applications.audit.input.json",
+      "outputSchema": "schemas/applications.audit.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member-application"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 200000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "batch.allocate-admin",
+      "group": "batch",
+      "summary": "批量分配会员管理员模块（member.batch.allocate-admin）",
+      "inputSchema": "schemas/batch.allocate-admin.input.json",
+      "outputSchema": "schemas/batch.allocate-admin.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "batch.depart",
+      "group": "batch",
+      "summary": "批量会员退会模块（member.batch.depart）",
+      "inputSchema": "schemas/batch.depart.input.json",
+      "outputSchema": "schemas/batch.depart.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "batch.expire",
+      "group": "batch",
+      "summary": "批量会员会籍到期时间模块（member.batch.expire）",
+      "inputSchema": "schemas/batch.expire.input.json",
+      "outputSchema": "schemas/batch.expire.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "batch.member-no",
+      "group": "batch",
+      "summary": "批量生成会员编号模块（member.batch.memberNo）",
+      "inputSchema": "schemas/batch.member-no.input.json",
+      "outputSchema": "schemas/batch.member-no.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "batch.payed-to",
+      "group": "batch",
+      "summary": "批量会员已缴费至模块（member.batch.payed-to）",
+      "inputSchema": "schemas/batch.payed-to.input.json",
+      "outputSchema": "schemas/batch.payed-to.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "create",
+      "group": "core",
+      "summary": "会员新增模块（member.create）",
+      "inputSchema": "schemas/create.input.json",
+      "outputSchema": "schemas/create.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "depart",
+      "group": "depart",
+      "summary": "会员退会模块（member.depart）",
+      "inputSchema": "schemas/depart.input.json",
+      "outputSchema": "schemas/depart.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "export",
+      "group": "export",
+      "summary": "会员导出任务写模块（member.export）",
+      "inputSchema": "schemas/export.input.json",
+      "outputSchema": "schemas/export.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "fees.import",
+      "group": "fees",
+      "summary": "会员缴费记录导入写模块（member.fees.import）",
+      "inputSchema": "schemas/fees.import.input.json",
+      "outputSchema": "schemas/fees.import.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "fees.inspect",
+      "group": "fees",
+      "summary": "会员缴费记录只读模块（member.fees.inspect）",
+      "inputSchema": "schemas/fees.inspect.input.json",
+      "outputSchema": "schemas/fees.inspect.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "fields.list",
+      "group": "fields",
+      "summary": "会员字段元数据只读模块（member.fields.list）",
+      "inputSchema": "schemas/fields.list.input.json",
+      "outputSchema": "schemas/fields.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "fields.update",
+      "group": "fields",
+      "summary": "会员字段更新模块（member.fields.update）",
+      "inputSchema": "schemas/fields.update.input.json",
+      "outputSchema": "schemas/fields.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "follows.create",
+      "group": "follows",
+      "summary": "会员跟进新建模块（member.follows.create）",
+      "inputSchema": "schemas/follows.create.input.json",
+      "outputSchema": "schemas/follows.create.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "follows.delete",
+      "group": "follows",
+      "summary": "会员跟进删除模块（member.follows.delete）",
+      "inputSchema": "schemas/follows.delete.input.json",
+      "outputSchema": "schemas/follows.delete.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "follows.types.list",
+      "group": "follows",
+      "summary": "会员跟进类型列表模块（member.follows.types.list）",
+      "inputSchema": "schemas/follows.types.list.input.json",
+      "outputSchema": "schemas/follows.types.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4,
+        "memoryMiB": 256
+      }
+    },
+    {
+      "id": "follows.update",
+      "group": "follows",
+      "summary": "会员跟进更新模块（member.follows.update）",
+      "inputSchema": "schemas/follows.update.input.json",
+      "outputSchema": "schemas/follows.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "follows.list",
+      "group": "follows",
+      "summary": "会员跟进记录列表模块（member.follows.list）",
+      "inputSchema": "schemas/follows.list.input.json",
+      "outputSchema": "schemas/follows.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4,
+        "memoryMiB": 256
+      }
+    },
+    {
+      "id": "import",
+      "group": "import",
+      "summary": "会员 Excel 导入模块（member.import）",
+      "inputSchema": "schemas/import.input.json",
+      "outputSchema": "schemas/import.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "inspect",
+      "group": "core",
+      "summary": "会员详情只读模块（member.inspect）",
+      "inputSchema": "schemas/inspect.input.json",
+      "outputSchema": "schemas/inspect.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "list",
+      "group": "core",
+      "summary": "会员列表只读模块（member.list）",
+      "inputSchema": "schemas/list.input.json",
+      "outputSchema": "schemas/list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "offers.batch.depart",
+      "group": "offers",
+      "summary": "批量任职离任模块（member.offers.batch.depart）",
+      "inputSchema": "schemas/offers.batch.depart.input.json",
+      "outputSchema": "schemas/offers.batch.depart.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "offers.delete",
+      "group": "offers",
+      "summary": "删除会员任职模块（member.offers.delete）",
+      "inputSchema": "schemas/offers.delete.input.json",
+      "outputSchema": "schemas/offers.delete.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "offers.depart",
+      "group": "offers",
+      "summary": "会员任职离任模块（member.offers.depart）",
+      "inputSchema": "schemas/offers.depart.input.json",
+      "outputSchema": "schemas/offers.depart.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "offers.detail",
+      "group": "offers",
+      "summary": "会员任职详情只读模块（member.offers.detail）",
+      "inputSchema": "schemas/offers.detail.input.json",
+      "outputSchema": "schemas/offers.detail.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "offers.quick.create",
+      "group": "offers",
+      "summary": "快速添加会员任职模块（member.offers.quick.create）",
+      "inputSchema": "schemas/offers.quick.create.input.json",
+      "outputSchema": "schemas/offers.quick.create.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "offers.transfer",
+      "group": "offers",
+      "summary": "任职机构/职务修改模块（member.offers.transfer）",
+      "inputSchema": "schemas/offers.transfer.input.json",
+      "outputSchema": "schemas/offers.transfer.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "offers.list",
+      "group": "offers",
+      "summary": "会员任职列表只读模块（member.offers.list）",
+      "inputSchema": "schemas/offers.list.input.json",
+      "outputSchema": "schemas/offers.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "regions.list",
+      "group": "regions",
+      "summary": "会员区域树模块（member.regions.list）",
+      "inputSchema": "schemas/regions.list.input.json",
+      "outputSchema": "schemas/regions.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4,
+        "memoryMiB": 256
+      }
+    },
+    {
+      "id": "tags.list",
+      "group": "tags",
+      "summary": "会员标签组只读模块（member.tags.list）",
+      "inputSchema": "schemas/tags.list.input.json",
+      "outputSchema": "schemas/tags.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "tags.update",
+      "group": "tags",
+      "summary": "会员标签更新模块（member.tags.update）",
+      "inputSchema": "schemas/tags.update.input.json",
+      "outputSchema": "schemas/tags.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "pool.read",
+      "group": "field-pool",
+      "summary": "超管字段池只读查询（userPool/memberPool/companyPool）",
+      "inputSchema": "schemas/pool.read.input.json",
+      "outputSchema": "schemas/pool.read.output.json",
+      "effect": "externalRead",
+      "identityType": "super",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "pool.create",
+      "group": "field-pool",
+      "summary": "超管字段池新增字段（field-api create）",
+      "inputSchema": "schemas/pool.create.input.json",
+      "outputSchema": "schemas/pool.create.output.json",
+      "effect": "externalWrite",
+      "identityType": "super",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member-field-pool"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 90000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "pool.delete",
+      "group": "field-pool",
+      "summary": "超管字段池删除字段（field-api delete）",
+      "inputSchema": "schemas/pool.delete.input.json",
+      "outputSchema": "schemas/pool.delete.output.json",
+      "effect": "externalWrite",
+      "identityType": "super",
+      "executor": "isolated",
+      "resourceScopes": [
+        "member-field-pool"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 90000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "expert.inspect",
+      "group": "expert-form",
+      "summary": "专家字段与申请表模板只读盘点（expert-form inspect）",
+      "inputSchema": "schemas/expert.inspect.input.json",
+      "outputSchema": "schemas/expert.inspect.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "expert.check",
+      "group": "expert-form",
+      "summary": "专家表单计划只读预检（expert-form check）",
+      "inputSchema": "schemas/expert.check.input.json",
+      "outputSchema": "schemas/expert.check.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "expert.apply",
+      "group": "expert-form",
+      "summary": "专家表单计划执行与模板上传（expert-form apply）",
+      "inputSchema": "schemas/expert.apply.input.json",
+      "outputSchema": "schemas/expert.apply.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "expert-form"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "expert.verify",
+      "group": "expert-form",
+      "summary": "专家表单落地只读核验（expert-form verify）",
+      "inputSchema": "schemas/expert.verify.input.json",
+      "outputSchema": "schemas/expert.verify.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    }
+  ],
+  "contributes": [],
+  "configSchema": "schemas/config.json",
+  "limits": {
+    "timeoutMs": 120000,
+    "memoryMiB": 512,
+    "maxProcesses": 8,
+    "maxParallel": 2
+  },
+  "tests": {
+    "entry": "selftest.mjs"
+  }
+}

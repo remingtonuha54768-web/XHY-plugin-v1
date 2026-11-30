@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "capabilityId": {
+      "enum": [
+        "activity.registrations.tags.add",
+        "activity.registrations.tags.remove"
+      ]
+    },
+    "status": {
+      "const": "completed"
+    },
+    "effect": {
+      "const": "write"
+    },
+    "executionBoundary": {
+      "const": "isolated"
+    },
+    "writeTracking": {
+      "const": "framework-broker"
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "branchId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "shId",
+        "branchId",
+        "adminId"
+      ],
+      "additionalProperties": false
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "tagType": {
+          "enum": [
+            2,
+            3
+          ]
+        },
+        "tagId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "registrationIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,19}$"
+          },
+          "minItems": 1
+        },
+        "updatedCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "verified": {
+          "const": true
+        },
+        "reportFile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reportSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "activityId",
+        "tagType",
+        "tagId",
+        "registrationIds",
+        "updatedCount",
+        "verified",
+        "reportFile",
+        "reportSha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "capabilityId",
+    "status",
+    "effect",
+    "executionBoundary",
+    "writeTracking",
+    "identity",
+    "data"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.cert.records.batch-online.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/cert/batchOnlineMemberCert",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/cert-records-batch-online.input.json",
+  "responseEnvelope": "errno-data"
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.invoice.mark-invoiced.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/pay_notify/batchInvoice",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/invoice-mark-invoiced.input.json",
+  "responseEnvelope": "errno-data",
+  "verification": {
+    "readContractId": "admin.invoice.orders.list.v1",
+    "targetParam": "notifyIds",
+    "lookupParam": "outTradeNo",
+    "rowIdField": "id",
+    "statusField": "invoiceStatus",
+    "equals": 1
+  }
+}

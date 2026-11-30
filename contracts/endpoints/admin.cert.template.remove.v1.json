@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.cert.template.remove.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/cert/deleteCert",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/cert-template-remove.input.json",
+  "responseEnvelope": "errno-data"
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.form-config.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/chamberConfig/formConfig",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/member-form-config.input.json",
+  "responseEnvelope": "errno-data"
+}

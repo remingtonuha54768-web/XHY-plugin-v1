@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "storeId", "ownerId", "kind", "plan", "pins", "referenceDigest"],
+  "properties": {
+    "schemaVersion": { "const": 1 }, "storeId": { "type": "string", "pattern": "^[a-f0-9-]{36}$" },
+    "ownerId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" }, "kind": { "enum": ["task", "pending"] },
+    "referenceDigest": { "$ref": "#/$defs/hash" },
+    "plan": { "type": "object", "additionalProperties": false, "required": ["schemaVersion", "id", "hostApi", "modules", "services", "edges", "order", "missingOptional", "digest"],
+      "properties": {
+        "schemaVersion": { "const": 1 }, "id": { "type": "string" }, "hostApi": { "const": "1.0.0" }, "digest": { "$ref": "#/$defs/hash" },
+        "modules": { "type": "array", "maxItems": 100, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "version", "digest", "config", "source"],
+          "properties": {
+            "id": { "type": "string" }, "version": { "type": "string" }, "digest": { "$ref": "#/$defs/hash" }, "config": { "type": "object" }, "source": { "type": "string" },
+            "operationPolicy": {
+              "type": "object", "additionalProperties": false,
+              "properties": {
+                "allowEffects": { "type": "array", "uniqueItems": true, "minItems": 1, "maxItems": 4, "items": { "enum": ["none", "local", "externalRead", "externalWrite"] } },
+                "allowOperations": { "type": "array", "uniqueItems": true, "maxItems": 100, "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$", "maxLength": 100 } },
+                "denyOperations": { "type": "array", "uniqueItems": true, "maxItems": 100, "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$", "maxLength": 100 } }
+              }
+            }
+          }
+        } },
+        "services": { "type": "object", "additionalProperties": {
+          "type": "object", "additionalProperties": false, "required": ["module", "version", "digest", "operation", "serviceVersion", "source"],
+          "properties": { "module": { "type": "string" }, "version": { "type": "string" }, "digest": { "$ref": "#/$defs/hash" }, "operation": { "type": "string" }, "serviceVersion": { "type": "string" }, "source": { "type": "string" } }
+        } },
+        "platformServices": { "type": "object", "maxProperties": 16, "additionalProperties": {
+          "type": "object", "additionalProperties": false, "required": ["provider", "interface", "operation", "effect", "serviceVersion", "source"],
+          "properties": {
+            "interface": { "enum": ["synthetic.identity/v1", "synthetic.request/v1", "xhy.identity/v1", "xhy.admin.read/v1", "xhy.admin.write/v1", "xhy.admin.upload/v1", "xhy.admin.ledger/v1", "xhy.super.read/v1", "xhy.super.write/v1"] },
+            "operation": { "enum": ["identify", "read", "write", "upload", "ledger"] },
+            "effect": { "enum": ["none", "externalRead", "externalWrite"] }, "serviceVersion": { "const": "1.0.0" }, "source": { "type": "string" },
+            "provider": {
+              "oneOf": [
+                {
+                  "type": "object", "additionalProperties": false, "required": ["id", "kind", "directory", "serviceId", "instanceId", "frameworkDigest"],
+                  "properties": {
+                    "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$", "maxLength": 100 }, "kind": { "const": "synthetic-read" },
+                    "directory": { "type": "string", "minLength": 1, "maxLength": 1024 }, "serviceId": { "type": "string", "pattern": "^[a-f0-9-]{36}$" },
+                    "instanceId": { "type": "string", "pattern": "^[a-f0-9-]{36}$" }, "frameworkDigest": { "$ref": "#/$defs/hash" }
+                  }
+                },
+                {
+                  "type": "object", "additionalProperties": false, "required": ["id", "kind", "origin", "sessionDir", "protectScript", "frameworkDigest"],
+                  "properties": {
+                    "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$", "maxLength": 100 }, "kind": { "const": "xhy-admin" },
+                    "origin": { "const": "https://www.shanghuiyi.com" },
+                    "sessionDir": { "type": "string", "minLength": 1, "maxLength": 1024 },
+                    "protectScript": { "type": "string", "minLength": 1, "maxLength": 1024 },
+                    "allowedUploadDirs": { "type": "array", "uniqueItems": true, "maxItems": 16, "items": { "type": "string", "minLength": 1, "maxLength": 1024 } },
+                    "frameworkDigest": { "$ref": "#/$defs/hash" },
+                    "timeoutMs": { "type": "integer", "minimum": 1000, "maximum": 300000 }
+                  }
+                },
+                {
+                  "type": "object", "additionalProperties": false, "required": ["id", "kind", "origin", "credentialFile", "protectScript", "frameworkDigest"],
+                  "properties": {
+                    "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$", "maxLength": 100 }, "kind": { "const": "xhy-super" },
+                    "origin": { "const": "https://www.shanghuiyi.com" },
+                    "credentialFile": { "type": "string", "minLength": 1, "maxLength": 1024 },
+                    "protectScript": { "type": "string", "minLength": 1, "maxLength": 1024 },
+                    "consoleVersion": { "type": "string", "minLength": 1, "maxLength": 80 },
+                    "chamberSessionDir": { "type": "string", "minLength": 1, "maxLength": 1024 },
+                    "deployOrigin": { "const": "https://wd.xiehuiyi.com" },
+                    "deployPasswordFile": { "type": "string", "minLength": 1, "maxLength": 1024 },
+                    "allowedUploadDirs": { "type": "array", "uniqueItems": true, "maxItems": 16, "items": { "type": "string", "minLength": 1, "maxLength": 1024 } },
+                    "frameworkDigest": { "$ref": "#/$defs/hash" },
+                    "timeoutMs": { "type": "integer", "minimum": 1000, "maximum": 300000 }
+                  }
+                }
+              ]
+            }
+          }
+        } },
+        "edges": { "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["from", "to", "interface", "scope", "optional"],
+          "properties": { "from": { "type": "string" }, "to": { "type": "string" }, "interface": { "type": "string" }, "scope": { "enum": ["task", "identity", "invocation"] }, "optional": { "type": "boolean" } }
+        } },
+        "order": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "missingOptional": { "type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["module", "interface"], "properties": { "module": { "type": "string" }, "interface": { "type": "string" } }
+        } }
+      } },
+    "pins": { "type": "array", "maxItems": 100, "items": { "type": "object", "additionalProperties": false, "required": ["id", "version", "recordDigest"],
+      "properties": { "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$", "maxLength": 100 }, "version": { "type": "string", "maxLength": 80 }, "recordDigest": { "$ref": "#/$defs/hash" } }
+    } }
+  },
+  "$defs": { "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" } }
+}

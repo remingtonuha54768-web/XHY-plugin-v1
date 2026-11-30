@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "required": [
+    "key",
+    "url",
+    "asset"
+  ],
+  "properties": {
+    "key": {
+      "type": "string",
+      "pattern": "^shy/[0-9]+/"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "bytes",
+        "mime"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

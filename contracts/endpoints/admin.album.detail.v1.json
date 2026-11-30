@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.album.detail.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/album/{albumId}/detail",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/album-detail.input.json",
+  "responseEnvelope": "errno-data"
+}

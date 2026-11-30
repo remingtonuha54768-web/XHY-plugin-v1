@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.site.module.create.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/infoApp/web/addModule",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/site-module-create.input.json",
+  "responseEnvelope": "errno-data"
+}

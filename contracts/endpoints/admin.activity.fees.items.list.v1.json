@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.fees.items.list.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/signUp/feeList",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-fee-items-list.input.json",
+  "responseEnvelope": "errno-data"
+}

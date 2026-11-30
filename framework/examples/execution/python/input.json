@@ -1,0 +1,4 @@
+{ "type": "object", "additionalProperties": false, "required": ["mode", "text", "sourceId"], "properties": {
+  "mode": { "type": "string" }, "text": { "type": "string", "maxLength": 1000 }, "sourceId": { "type": "string", "pattern": "^[0-9]+$" },
+  "delayMs": { "type": "integer", "minimum": 0, "maximum": 10000 }
+} }

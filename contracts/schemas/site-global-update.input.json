@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "siteId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "themeColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+  },
+  "required": ["shId", "siteId", "themeColor"],
+  "additionalProperties": false
+}

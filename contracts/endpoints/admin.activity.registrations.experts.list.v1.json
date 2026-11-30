@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.registrations.experts.list.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/signUp/signUpExpertList",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-registration-experts-list.input.json",
+  "responseEnvelope": "errno-data"
+}

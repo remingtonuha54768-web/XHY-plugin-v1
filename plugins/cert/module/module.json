@@ -1,0 +1,587 @@
+{
+  "manifestVersion": 1,
+  "id": "cert",
+  "version": "2.0.1",
+  "hostApi": "^1.0.0",
+  "kind": "business",
+  "runtime": {
+    "kind": "node",
+    "entry": "worker.mjs",
+    "version": ">=24.0.0"
+  },
+  "provides": [
+    {
+      "interface": "cert.records.detail/v1",
+      "operation": "records.detail",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.records.image.clear/v1",
+      "operation": "records.image.clear",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.images.preview/v1",
+      "operation": "images.preview",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.images.update/v1",
+      "operation": "images.update",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.records.field.update/v1",
+      "operation": "records.field.update",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.records.status.update/v1",
+      "operation": "records.status.update",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.records.list/v1",
+      "operation": "records.list",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.records.batch.delete/v1",
+      "operation": "records.batch.delete",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.records.batch.online/v1",
+      "operation": "records.batch.online",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.template.create/v1",
+      "operation": "template.create",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.template.default/v1",
+      "operation": "template.default",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.templates.detail/v1",
+      "operation": "templates.detail",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.template.field.remove/v1",
+      "operation": "template.field.remove",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.template.field.required/v1",
+      "operation": "template.field.required",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.template.field.save/v1",
+      "operation": "template.field.save",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.template.field.update/v1",
+      "operation": "template.field.update",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.template.fields.inspect/v1",
+      "operation": "template.fields.inspect",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.template.page.add/v1",
+      "operation": "template.page.add",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.template.page.remove/v1",
+      "operation": "template.page.remove",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.template.page.update/v1",
+      "operation": "template.page.update",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.template.remove/v1",
+      "operation": "template.remove",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.template.update/v1",
+      "operation": "template.update",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.templates.list/v1",
+      "operation": "templates.list",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "cert.records.remove/v1",
+      "operation": "records.remove",
+      "version": "2.0.0"
+    }
+  ],
+  "requires": [
+    {
+      "interface": "xhy.identity/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.read/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.write/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    }
+  ],
+  "operations": [
+    {
+      "id": "records.detail",
+      "group": "records",
+      "summary": "持证记录详情只读查询（cert.records.detail）",
+      "inputSchema": "schemas/records.detail.input.json",
+      "outputSchema": "schemas/records.detail.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "records.image.clear",
+      "group": "records",
+      "summary": "持证记录证书图片清除（cert.records.image.clear）",
+      "inputSchema": "schemas/records.image.clear.input.json",
+      "outputSchema": "schemas/records.image.clear.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "cert"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "images.preview",
+      "group": "images",
+      "summary": "证书图片更新预检（cert.images.preview）",
+      "inputSchema": "schemas/images.preview.input.json",
+      "outputSchema": "schemas/images.preview.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "images.update",
+      "group": "images",
+      "summary": "证书图片更新与全量审计（cert.images.update）",
+      "inputSchema": "schemas/images.update.input.json",
+      "outputSchema": "schemas/images.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "cert"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "records.field.update",
+      "group": "records",
+      "summary": "持证记录单字段更新（cert.records.field.update）",
+      "inputSchema": "schemas/records.field.update.input.json",
+      "outputSchema": "schemas/records.field.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "cert"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "records.status.update",
+      "group": "records",
+      "summary": "持证记录颁发状态更新（cert.records.status.update）",
+      "inputSchema": "schemas/records.status.update.input.json",
+      "outputSchema": "schemas/records.status.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "cert"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "records.list",
+      "group": "records",
+      "summary": "持证记录列表只读查询（cert.records.list）",
+      "inputSchema": "schemas/records.list.input.json",
+      "outputSchema": "schemas/records.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "records.batch.delete",
+      "group": "records",
+      "summary": "持证记录批量删除（cert.records.batch.delete）",
+      "inputSchema": "schemas/records.batch.delete.input.json",
+      "outputSchema": "schemas/records.batch.delete.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "records.batch.online",
+      "group": "records",
+      "summary": "持证记录批量上线/下线（cert.records.batch.online）",
+      "inputSchema": "schemas/records.batch.online.input.json",
+      "outputSchema": "schemas/records.batch.online.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "template.create",
+      "group": "template",
+      "summary": "证书模板创建（cert.template.create）",
+      "inputSchema": "schemas/template.create.input.json",
+      "outputSchema": "schemas/template.create.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate-template"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "template.default",
+      "group": "template",
+      "summary": "个人会员默认证书模板设置（cert.template.default）",
+      "inputSchema": "schemas/template.default.input.json",
+      "outputSchema": "schemas/template.default.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate-template"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "templates.detail",
+      "group": "templates",
+      "summary": "证书模板详情只读查询（cert.templates.detail）",
+      "inputSchema": "schemas/templates.detail.input.json",
+      "outputSchema": "schemas/templates.detail.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "template.field.remove",
+      "group": "template",
+      "summary": "证书模板字段删除（cert.template.field.remove）",
+      "inputSchema": "schemas/template.field.remove.input.json",
+      "outputSchema": "schemas/template.field.remove.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate-template"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "template.field.required",
+      "group": "template",
+      "summary": "证书模板字段必填设置（cert.template.field.required）",
+      "inputSchema": "schemas/template.field.required.input.json",
+      "outputSchema": "schemas/template.field.required.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "template.field.save",
+      "group": "template",
+      "summary": "证书模板字段新增（cert.template.field.save）",
+      "inputSchema": "schemas/template.field.save.input.json",
+      "outputSchema": "schemas/template.field.save.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate-template"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "template.field.update",
+      "group": "template",
+      "summary": "证书模板字段编辑（cert.template.field.update）",
+      "inputSchema": "schemas/template.field.update.input.json",
+      "outputSchema": "schemas/template.field.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate-template"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "template.fields.inspect",
+      "group": "template",
+      "summary": "证书模板字段配置只读查询（cert.template.fields.inspect）",
+      "inputSchema": "schemas/template.fields.inspect.input.json",
+      "outputSchema": "schemas/template.fields.inspect.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "template.page.add",
+      "group": "template",
+      "summary": "证书模板页面新增（cert.template.page.add）",
+      "inputSchema": "schemas/template.page.add.input.json",
+      "outputSchema": "schemas/template.page.add.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate-template"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "template.page.remove",
+      "group": "template",
+      "summary": "证书模板页面删除（cert.template.page.remove）",
+      "inputSchema": "schemas/template.page.remove.input.json",
+      "outputSchema": "schemas/template.page.remove.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate-template"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "template.page.update",
+      "group": "template",
+      "summary": "证书模板页面改名（cert.template.page.update）",
+      "inputSchema": "schemas/template.page.update.input.json",
+      "outputSchema": "schemas/template.page.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate-template"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "template.remove",
+      "group": "template",
+      "summary": "证书模板删除（cert.template.remove）",
+      "inputSchema": "schemas/template.remove.input.json",
+      "outputSchema": "schemas/template.remove.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate-template"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "template.update",
+      "group": "template",
+      "summary": "证书模板编辑（cert.template.update）",
+      "inputSchema": "schemas/template.update.input.json",
+      "outputSchema": "schemas/template.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate-template"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "templates.list",
+      "group": "templates",
+      "summary": "证书模板列表只读查询（cert.templates.list）",
+      "inputSchema": "schemas/templates.list.input.json",
+      "outputSchema": "schemas/templates.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "records.remove",
+      "group": "records",
+      "summary": "持证记录单条删除（cert.records.remove）",
+      "inputSchema": "schemas/records.remove.input.json",
+      "outputSchema": "schemas/records.remove.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "certificate"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    }
+  ],
+  "contributes": [],
+  "configSchema": "schemas/config.json",
+  "limits": {
+    "timeoutMs": 120000,
+    "memoryMiB": 512,
+    "maxProcesses": 8,
+    "maxParallel": 2
+  },
+  "tests": {
+    "entry": "selftest.mjs"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "ids": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "online": { "enum": [0, 1] },
+    "certId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "certType": { "enum": [1, 2] }
+  },
+  "required": ["shId", "ids", "online", "certId", "certType"],
+  "additionalProperties": false
+}

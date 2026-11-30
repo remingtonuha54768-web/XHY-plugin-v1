@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.agendas.list.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/activity/needChosenAgenda",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-agendas.input.json",
+  "responseEnvelope": "errno-data"
+}

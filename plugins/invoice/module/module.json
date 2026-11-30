@@ -1,0 +1,152 @@
+{
+  "manifestVersion": 1,
+  "id": "invoice",
+  "version": "2.1.7",
+  "hostApi": "^1.0.0",
+  "kind": "business",
+  "runtime": {
+    "kind": "node",
+    "entry": "worker.mjs",
+    "version": ">=24.0.0"
+  },
+  "provides": [
+    {
+      "interface": "invoice.detail.inspect/v1",
+      "operation": "detail",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "invoice.orders.list/v1",
+      "operation": "orders.list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "invoice.orders.export/v1",
+      "operation": "orders.export",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "invoice.orders.mark-invoiced.preview/v1",
+      "operation": "orders.mark-invoiced.preview",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "invoice.orders.mark-invoiced/v1",
+      "operation": "orders.mark-invoiced",
+      "version": "1.0.0"
+    }
+  ],
+  "requires": [
+    {
+      "interface": "xhy.identity/v1",
+      "version": "^1.0.0",
+      "optional": false,
+      "scope": "identity"
+    },
+    {
+      "interface": "xhy.admin.read/v1",
+      "version": "^1.0.0",
+      "optional": false,
+      "scope": "identity"
+    },
+    {
+      "interface": "xhy.admin.write/v1",
+      "version": "^1.0.0",
+      "optional": false,
+      "scope": "identity"
+    },
+    {
+      "interface": "xhy.admin.ledger/v1",
+      "version": "^1.0.0",
+      "optional": false,
+      "scope": "identity"
+    }
+  ],
+  "operations": [
+    {
+      "id": "detail",
+      "group": "core",
+      "summary": "发票详情原生只读模块（invoice.detail.inspect）",
+      "inputSchema": "schemas/detail.input.json",
+      "outputSchema": "schemas/detail.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "orders.list",
+      "group": "orders",
+      "summary": "服务订单/开票状态原生只读模块（invoice.orders.list）",
+      "inputSchema": "schemas/orders.list.input.json",
+      "outputSchema": "schemas/orders.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "orders.export",
+      "group": "orders",
+      "summary": "会费/发票订单原生只读导出模块（invoice.orders.export）",
+      "inputSchema": "schemas/orders.export.input.json",
+      "outputSchema": "schemas/orders.export.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "orders.mark-invoiced.preview",
+      "group": "orders",
+      "summary": "逐单预检开票资格（只读）",
+      "inputSchema": "schemas/orders.mark-invoiced.input.json",
+      "outputSchema": "schemas/orders.mark-invoiced.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": { "timeoutMs": 300000, "maxParallel": 2 }
+    },
+    {
+      "id": "orders.mark-invoiced",
+      "group": "orders",
+      "summary": "经逐单预检后标记已开票并回查（无需开票订单需对话授权）",
+      "inputSchema": "schemas/orders.mark-invoiced.input.json",
+      "outputSchema": "schemas/orders.mark-invoiced.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": ["association.invoice.orders"],
+      "retryPolicy": "never",
+      "limits": { "timeoutMs": 300000, "maxParallel": 1 }
+    }
+  ],
+  "contributes": [],
+  "configSchema": "schemas/config.json",
+  "limits": {
+    "timeoutMs": 120000,
+    "memoryMiB": 512,
+    "maxProcesses": 8,
+    "maxParallel": 2
+  },
+  "tests": {
+    "entry": "selftest.mjs"
+  }
+}

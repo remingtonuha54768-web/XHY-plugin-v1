@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "site-module-create/v1",
+  "endpoint": "/infoApp/web/addModule",
+  "method": "POST",
+  "encoding": "json",
+  "supportedShowTypes": [
+    0,
+    3,
+    4,
+    5,
+    19
+  ],
+  "correlation": {
+    "0": "unique-temporary-title-then-finalize",
+    "3": "unique-temporary-title-then-finalize",
+    "4": "unique-temporary-title-then-finalize",
+    "5": "unique-temporary-title-then-finalize",
+    "19": "unique-html-comment"
+  },
+  "verification": "new-id-and-unique-marker-and-parent-type-and-submitted-settings-and-non-target-world",
+  "serverDefaults": "retain-new-object-extra-settings-in-readback-and-finalization",
+  "retryUnknown": false,
+  "sourceRef": "docs/协会官网原生列表新增与验证.md",
+  "limitations": [
+    "Create may immediately publish the temporary title",
+    "Marker removal or multiple matches remain unresolved and are never replayed",
+    "No server idempotency contract is verified"
+  ],
+  "containerSourceRef": "docs/协会官网容器与子模块验证.md"
+}

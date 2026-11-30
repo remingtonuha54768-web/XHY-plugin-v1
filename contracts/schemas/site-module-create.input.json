@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "siteId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "templateModuleId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+  },
+  "required": ["shId", "siteId", "title", "templateModuleId"],
+  "additionalProperties": false
+}

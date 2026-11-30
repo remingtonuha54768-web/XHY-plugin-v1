@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "version": "3.14.7",
+  "versionRange": ">=3.10.0 <4",
+  "platform": "win32",
+  "pointerBits": 64,
+  "executableSha256": "4942b86a6597e5aee0128daa00050ed79bc21f6e709a78eb19cbfeb0c2f39ac9",
+  "flags": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "dependencies": "stdlib-only"
+}

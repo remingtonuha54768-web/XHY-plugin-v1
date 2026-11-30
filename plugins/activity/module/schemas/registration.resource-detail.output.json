@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "capabilityId": {
+      "const": "activity.resources.detail"
+    },
+    "status": {
+      "const": "completed"
+    },
+    "effect": {
+      "const": "read"
+    },
+    "executionBoundary": {
+      "const": "isolated"
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "branchId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "shId",
+        "branchId",
+        "adminId"
+      ],
+      "additionalProperties": false
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "agendaId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,19}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reportFile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reportSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "activityId",
+        "resourceId",
+        "agendaId",
+        "reportFile",
+        "reportSha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "capabilityId",
+    "status",
+    "effect",
+    "executionBoundary",
+    "identity",
+    "data"
+  ],
+  "additionalProperties": false
+}

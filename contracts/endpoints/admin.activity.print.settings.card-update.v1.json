@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.print.settings.card-update.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/activity/savePrinterSetting",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-print-card-update.input.json",
+  "responseEnvelope": "errno-data"
+}

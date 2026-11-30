@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.questionnaire.publish.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/questionnaire/publish",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/questionnaire-publish.input.json",
+  "responseEnvelope": "errno-data"
+}

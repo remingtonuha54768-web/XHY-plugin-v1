@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1, "id": "dynamic-extension-demo", "maxParallel": 2, "failurePolicy": "failFast",
+  "inputSchema": { "type": "object", "additionalProperties": false, "required": ["text", "sourceId"], "properties": {
+    "text": { "type": "string", "maxLength": 1000 }, "sourceId": { "type": "string", "pattern": "^[0-9]+$" }
+  } },
+  "outputSchema": { "type": "object", "additionalProperties": false, "required": ["text", "sourceId"], "properties": {
+    "text": { "type": "string", "maxLength": 1000 }, "sourceId": { "type": "string", "pattern": "^[0-9]+$" }
+  } },
+  "nodes": [
+    { "id": "probe", "select": { "module": "synthetic.transform-node", "operation": "transform" }, "needs": [],
+      "inputs": { "text": { "input": "/text" }, "sourceId": { "input": "/sourceId" } } },
+    { "id": "chosen", "select": { "extension": "synthetic.decorate/v1", "mode": "required", "properties": { "engine": { "node": "probe", "path": "/text" } } },
+      "needs": ["probe"], "inputs": { "text": { "node": "probe", "path": "/text" }, "sourceId": { "node": "probe", "path": "/sourceId" } } },
+    { "id": "notice", "select": { "extension": "synthetic.decorate/v1", "mode": "observe", "properties": { "engine": { "literal": "NODE" } } },
+      "needs": ["chosen"], "inputs": { "text": { "node": "chosen", "path": "/text" }, "sourceId": { "node": "chosen", "path": "/sourceId" } } }
+  ],
+  "outputs": { "text": { "node": "chosen", "path": "/text" }, "sourceId": { "node": "chosen", "path": "/sourceId" } }
+}

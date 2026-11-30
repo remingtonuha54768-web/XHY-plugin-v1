@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.batch-depart.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/user/batchDepart",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/member-batch-depart.input.json",
+  "responseEnvelope": "errno-data"
+}

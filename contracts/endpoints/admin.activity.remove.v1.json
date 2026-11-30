@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.remove.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/activity/{id}/delete",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/activity-remove.input.json",
+  "responseEnvelope": "errno-data"
+}

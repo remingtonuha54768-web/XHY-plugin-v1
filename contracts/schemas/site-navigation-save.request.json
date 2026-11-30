@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "siteId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "navBars": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "shId",
+    "siteId",
+    "navBars"
+  ],
+  "additionalProperties": false
+}

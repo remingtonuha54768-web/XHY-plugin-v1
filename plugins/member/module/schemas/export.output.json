@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "capabilityId",
+    "status",
+    "effect",
+    "executionBoundary",
+    "writeTracking",
+    "identity",
+    "data",
+    "observedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "capabilityId": {
+      "const": "member.export"
+    },
+    "status": {
+      "const": "completed"
+    },
+    "effect": {
+      "const": "write"
+    },
+    "executionBoundary": {
+      "const": "isolated"
+    },
+    "writeTracking": {
+      "const": "framework-broker"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shId",
+        "branchId",
+        "adminId"
+      ],
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "branchId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accepted",
+        "errno",
+        "exportTitle",
+        "fieldCount",
+        "responseFile",
+        "verification"
+      ],
+      "properties": {
+        "accepted": {
+          "const": true
+        },
+        "errno": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exportTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "fieldCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "responseFile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "verification": {
+          "const": "request-only"
+        }
+      }
+    },
+    "observedAt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    }
+  }
+}

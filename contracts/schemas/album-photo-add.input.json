@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "properties": {
+    "photo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "const": 1
+    },
+    "online": {
+      "const": 1
+    },
+    "albumId": {
+      "type": "string",
+      "pattern": "^\\d+$"
+    }
+  },
+  "required": [
+    "photo",
+    "type",
+    "online"
+  ],
+  "additionalProperties": false
+}

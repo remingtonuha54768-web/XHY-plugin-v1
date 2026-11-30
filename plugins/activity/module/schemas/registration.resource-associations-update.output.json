@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "capabilityId": {
+      "const": "activity.resources.associations.update"
+    },
+    "status": {
+      "const": "completed"
+    },
+    "effect": {
+      "const": "write"
+    },
+    "executionBoundary": {
+      "const": "isolated"
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "branchId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "shId",
+        "branchId",
+        "adminId"
+      ],
+      "additionalProperties": false
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "agendaId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,19}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hasResourceLink": {
+          "type": "boolean"
+        },
+        "verified": {
+          "const": true
+        },
+        "reportFile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reportSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "changedFields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "agendaId",
+              "resourceLink"
+            ]
+          }
+        }
+      },
+      "required": [
+        "activityId",
+        "resourceId",
+        "agendaId",
+        "hasResourceLink",
+        "verified",
+        "reportFile",
+        "reportSha256",
+        "changedFields"
+      ],
+      "additionalProperties": false
+    },
+    "writeTracking": {
+      "const": "framework-broker"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "capabilityId",
+    "status",
+    "effect",
+    "executionBoundary",
+    "writeTracking",
+    "identity",
+    "data"
+  ],
+  "additionalProperties": false
+}

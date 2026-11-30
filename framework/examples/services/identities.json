@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "identities": [
+    { "tenantId": "9223372036854775807", "subjectId": "demo-reader", "allowed": true, "data": { "greeting": "本地合成数据 A" } },
+    { "tenantId": "9223372036854775806", "subjectId": "demo-reader", "allowed": true, "data": { "greeting": "本地合成数据 B" } }
+  ]
+}

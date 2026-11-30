@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.participants.list.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/activity_user/list",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/activity-participants-list.input.json",
+  "responseEnvelope": "errno-data"
+}

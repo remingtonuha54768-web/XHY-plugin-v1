@@ -1,0 +1,756 @@
+{
+  "schemaVersion": 1,
+  "frameworkVersion": "0.10.0",
+  "scope": "Windows x64; trusted local/synthetic read and explicitly bound independent fake-write workflows; F1-F4 evidence review, not F5 business certification; hardware failure certification excluded by user; original I01-I20/C01-C13 requirements unchanged",
+  "criteria": [
+    {
+      "id": "I01",
+      "requirement": "A 未捕获异常、非零退出、进程直接退出；A 被准确记录；B/C 按原计划完成",
+      "coverage": "covered",
+      "coveredScope": "真实异常、exit、native abort；并行 B/C 核对进度、输出、产物和退出证据",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F2 concurrent A faults preserve B/C output, progress, artifacts and exit evidence"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I02",
+      "requirement": "A 事件循环卡死或永久等待；deadline 触发；取消只终止 A 的进程树；B/C 无须重启",
+      "coverage": "covered",
+      "coveredScope": "真实卡死和等待超时；取消只清理本调用，独立任务正常",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F2 concurrent A faults preserve B/C output, progress, artifacts and exit evidence"
+        },
+        {
+          "suite": "baseline",
+          "name": "F2 cooperative and forced cancellation affect only the selected task"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I03",
+      "requirement": "A 超过自己的内存/进程数预算；限制在 OS 层生效；报告资源原因；B/C 完成且无全机内存耗尽",
+      "coverage": "covered",
+      "coveredScope": "实际 Windows Job 内存/进程数配额，读取 OS 通知并核对 B/C",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F2 OS memory/process limits are enforced while unrelated calls complete"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I04",
+      "requirement": "A 输出超长无换行帧、非法 JSON、过量 stderr；内存/日志有界；A 报协议/预算错误；B/C 的协议流不受污染",
+      "coverage": "covered",
+      "coveredScope": "非法 JSON、超长帧、stderr 预算和流背压，独立协议及产物保持",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F2 concurrent A faults preserve B/C output, progress, artifacts and exit evidence"
+        },
+        {
+          "suite": "baseline",
+          "name": "send awaits stream backpressure and never builds an unbounded concurrent send queue"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I05",
+      "requirement": "A 启动多个子进程后 crash；只清理 A 的后代；B/C 和测试外已有浏览器不被终止",
+      "coverage": "covered",
+      "coveredScope": "真实子/孙/detached 进程树回收；任务外预先启动的受控 headful Edge 保持同 PID/创建时间和点击能力，B/C 正常；不连接用户浏览器",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F2 worker native crash cleans grandchildren and detached children, preserves unrelated process"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I05 worker tree crash preserves a pre-existing interactive Edge and independent Node/Python tasks"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I06",
+      "requirement": "A 的工作目录出现半文件或局部写入失败；半产物不交给下游；B/C 的已提交产物保持摘要不变",
+      "coverage": "covered",
+      "coveredScope": "半产物、孤立/变化产物拒绝提交；已提交产物摘要保持，坏上游阻止下游",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F3 artifact commit freezes separate bytes; orphan, hardlink and changed bytes never publish"
+        },
+        {
+          "suite": "baseline",
+          "name": "F2 concurrent A faults preserve B/C output, progress, artifacts and exit evidence"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 corrupted upstream artifact blocks dependents until explicit repair and resume"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I07",
+      "requirement": "一个安装包坏清单、缺运行时或初始化崩溃；该模块 unavailable；其他包可发现、可运行",
+      "coverage": "covered",
+      "coveredScope": "坏清单/解释器拒绝登记，导入期崩溃仅影响本调用；真实 CLI 并行 B/C 完成",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "missing, wrong-kind and incompatible interpreters fail before publication"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I07 malformed discovery and installation preserve running Node and Python peers"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I07 node import-time crash preserves unrelated outputs and clears its Job"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I07 python import-time crash preserves unrelated outputs and clears its Job"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I08",
+      "requirement": "同一模块的两个独立调用，一个 crash；另一个调用仍完成；工作目录、profile 和依赖状态不串用",
+      "coverage": "covered",
+      "coveredScope": "相同模块独立调用发生故障时，另一个调用保持私有进度、目录和产物",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F2 concurrent A faults preserve B/C output, progress, artifacts and exit evidence"
+        },
+        {
+          "suite": "baseline",
+          "name": "F2 actual installed Node/Python modules execute with private artifacts and OS ownership"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I09",
+      "requirement": "操作已落到假服务，响应前工作进程/服务进程退出；结果 unknown 或已持久 accepted；恢复后核验，服务写次数不增加",
+      "coverage": "covered",
+      "coveredScope": "独立假服务在写前/写后退出或强杀，原绑定回查而不增写次数",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F3b service exits before or after durable write; restart verifies without another send"
+        },
+        {
+          "suite": "baseline",
+          "name": "F3b worker is killed after independent authority committed; verification preserves failed execution"
+        },
+        {
+          "suite": "baseline",
+          "name": "F3b actual service hard kill after commit leaves unknown, survives restart and never changes old task binding"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I10",
+      "requirement": "effect 写前记录确认丢失，不能证明是否发送；保守保留 unknown；不把它直接当作“未执行”",
+      "coverage": "covered",
+      "coveredScope": "七个写前持久边界强退与日志尾部未确认，保留 unknown 和收据",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F3 actual owner crash at every durable send boundary never resends or hides uncertainty"
+        },
+        {
+          "suite": "baseline",
+          "name": "F3 an unacknowledged tail prevents a not_sent conclusion even with an empty fake authority"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I11",
+      "requirement": "旧 attempt 在新 attempt 启动后发送消息或请求；旧消息/请求被拒绝，不篡改新状态；已发请求仍留待核验",
+      "coverage": "covered",
+      "coveredScope": "显式测试控制器启动同 runId/invocationId 的两个真实 Job worker；序号匹配的旧进度/请求/结果被新会话拒绝，状态和效果日志不变；独立假服务写入保留 unknown/pending，回查不重发；未启用执行器自动重试",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "foreign run, old attempt, duplicate and out-of-order sequences cannot advance state"
+        },
+        {
+          "suite": "baseline",
+          "name": "F3 stale attempt, reused permit and conflicting consume evidence cannot authorize another send"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4b handles reject foreign tasks, invocations, attempts, identity spoofing and duplicate requests before send"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I11 two real attempts reject late old frames without changing the new state or resending an unresolved write"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I12",
+      "requirement": "任务 A 的 supervisor 崩溃；A 的进程树按所有权停止，状态可诊断；任务 C 继续完成",
+      "coverage": "covered",
+      "coveredScope": "真实 supervisor / native guardian 强退，检查本进程树与其他任务继续交付",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F2 supervisor hard exit and native guardian hard exit both reclaim their owned trees"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4b supervisor hard exit preserves unanswered read evidence and duplicate submission never restarts it"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I13",
+      "requirement": "客户端关闭/控制连接断开；已提交任务按声明的独立生命周期继续；重连可查询；断开不等于取消",
+      "coverage": "covered",
+      "coveredScope": "实际 CLI 接受后退出，任务独立完成；工作流调度器退出后认领原子任务",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F2 real CLI exits after acceptance; the task completes and can be queried independently"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 workflow owner hard exit adopts accepted tasks, retains disabled pins and schedules each node once"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I14",
+      "requirement": "取消到达时写请求已经发出；本地停止不被报告成外部撤销；保留未决状态并支持回查",
+      "coverage": "covered",
+      "coveredScope": "发送后的取消保留未知效果，仅只读回查，不声称外部撤销",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F3 cancellation after transmission preserves unknown until read-only verification"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4b cancelled in-flight read revokes handles and unblocks another identity without replay"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I15",
+      "requirement": "一个身份服务失效或返回权限拒绝；只阻塞相关调用；不升级身份、不重放写入；无关本地/其他身份任务继续",
+      "coverage": "covered",
+      "coveredScope": "两个租户及同租户不同主体；权限拒绝和服务退出只影响真实依赖者",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F4b real Node/Python tasks isolate two tenants and two subjects; artifacts match standalone languages"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4b permission denial fails only its branch and never turns a swallowed service error into success"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4b shared service process hard exit stops dependent reads while an unrelated local task delivers"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I16",
+      "requirement": "A 失败，D 依赖 A，B 无依赖；D blocked；B 按预定工作流策略继续；不传递伪造的空成功结果",
+      "coverage": "covered",
+      "coveredScope": "DAG 依赖失败阻止后继；continueIndependent / failFast 各按明确规则执行",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F4 failure blocks only its descendants; an independent Python branch still commits"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 failFast fences queued nodes after the first failure"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 required extension timeout blocks descendants while independent work completes; failFast also fences queued work"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I17",
+      "requirement": "新版本安装、旧版本停用、有任务引用时请求卸载；新任务可选新版本；旧任务绑定不变；所需旧版本不能被删除",
+      "coverage": "covered",
+      "coveredScope": "新旧版本并存、停用不改原计划、引用阻止卸载；恢复固定所有候选",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "new installs and disable only affect new plans; original task pins remain unchanged"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 controller interruption retains the chosen version/config and all candidate references without re-running a worker"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I18",
+      "requirement": "两个插件同时匹配同一扩展点且无明确优先级；明确歧义，执行前停止选择；不依赖目录枚举顺序",
+      "coverage": "covered",
+      "coveredScope": "静态歧义准备时拒绝，动态歧义在派发前落盘失败；唯一优先级确定选择",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "static extension ties are explicit and higher priority resolves deterministically"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 input-only ambiguity rejects before pinning; explicit priority is independent of profile ordering"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 dynamic ambiguity or no match is persisted as a pre-dispatch failure and leaves independent work running"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I19",
+      "requirement": "模块依赖另一模块的内部文件、根 node_modules 或系统 Python 包；包外独立测试暴露未声明依赖；不能标为独立组件",
+      "coverage": "covered",
+      "coveredScope": "开发目录正向对照可导入；独立任务拒绝未随包提供的根依赖、他模块内部文件和 Python 搜索路径依赖",
+      "tests": [
+        {
+          "suite": "supplement",
+          "name": "gate I19 undeclared root node_modules works in development but fails in an isolated task"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I19 undeclared another module internal file works in development but fails in an isolated task"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I19 undeclared Python external search path works in development but fails in an isolated task"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "I20",
+      "requirement": "公共磁盘整体不可写、宿主系统/共享后端不可用；按共享故障报告受影响任务；保留收据，不声称已满足“其他任务必然正常”",
+      "coverage": "covered",
+      "coveredScope": "共享目录 ACL 与真实一次性 VHDX 整卷只读/离线；源码和独立包均验证受影响任务不成功、独立存储任务完成、恢复不重发且保留未决引用；本机无 UPS/电池的真实拔电后，源码和独立包各核验 completed/artifact/after-send 三类原任务，两轮共 24 次回查保留原产物、计划、版本引用与收据，零重发，缺少清理凭据保持 needsReview/pending",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F3b real shared-directory write denial fails both resident tasks, leaves an independent task valid, and restores ACLs"
+        },
+        {
+          "suite": "baseline",
+          "name": "F3b shared storage fails after independent authority commits; missing cleanup proof keeps pending and version pins"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4b shared service process hard exit stops dependent reads while an unrelated local task delivers"
+        },
+        {
+          "suite": "volume",
+          "name": "whole-volume-readonly"
+        },
+        {
+          "suite": "volume",
+          "name": "whole-volume-offline-after-commit"
+        },
+        {
+          "suite": "host",
+          "name": "host-power-loss-completed-control"
+        },
+        {
+          "suite": "host",
+          "name": "host-power-loss-committed-artifact"
+        },
+        {
+          "suite": "host",
+          "name": "host-power-loss-after-send"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C01",
+      "requirement": "为相同公开接口切换两个提供者，消费者代码不变；输入输出及副作用契约保持一致；没有按插件名称新增平台分支",
+      "coverage": "covered",
+      "coveredScope": "真实 Loader 替换提供者和两个实际合成服务实例替换，消费者及公开接口不变",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "actual Loader activates the same consumer with two providers and disposes owned resources"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4b switching two actual providers changes no consumer code and cannot change an existing workflow binding"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C02",
+      "requirement": "缺失必需依赖、版本不兼容或多个候选冲突时准确报告原因；无关模块仍能列出和执行；恢复依赖不会自动重发未知写入",
+      "coverage": "covered",
+      "coveredScope": "依赖缺失/版本冲突/多候选明确诊断；坏模块不影响正常调用，恢复不重发未知效果",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "required dependencies and incompatible service versions fail; absent optional dependency is explained"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4b missing/real identity, effect mismatch and ambiguous or missing provider stop before acceptance"
+        },
+        {
+          "suite": "baseline",
+          "name": "F3b service exits before or after durable write; restart verifies without another send"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I07 malformed discovery and installation preserve running Node and Python peers"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C03",
+      "requirement": "初始化中途失败、正常停用和强制 crash 后，逐项检查订阅、定时器、进程树及服务注册的归属与清理；重复启用无残留重复处理器；收据和已提交产物保留",
+      "coverage": "covered",
+      "coveredScope": "真实 Loader 初始化失败、反复启停的订阅/定时器/服务清理，真实 Job crash 回收与产物保留",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "partial platform initialization failure cleans effects and leaves another provider usable"
+        },
+        {
+          "suite": "baseline",
+          "name": "repeated enable/disable has no duplicate subscriptions; separate contexts keep bindings apart"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4b Cordis disposal aborts pending services, releases registrations and can be enabled again"
+        },
+        {
+          "suite": "baseline",
+          "name": "F2 worker native crash cleans grandchildren and detached children, preserves unrelated process"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I07 node import-time crash preserves unrelated outputs and clears its Job"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C04",
+      "requirement": "两个合成协会/身份并行使用同一接口，服务绑定、数据和凭证句柄互不串用；同进程 scope 或父级默认值不能代替身份验证",
+      "coverage": "covered",
+      "coveredScope": "完整 synthetic 身份与调用限定句柄隔离；读扩展和观察扩展不改变准备时身份",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F4b real Node/Python tasks isolate two tenants and two subjects; artifacts match standalone languages"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4b handles reject foreign tasks, invocations, attempts, identity spoofing and duplicate requests before send"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 dynamic read extensions and observations inherit the exact synthetic identity despite later input-file changes"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C05",
+      "requirement": "最小组合只安装被测模块及声明依赖；输出可解释的最终配置和来源；覆盖顺序确定；改配置不改变已开始任务的版本/提供者绑定",
+      "coverage": "covered",
+      "coveredScope": "配置覆盖及来源可解释；独立调用和工作流一致，固定提供者/身份/配置，包外负向暴露未声明依赖",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "bundle, profile and task override replace whole entries and explain origins"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 real Node/Python DAG uses verified outputs and matches standalone invocation"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4b real workflow fixes identity/provider/config, adopts original tasks after controller exit"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I19 undeclared another module internal file works in development but fails in an isolated task"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C06",
+      "requirement": "使用打包后的实际入口和新工作目录测试，保留真实加载器、进程监督与协议，仅替换外部边界；禁止只因源码内直接调用成功就标记独立交付通过",
+      "coverage": "covered",
+      "coveredScope": "0.10.0 发布闭包在外部目录通过真实 CLI、Windows 监督和完整测试；补充同字节包外负向检查",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F2 real CLI exits after acceptance; the task completes and can be queried independently"
+        },
+        {
+          "suite": "baseline",
+          "name": "built CLI completes a registry lifecycle through the actual Loader service"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I07 node import-time crash preserves unrelated outputs and clears its Job"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C07",
+      "requirement": "观察扩展异常不覆盖权威结果；必须参与决定的扩展超时有明确状态；后处理不能修改冻结身份或把未知写入转为成功；各类事件的等待/顺序规则经过验证",
+      "coverage": "covered",
+      "coveredScope": "required 超时与串并行规则；独立假服务实际写入接入工作流，观察失败不覆盖主结果，未知写入阻止后处理，观察写未决保留整体 needsReview；取消/中断/回查不重发，后处理固定合成身份",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F4 observation failures are awaited and reported without triggering failFast or replacing the authoritative output"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 required extension timeout blocks descendants while independent work completes; failFast also fences queued work"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 parallel observations join before completion; cancellation preserves committed main result and cleans both workers"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 serial decision and postprocessing order is explicit and observation output cannot overwrite the main output"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 schema-invalid postprocessing cannot alter the original result and a corrupted observation remains needsReview"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 dynamic read extensions and observations inherit the exact synthetic identity despite later input-file changes"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 synthetic Node/Python writes finish before failing observations without replacing the authoritative result"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 lost write response blocks postprocessing until read-only resume and preserves the frozen simulation binding"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 an actual observer write stays needsReview while the main result survives service loss and verification-only recovery"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 rejected or verification-failed writes cannot publish candidate success or dispatch postprocessing"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 a controller killed after a real write adopts the original child and starts postprocessing once"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 cancellation after actual send preserves pending evidence and never starts downstream work or resends"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 concurrent workflow writers cannot steal a pending resource or authorize a second send"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 simulation bindings reject unknown nodes and inline transport before acceptance and detect altered child bindings"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 post-write read extensions keep their frozen synthetic identity and cannot receive a write binding"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C08",
+      "requirement": "精确上游制品或最小源码闭包在新目录安装、构建和运行；无未解析 workspace 引用或根依赖偷用；源码来源、许可证、原生资源和摘要齐全；发布包缺文件时明确失败",
+      "coverage": "covered",
+      "coveredScope": "精确闭包、上游/解释器/原生摘要、离线安装与包内全套测试；源码和发布文件逐字节绑定",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "upstream package closure and exact interpreter match the committed pin"
+        },
+        {
+          "suite": "baseline",
+          "name": "built CLI works from another cwd and rejects unimplemented execution commands"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I19 undeclared root node_modules works in development but fails in an isolated task"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C09",
+      "requirement": "协议主版本不兼容、包/解释器摘要变化、旧引导程序混用时，在下发业务输入与身份之前拒绝；旧任务仍可定位原配套版本",
+      "coverage": "covered",
+      "coveredScope": "协议、包、解释器、引导混用在输入前拒绝；旧引用和制品保留，不静默改绑",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "protocol, package, bootstrap runtime and operation mismatches fail before ready"
+        },
+        {
+          "suite": "baseline",
+          "name": "interpreter drift invalidates old pins rather than silently binding the current Node"
+        },
+        {
+          "suite": "baseline",
+          "name": "F3 duplicate CLI submissions keep one durable task, conflicts and old execution bindings fail closed"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 duplicate or altered selection evidence cannot authorize a child or become a successful observation"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C10",
+      "requirement": "新宿主工具链与现有 Node/Python 工作进程分别锁定；不改全局 PATH/NODE_PATH/PYTHONPATH；两种语言通过同一真实协议及打包入口交付结果",
+      "coverage": "covered",
+      "coveredScope": "Node 与 Python 精确锁定、环境白名单、Python -I -S -B；真实跨语言协议和包外执行",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "isolated Python matches all Node frame/session vectors and its own stream checks from another cwd"
+        },
+        {
+          "suite": "baseline",
+          "name": "F2 environment, preflight rejection, fixed versions and no resubmission"
+        },
+        {
+          "suite": "baseline",
+          "name": "built protocol CLI verifies identical Node/Python outputs from a foreign cwd"
+        },
+        {
+          "suite": "supplement",
+          "name": "gate I19 undeclared Python external search path works in development but fails in an isolated task"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C11",
+      "requirement": "两个任务竞争同一资源、重复提交同一 submissionId、pending/日志持久化之间崩溃：保持唯一有效写入者和保守结果；不重复建任务或重发写请求",
+      "coverage": "covered",
+      "coveredScope": "submissionId 去重、同资源并发竞争与持久边界强退，pending 保留唯一发送权",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F3 duplicate CLI submissions keep one durable task, conflicts and old execution bindings fail closed"
+        },
+        {
+          "suite": "baseline",
+          "name": "F3 simultaneous resource contenders cannot steal a live send gate; unrelated task completes"
+        },
+        {
+          "suite": "baseline",
+          "name": "F3 actual owner crash at every durable send boundary never resends or hides uncertainty"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C12",
+      "requirement": "退出码 0 但产物未提交、核验失败或存在 unknown 时，任务不能标成功；日志中段损坏拒绝恢复，尾部中断保留证据；清理未知不能被当成进程树已清空",
+      "coverage": "covered",
+      "coveredScope": "半产物和核验失败不能成功；unknown、日志损坏和清理未知保守传播",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "F3 lost response, rejected write and accepted-but-failed verification remain distinct"
+        },
+        {
+          "suite": "baseline",
+          "name": "F3 incomplete trailing frame is quarantined before truncation, never skipped in the middle"
+        },
+        {
+          "suite": "baseline",
+          "name": "F3 artifact commit freezes separate bytes; orphan, hardlink and changed bytes never publish"
+        },
+        {
+          "suite": "baseline",
+          "name": "F2 supervisor hard exit and native guardian hard exit both reclaim their owned trees"
+        },
+        {
+          "suite": "baseline",
+          "name": "F4 uncertain submission and accepted-but-unstarted child never free capacity or launch again"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "C13",
+      "requirement": "Node/Python 共用正反例协议向量，长 ID 保留字符串；非法 JSON、非有限数、越界产物路径、重复或旧 attempt 消息均不能产生新业务效果",
+      "coverage": "covered",
+      "coveredScope": "两种 SDK 共用正反向向量、长 ID 保持字符串；重复/旧消息与越界产物拒绝",
+      "tests": [
+        {
+          "suite": "baseline",
+          "name": "isolated Python matches all Node frame/session vectors and its own stream checks from another cwd"
+        },
+        {
+          "suite": "baseline",
+          "name": "codec is bounded, poisoned after error and refuses non-JSON values without calling getters"
+        },
+        {
+          "suite": "baseline",
+          "name": "foreign run, old attempt, duplicate and out-of-order sequences cannot advance state"
+        },
+        {
+          "suite": "baseline",
+          "name": "F3 artifact commit freezes separate bytes; orphan, hardlink and changed bytes never publish"
+        }
+      ],
+      "gaps": []
+    }
+  ]
+}

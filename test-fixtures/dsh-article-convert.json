@@ -1,0 +1,14 @@
+{
+  "records": [{
+    "url": "https://mp.weixin.qq.com/s?__biz=synthetic&mid=1&idx=1&sn=x",
+    "title": "离线验收",
+    "content": "<p>中文</p>",
+    "publishTime": "2026-11-01"
+  }],
+  "shId": "90071992547409931230",
+  "categoryIds": ["90071992547409931231"],
+  "identity": {},
+  "publication": "draft",
+  "partial": false,
+  "acceptPartial": false
+}

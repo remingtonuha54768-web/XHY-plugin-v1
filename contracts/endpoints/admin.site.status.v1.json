@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.site.status.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/infoApp/web/updateModuleStatus",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/site-status.request.json",
+  "responseEnvelope": "errno-data"
+}

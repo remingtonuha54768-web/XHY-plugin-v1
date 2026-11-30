@@ -1,0 +1,48 @@
+{
+  "name": "@xhy/framework",
+  "version": "0.12.0",
+  "private": true,
+  "description": "协会易插件框架：独立执行、持久核验、作用域服务与动态扩展工作流",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test --test-concurrency=1 tests/*.test.mjs",
+    "start": "node dist/apps/cli/main.js",
+    "demo": "node dist/apps/cli/main.js composition-demo",
+    "upstream:check": "node scripts/upstream-lock.mjs check",
+    "test:package": "node scripts/package-check.mjs",
+    "python:check": "node scripts/python-lock.mjs check"
+  },
+  "files": [
+    "dist",
+    "contracts",
+    "examples",
+    "profiles",
+    "tests",
+    "scripts",
+    "packages",
+    "apps",
+    "tsconfig.json",
+    "upstream.lock.json",
+    "README.md",
+    "python.lock.json",
+    "native.lock.json"
+  ],
+  "dependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/cordis-plugin-loader": "1.1.0",
+    "@deepseek-ai/cordis-plugin-include": "1.1.0",
+    "@deepseek-ai/cosmokit": "1.9.0",
+    "@deepseek-ai/schemastery": "3.19.0",
+    "ajv": "8.20.0",
+    "semver": "7.8.6"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/semver": "7.7.1",
+    "typescript": "7.0.2"
+  }
+}

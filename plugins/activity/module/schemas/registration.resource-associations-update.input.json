@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "target": {
+      "type": "object",
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "shId"
+      ],
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "branchId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "branchId",
+        "adminId"
+      ],
+      "additionalProperties": false
+    },
+    "args": {
+      "type": "object",
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "expectedAssociations": {
+          "type": "object",
+          "properties": {
+            "agendaId": {
+              "$ref": "#/$defs/nullableId"
+            },
+            "resourceLink": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "not": {
+                    "const": "0"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "agendaId",
+            "resourceLink"
+          ],
+          "additionalProperties": false
+        },
+        "changes": {
+          "type": "object",
+          "properties": {
+            "agendaId": {
+              "$ref": "#/$defs/nullableId"
+            },
+            "resourceLink": {
+              "$ref": "#/$defs/nullableId"
+            }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "activityId",
+        "resourceId",
+        "expectedAssociations",
+        "changes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "target",
+    "identity",
+    "args"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "nullableId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

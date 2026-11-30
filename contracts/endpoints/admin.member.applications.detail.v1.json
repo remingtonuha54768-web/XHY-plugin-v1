@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.applications.detail.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/user_apply_config/getAnswerDetail",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/member-applications-detail.input.json",
+  "responseEnvelope": "errno-data",
+  "responseValidatorId": "member-applications-detail-data-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "branchId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    }
+  },
+  "required": [
+    "shId"
+  ],
+  "additionalProperties": false
+}

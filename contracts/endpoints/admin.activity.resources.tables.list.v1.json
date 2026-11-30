@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.resources.tables.list.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/banquet/tableList",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-resource-tables.input.json",
+  "responseEnvelope": "errno-data"
+}

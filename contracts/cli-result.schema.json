@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","command","status","runtimeStatus","effect","writeOutcome","verification","steps","aggregation","data","error","artifacts","versions"],
+  "properties": {
+    "schemaVersion": {"const":1},
+    "command": {"type":"string"},
+    "status": {"enum":["preview","completed","blocked","needs-attention","unknown"]},
+    "runtimeStatus": {"type":["string","null"]},
+    "effect": {"enum":["none","read","write"]},
+    "writeOutcome": {"enum":["not-applicable","not-sent","unknown","partial","accepted","rejected"]},
+    "verification": {"$ref":"#/$defs/verification"},
+    "steps": {"type":"array","items":{"type":"object","additionalProperties":false,"required":["stepId","contractId","sent","writeOutcome","verification"],"properties":{"stepId":{"type":"string"},"contractId":{"type":"string"},"sent":{"enum":[true,false,"unknown"]},"writeOutcome":{"enum":["not-sent","unknown","accepted","rejected"]},"verification":{"$ref":"#/$defs/verification"}}}},
+    "aggregation": {"type":"object","additionalProperties":false,"required":["total","possiblySent","verified"],"properties":{"total":{"type":"integer","minimum":0},"possiblySent":{"type":"integer","minimum":0},"verified":{"type":"integer","minimum":0}}},
+    "data": {},
+    "error": {"type":["object","null"]},
+    "artifacts": {"type":"array","items":{"type":"object","required":["kind","path"],"additionalProperties":false,"properties":{"kind":{"enum":["run","report"]},"path":{"type":"string"}}}},
+    "versions": {"type":"object","required":["cliVersion","coreVersion","catalogVersion"],"additionalProperties":false,"properties":{"cliVersion":{"const":1},"coreVersion":{"type":"string"},"catalogVersion":{"type":"string"}}}
+  },
+  "$defs": {"verification":{"type":"object","additionalProperties":false,"required":["status"],"properties":{"status":{"enum":["not-run","not-applicable","passed","failed"]}}}}
+}

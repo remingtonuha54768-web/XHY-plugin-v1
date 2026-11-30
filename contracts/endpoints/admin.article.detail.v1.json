@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.article.detail.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/infoApp/article/{id}/detail",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/article-detail.input.json",
+  "responseEnvelope": "errno-data"
+}

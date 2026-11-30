@@ -1,0 +1,158 @@
+{
+  "manifestVersion": 1,
+  "id": "album",
+  "version": "2.0.1",
+  "hostApi": "^1.0.0",
+  "kind": "business",
+  "runtime": {
+    "kind": "node",
+    "entry": "worker.mjs",
+    "version": ">=24.0.0"
+  },
+  "provides": [
+    {
+      "interface": "album.detail/v1",
+      "operation": "detail",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "album.list/v1",
+      "operation": "list",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "album.publish/v1",
+      "operation": "publish",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "album.unpublish/v1",
+      "operation": "unpublish",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "album.create/v1",
+      "operation": "create",
+      "version": "2.0.0"
+    }
+  ],
+  "requires": [
+    {
+      "interface": "xhy.identity/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.read/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.write/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    }
+  ],
+  "operations": [
+    {
+      "id": "detail",
+      "group": "core",
+      "summary": "相册详情只读模块（原生 isolated，album.detail）",
+      "inputSchema": "schemas/detail.input.json",
+      "outputSchema": "schemas/detail.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "list",
+      "group": "core",
+      "summary": "相册列表只读模块（原生 isolated，album.list）",
+      "inputSchema": "schemas/list.input.json",
+      "outputSchema": "schemas/list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "publish",
+      "group": "core",
+      "summary": "相册上线模块（原生 isolated，album.publish）",
+      "inputSchema": "schemas/publish.input.json",
+      "outputSchema": "schemas/publish.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "album"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "unpublish",
+      "group": "core",
+      "summary": "相册下线模块（原生 isolated，album.unpublish）",
+      "inputSchema": "schemas/unpublish.input.json",
+      "outputSchema": "schemas/unpublish.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "album"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "create",
+      "group": "core",
+      "summary": "相册创建模块（原生 isolated，album.create）",
+      "inputSchema": "schemas/create.input.json",
+      "outputSchema": "schemas/create.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "album"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 1
+      }
+    }
+  ],
+  "contributes": [],
+  "configSchema": "schemas/config.json",
+  "limits": {
+    "timeoutMs": 120000,
+    "memoryMiB": 512,
+    "maxProcesses": 8,
+    "maxParallel": 2
+  },
+  "tests": {
+    "entry": "selftest.mjs"
+  }
+}

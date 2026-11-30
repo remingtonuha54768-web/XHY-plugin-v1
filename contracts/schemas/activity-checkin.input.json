@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "activityId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "id": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "checkStatus": { "enum": [0, 1] }
+  },
+  "required": ["shId", "activityId", "id", "checkStatus"],
+  "additionalProperties": false
+}

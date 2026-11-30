@@ -1,0 +1,16 @@
+{
+  "type":"object","additionalProperties":false,"required":["schemaVersion","count","files"],
+  "properties":{
+    "schemaVersion":{"const":1},"count":{"type":"integer","minimum":1,"maximum":15},
+    "files":{"type":"array","minItems":2,"maxItems":16,"items":{
+      "type":"object","additionalProperties":false,"required":["path","artifact"],
+      "properties":{
+        "path":{"type":"string","pattern":"^(articles\\.json|html/[a-f0-9]{64}\\.html)$"},
+        "artifact":{"type":"object","additionalProperties":false,"required":["artifactId","sha256","bytes","mediaType"],"properties":{
+          "artifactId":{"type":"string","pattern":"^artifact-[1-9][0-9]*$"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+          "bytes":{"type":"integer","minimum":1,"maximum":1048576},"mediaType":{"enum":["application/json","text/html"]}
+        }}
+      }
+    }}
+  }
+}

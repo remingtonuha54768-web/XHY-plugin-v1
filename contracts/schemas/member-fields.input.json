@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "memberType": { "enum": [1, 2] }
+  },
+  "required": ["shId", "memberType"],
+  "additionalProperties": false
+}

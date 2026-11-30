@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.checkin.update.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/activity_user/updateCheckStatus",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/activity-checkin.input.json",
+  "responseEnvelope": "errno-data"
+}

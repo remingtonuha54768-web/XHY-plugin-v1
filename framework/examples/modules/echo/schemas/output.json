@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false, "required": ["text", "sourceId"],
+  "properties": { "text": { "type": "string", "maxLength": 8192 }, "sourceId": { "type": "string", "pattern": "^[0-9]+$", "maxLength": 64 } }
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "capabilityId",
+    "status",
+    "effect",
+    "executionBoundary",
+    "writeTracking",
+    "identity",
+    "memberId",
+    "tagId",
+    "action",
+    "beforeTags",
+    "afterTags",
+    "writeCount",
+    "observedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "capabilityId": {
+      "const": "member.tags.update"
+    },
+    "status": {
+      "const": "completed"
+    },
+    "effect": {
+      "const": "write"
+    },
+    "executionBoundary": {
+      "const": "isolated"
+    },
+    "writeTracking": {
+      "const": "framework-broker"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shId",
+        "branchId",
+        "adminId"
+      ],
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "branchId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        }
+      }
+    },
+    "memberId": {
+      "type": "string",
+      "pattern": "^[0-9]{1,20}$"
+    },
+    "tagId": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "action": {
+      "enum": [
+        "add",
+        "remove"
+      ]
+    },
+    "beforeTags": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "integer"
+      }
+    },
+    "afterTags": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "integer"
+      }
+    },
+    "writeCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "observedAt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    }
+  }
+}

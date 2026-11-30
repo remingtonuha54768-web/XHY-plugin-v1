@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1, "id": "base", "modules": [
+    { "id": "example.echo", "version": "1.0.0", "config": { "prefix": "base:" } }
+  ], "bindings": { "example.echo/v1": "example.echo" }
+}

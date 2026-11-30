@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.registrations.review.detail.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/signUp/signUpUserList",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-registration-review-detail.input.json",
+  "responseEnvelope": "errno-data"
+}

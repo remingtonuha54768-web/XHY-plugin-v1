@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.list.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/user/memberList",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/member-list.input.json",
+  "responseEnvelope": "errno-data"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "siteId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "navType": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "navFontSize": { "type": "integer", "minimum": 10, "maximum": 40 },
+    "navWidth": { "type": "integer", "minimum": 1, "maximum": 10 }
+  },
+  "required": ["shId", "siteId", "navType", "navFontSize", "navWidth"],
+  "additionalProperties": false
+}

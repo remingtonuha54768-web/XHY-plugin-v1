@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xhy.local/contracts/service-provider/v1",
+  "oneOf": [
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "directory", "serviceId", "instanceId", "frameworkDigest"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$", "maxLength": 100 },
+        "kind": { "const": "synthetic-read" },
+        "directory": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "serviceId": { "type": "string", "pattern": "^[a-f0-9-]{36}$" },
+        "instanceId": { "type": "string", "pattern": "^[a-f0-9-]{36}$" },
+        "frameworkDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "origin", "sessionDir", "protectScript", "frameworkDigest"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$", "maxLength": 100 },
+        "kind": { "const": "xhy-admin" },
+        "origin": { "const": "https://www.shanghuiyi.com" },
+        "sessionDir": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "protectScript": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "allowedUploadDirs": { "type": "array", "uniqueItems": true, "maxItems": 16, "items": { "type": "string", "minLength": 1, "maxLength": 1024 } },
+        "frameworkDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "timeoutMs": { "type": "integer", "minimum": 1000, "maximum": 300000 }
+      }
+    },
+    {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "origin", "credentialFile", "protectScript", "frameworkDigest"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$", "maxLength": 100 },
+        "kind": { "const": "xhy-super" },
+        "origin": { "const": "https://www.shanghuiyi.com" },
+        "credentialFile": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "protectScript": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "consoleVersion": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "chamberSessionDir": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "deployOrigin": { "const": "https://wd.xiehuiyi.com" },
+        "deployPasswordFile": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "allowedUploadDirs": { "type": "array", "uniqueItems": true, "maxItems": 16, "items": { "type": "string", "minLength": 1, "maxLength": 1024 } },
+        "frameworkDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "timeoutMs": { "type": "integer", "minimum": 1000, "maximum": 300000 }
+      }
+    }
+  ]
+}

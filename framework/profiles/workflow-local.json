@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "workflow-local",
+  "modules": [
+    { "id": "synthetic.transform-node", "version": "1.0.0", "config": {} },
+    { "id": "synthetic.transform-python", "version": "1.0.0", "config": {} }
+  ],
+  "bindings": { "synthetic.text/v1": "synthetic.transform-node" }
+}

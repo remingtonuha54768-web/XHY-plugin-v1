@@ -1,0 +1,164 @@
+{
+  "manifestVersion": 1,
+  "id": "journal",
+  "version": "2.0.1",
+  "hostApi": "^1.0.0",
+  "kind": "business",
+  "runtime": {
+    "kind": "node",
+    "entry": "worker.mjs",
+    "version": ">=24.0.0"
+  },
+  "provides": [
+    {
+      "interface": "journal.categories/v1",
+      "operation": "categories",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "journal.delete/v1",
+      "operation": "delete",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "journal.edit/v1",
+      "operation": "edit",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "journal.list/v1",
+      "operation": "list",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "journal.publish/v1",
+      "operation": "publish",
+      "version": "2.0.0"
+    }
+  ],
+  "requires": [
+    {
+      "interface": "xhy.identity/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.read/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.write/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.upload/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    }
+  ],
+  "operations": [
+    {
+      "id": "categories",
+      "group": "categories",
+      "summary": "电子会刊分类只读模块（原生 isolated，journal.categories）",
+      "inputSchema": "schemas/categories.input.json",
+      "outputSchema": "schemas/categories.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "delete",
+      "group": "core",
+      "summary": "电子会刊删除写模块（原生 isolated，journal.delete）",
+      "inputSchema": "schemas/delete.input.json",
+      "outputSchema": "schemas/delete.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "journal"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "edit",
+      "group": "core",
+      "summary": "电子会刊编辑写模块（原生 isolated，journal.edit）",
+      "inputSchema": "schemas/edit.input.json",
+      "outputSchema": "schemas/edit.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "journal"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "list",
+      "group": "core",
+      "summary": "电子会刊列表只读模块（原生 isolated，journal.list）",
+      "inputSchema": "schemas/list.input.json",
+      "outputSchema": "schemas/list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "publish",
+      "group": "core",
+      "summary": "电子会刊新增写模块（原生 isolated + COS 受控上传，journal.publish）",
+      "inputSchema": "schemas/publish.input.json",
+      "outputSchema": "schemas/publish.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "journal"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    }
+  ],
+  "contributes": [],
+  "configSchema": "schemas/config.json",
+  "limits": {
+    "timeoutMs": 120000,
+    "memoryMiB": 512,
+    "maxProcesses": 8,
+    "maxParallel": 2
+  },
+  "tests": {
+    "entry": "selftest.mjs"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "contractId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9.-]+$"
+    },
+    "service": {
+      "enum": [
+        "admin",
+        "resource"
+      ]
+    },
+    "method": {
+      "enum": [
+        "GET",
+        "POST"
+      ]
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^/[A-Za-z0-9_/{}/-]+$"
+    },
+    "encoding": {
+      "enum": [
+        "query",
+        "form",
+        "json"
+      ]
+    },
+    "authKind": {
+      "const": "admin"
+    },
+    "effect": {
+      "enum": [
+        "read",
+        "write"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "association": {
+          "const": "shId"
+        }
+      },
+      "required": [
+        "association"
+      ],
+      "additionalProperties": false
+    },
+    "requestSchemaRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "responseEnvelope": {
+      "const": "errno-data"
+    },
+    "responseValidatorId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "readContractId": { "type": "string", "pattern": "^[a-z][a-z0-9.-]+$" },
+        "targetParam": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*$" },
+        "lookupParam": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*$" },
+        "rowIdField": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*$" },
+        "statusField": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*$" },
+        "equals": { "type": "integer" }
+      },
+      "required": ["readContractId", "targetParam", "lookupParam", "rowIdField", "statusField", "equals"],
+      "additionalProperties": false
+    }
+  },
+  "if": { "properties": { "effect": { "const": "read" } } },
+  "then": { "properties": { "verification": false } },
+  "required": [
+    "schemaVersion",
+    "contractId",
+    "service",
+    "method",
+    "path",
+    "encoding",
+    "authKind",
+    "effect",
+    "scope",
+    "requestSchemaRef",
+    "responseEnvelope"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.resources.table.order.update.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/banquet/table/move",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-table-order-update.input.json",
+  "responseEnvelope": "errno-data"
+}

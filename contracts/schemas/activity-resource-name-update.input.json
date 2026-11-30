@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "activityId": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "resourceName": {
+      "type": "string"
+    },
+    "agendaId": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "resourceLink": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "integer",
+          "const": 0
+        }
+      ]
+    }
+  },
+  "required": [
+    "shId",
+    "id",
+    "activityId",
+    "resourceName",
+    "agendaId",
+    "resourceLink"
+  ],
+  "additionalProperties": false
+}

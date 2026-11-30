@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["shId"],
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+  }
+}

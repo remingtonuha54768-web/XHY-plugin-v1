@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "target", "articles"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId"],
+      "properties": { "shId": { "type": "string", "pattern": "^[0-9]+$" } }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "branchId": { "type": "string", "pattern": "^[0-9]+$" },
+        "adminId": { "type": "string", "pattern": "^[0-9]+$" }
+      }
+    },
+    "publication": { "enum": ["draft", "published"] },
+    "ledgerDir": { "type": "string", "minLength": 1, "maxLength": 1024 },
+    "resourcePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "onMissing": { "enum": ["block", "preserve"] },
+        "existingCos": { "const": "verify-and-reuse" }
+      }
+    },
+    "articles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "kind", "categoryIds", "title", "publishTime"],
+        "properties": {
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["namespace"],
+            "minProperties": 2,
+            "properties": {
+              "namespace": { "type": "string", "minLength": 1 },
+              "id": { "type": "string", "minLength": 1 },
+              "url": { "type": "string", "minLength": 1 }
+            }
+          },
+          "kind": { "enum": ["body", "external"] },
+          "categoryIds": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[0-9]+$" } },
+          "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+          "publishTime": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$" },
+          "htmlFile": { "type": "string", "minLength": 1 },
+          "remoteUrl": { "type": "string", "minLength": 1 },
+          "sourceName": { "type": "string" },
+          "author": { "type": "string" },
+          "summary": { "type": "string" },
+          "cover": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": { "file": { "type": "string", "minLength": 1 }, "url": { "type": "string", "minLength": 1 } }
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name"],
+              "properties": { "name": { "type": "string", "minLength": 1 }, "file": { "type": "string", "minLength": 1 }, "url": { "type": "string", "minLength": 1 } }
+            }
+          },
+          "provenance": { "type": "object" }
+        }
+      }
+    }
+  }
+}

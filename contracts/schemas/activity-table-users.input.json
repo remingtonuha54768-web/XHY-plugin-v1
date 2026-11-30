@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "activityId": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "resourceId": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "groupId": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    }
+  },
+  "required": [
+    "shId",
+    "activityId",
+    "resourceId",
+    "groupId"
+  ],
+  "additionalProperties": false
+}

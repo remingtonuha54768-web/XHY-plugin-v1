@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.checkin.batch.update.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/activity_user/batchUpdateCheckStatus",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-batch-checkin.input.json",
+  "responseEnvelope": "errno-data"
+}

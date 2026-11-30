@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "capabilityId": {
+      "const": "activity.registrations.resources.inspect"
+    },
+    "status": {
+      "const": "completed"
+    },
+    "effect": {
+      "const": "read"
+    },
+    "executionBoundary": {
+      "const": "isolated"
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "branchId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "shId",
+        "branchId",
+        "adminId"
+      ],
+      "additionalProperties": false
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "registrationId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "registrationStatus": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "resourceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tableCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "groupCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reportFile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reportSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "activityId",
+        "registrationId",
+        "registrationStatus",
+        "resourceCount",
+        "tableCount",
+        "groupCount",
+        "reportFile",
+        "reportSha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "capabilityId",
+    "status",
+    "effect",
+    "executionBoundary",
+    "identity",
+    "data"
+  ],
+  "additionalProperties": false
+}

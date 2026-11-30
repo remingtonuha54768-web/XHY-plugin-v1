@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.questionnaire.create.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/questionnaire/addQuestionnaire",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/questionnaire-create.input.json",
+  "responseEnvelope": "errno-data"
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.fees.import.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/memberShip/importRecordList",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/member-fees-import.input.json",
+  "responseEnvelope": "errno-data"
+}

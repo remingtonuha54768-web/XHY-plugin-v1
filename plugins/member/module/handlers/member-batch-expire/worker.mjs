@@ -1,0 +1,1 @@
+export { batchExpire as update } from '../../lib/member-batch-follows-offers.mjs';

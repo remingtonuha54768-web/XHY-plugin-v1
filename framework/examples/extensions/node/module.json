@@ -1,0 +1,8 @@
+{
+  "manifestVersion": 1, "id": "synthetic.extension-node", "version": "1.0.0", "hostApi": "^1.0.0", "kind": "business",
+  "runtime": { "kind": "node", "entry": "worker.mjs", "version": ">=24.0.0" },
+  "provides": [], "requires": [],
+  "operations": [{ "id": "transform", "inputSchema": "value.json", "outputSchema": "value.json", "effect": "local", "identityType": "none", "resourceScopes": [], "retryPolicy": "never" }],
+  "configSchema": "config.json", "contributes": [{ "extension": "synthetic.decorate/v1", "operation": "transform", "priority": 10, "match": { "engine": "NODE" } }],
+  "limits": { "timeoutMs": 20000, "memoryMiB": 512, "maxProcesses": 4, "maxParallel": 4 }, "tests": { "entry": "worker.mjs" }
+}

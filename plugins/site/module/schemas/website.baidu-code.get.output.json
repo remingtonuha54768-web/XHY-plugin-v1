@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "capabilityId",
+    "status",
+    "effect",
+    "executionBoundary",
+    "identity",
+    "data",
+    "observedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "capabilityId": {
+      "type": "string"
+    },
+    "status": {
+      "const": "completed"
+    },
+    "effect": {
+      "const": "read"
+    },
+    "executionBoundary": {
+      "const": "isolated"
+    },
+    "identity": {
+      "type": "object"
+    },
+    "data": {
+      "type": "object"
+    },
+    "observedAt": {
+      "type": "string"
+    }
+  }
+}

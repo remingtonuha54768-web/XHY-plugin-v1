@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "publishTime": { "type": "string" },
+    "typeId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "adminName": { "type": "string" },
+    "adminId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "formId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "answers": { "type": "object" }
+  },
+  "required": ["id", "shId", "publishTime", "typeId", "adminName", "adminId", "formId", "answers"],
+  "additionalProperties": false
+}

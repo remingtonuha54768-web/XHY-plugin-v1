@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.offer.quick-create.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/memberOffer/quickAddOffer",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/member-offer-quick-create.input.json",
+  "responseEnvelope": "errno-data"
+}

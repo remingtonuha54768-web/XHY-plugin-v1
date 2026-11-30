@@ -1,0 +1,1 @@
+{ "type": "object", "additionalProperties": false, "properties": { "delayMs": { "type": "integer", "minimum": 0, "maximum": 8000 }, "ignoreServiceError": { "type": "boolean" } } }

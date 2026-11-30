@@ -1,0 +1,3 @@
+{ "type": "object", "additionalProperties": false, "properties": {
+  "prefix": { "type": "string", "maxLength": 20 }, "delayMs": { "type": "integer", "minimum": 0, "maximum": 10000 }, "fail": { "type": "boolean" }
+} }

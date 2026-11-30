@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.site.public-foot.v2",
+  "service": "admin",
+  "method": "POST",
+  "path": "/infoApp/web/updateFootSetting",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/site-public-foot.v2.request.json",
+  "responseEnvelope": "errno-data"
+}

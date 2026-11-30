@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.tags.list.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/activityTag/list",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-tags-list.input.json",
+  "responseEnvelope": "errno-data"
+}

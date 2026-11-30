@@ -1,0 +1,50 @@
+{
+  "manifestVersion": 1,
+  "id": "synthetic.workflow-writer-python",
+  "version": "1.0.0",
+  "hostApi": "^1.0.0",
+  "kind": "business",
+  "runtime": {
+    "kind": "python",
+    "entry": "worker.py",
+    "version": ">=3.10.0 <4"
+  },
+  "provides": [
+    {
+      "interface": "synthetic.workflow-write/v1",
+      "operation": "write"
+    }
+  ],
+  "requires": [],
+  "operations": [
+    {
+      "id": "write",
+      "inputSchema": "value.json",
+      "outputSchema": "value.json",
+      "effect": "local",
+      "identityType": "none",
+      "resourceScopes": [],
+      "retryPolicy": "never"
+    }
+  ],
+  "configSchema": "config.json",
+  "contributes": [
+    {
+      "extension": "synthetic.write-after/v1",
+      "operation": "write",
+      "priority": 10,
+      "match": {
+        "engine": "PYTHON"
+      }
+    }
+  ],
+  "limits": {
+    "timeoutMs": 20000,
+    "memoryMiB": 128,
+    "maxProcesses": 4,
+    "maxParallel": 4
+  },
+  "tests": {
+    "entry": "worker.py"
+  }
+}

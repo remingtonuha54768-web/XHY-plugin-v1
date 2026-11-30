@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "capabilityId",
+    "status",
+    "effect",
+    "executionBoundary",
+    "writeTracking",
+    "identity",
+    "data",
+    "observedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "capabilityId": {
+      "const": "member.offers.delete"
+    },
+    "status": {
+      "const": "completed"
+    },
+    "effect": {
+      "const": "write"
+    },
+    "executionBoundary": {
+      "const": "isolated"
+    },
+    "writeTracking": {
+      "const": "framework-broker"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shId",
+        "branchId",
+        "adminId"
+      ],
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "branchId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "offerId",
+        "memberId",
+        "jobName",
+        "deleted",
+        "afterErrno",
+        "reportFile",
+        "reportSha256"
+      ],
+      "properties": {
+        "offerId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "memberId": {
+          "type": "string"
+        },
+        "jobName": {
+          "type": "string"
+        },
+        "deleted": {
+          "const": true
+        },
+        "afterErrno": {
+          "type": "integer"
+        },
+        "reportFile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "reportSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "observedAt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    }
+  }
+}

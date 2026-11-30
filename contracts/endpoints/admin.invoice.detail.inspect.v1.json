@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.invoice.detail.inspect.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/pay_notify/invoice/detail",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/invoice-detail.input.json",
+  "responseEnvelope": "errno-data"
+}

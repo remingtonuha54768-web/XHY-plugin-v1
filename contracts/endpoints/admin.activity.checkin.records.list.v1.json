@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.checkin.records.list.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/signUp/checkRecord",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-check-records.input.json",
+  "responseEnvelope": "errno-data"
+}

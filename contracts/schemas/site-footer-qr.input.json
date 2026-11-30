@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "siteId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "qrCodeTitle": { "type": "string", "maxLength": 50 },
+    "minaCodeTitle": { "type": "string", "maxLength": 50 },
+    "videoQrCodeTitle": { "type": "string", "maxLength": 50 },
+    "tikTokQrCodeTitle": { "type": "string", "maxLength": 50 }
+  },
+  "required": ["shId", "siteId", "qrCodeTitle", "minaCodeTitle", "videoQrCodeTitle", "tikTokQrCodeTitle"],
+  "additionalProperties": false
+}

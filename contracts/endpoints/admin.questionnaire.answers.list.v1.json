@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.questionnaire.answers.list.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/questionnaire/getUserListByQuestionnaireId",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/questionnaire-answers-list.input.json",
+  "responseEnvelope": "errno-data"
+}

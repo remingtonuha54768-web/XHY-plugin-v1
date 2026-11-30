@@ -1,0 +1,106 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "siteId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "showContact": {
+      "type": "boolean"
+    },
+    "recordNo": {
+      "type": "string"
+    },
+    "copyright": {
+      "type": "string"
+    },
+    "zhCopyright": {
+      "type": "string"
+    },
+    "qrCode": {
+      "type": "string"
+    },
+    "qrCodeTitle": {
+      "type": "string"
+    },
+    "minaCode": {
+      "type": "string"
+    },
+    "minaCodeTitle": {
+      "type": "string"
+    },
+    "videoQrCode": {
+      "type": "string"
+    },
+    "videoQrCodeTitle": {
+      "type": "string"
+    },
+    "tikTokQrCode": {
+      "type": "string"
+    },
+    "tikTokQrCodeTitle": {
+      "type": "string"
+    },
+    "showTechnicalSupport": {
+      "type": "string"
+    },
+    "showSuggest": {
+      "type": "boolean"
+    },
+    "botType": {
+      "type": "number"
+    },
+    "policeNo": {
+      "type": "string"
+    },
+    "mobile": {
+      "type": "string"
+    },
+    "fax": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "bgColor": {
+      "type": "string"
+    },
+    "customerContent": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "shId",
+    "siteId",
+    "showContact",
+    "recordNo",
+    "copyright",
+    "zhCopyright",
+    "qrCode",
+    "qrCodeTitle",
+    "minaCode",
+    "minaCodeTitle",
+    "videoQrCode",
+    "videoQrCodeTitle",
+    "tikTokQrCode",
+    "tikTokQrCodeTitle",
+    "showTechnicalSupport",
+    "showSuggest",
+    "botType",
+    "policeNo",
+    "mobile",
+    "fax",
+    "address",
+    "email",
+    "bgColor",
+    "customerContent"
+  ],
+  "additionalProperties": false
+}

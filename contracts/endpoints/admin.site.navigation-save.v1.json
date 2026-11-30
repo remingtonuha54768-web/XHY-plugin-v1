@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.site.navigation-save.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/infoApp/web/saveNavBars",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/site-navigation-save.request.json",
+  "responseEnvelope": "errno-data"
+}

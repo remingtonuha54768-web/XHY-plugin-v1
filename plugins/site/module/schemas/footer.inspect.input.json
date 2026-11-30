@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target", "identity"],
+  "properties": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId", "siteId"],
+      "properties": {
+        "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "siteId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adminId"],
+      "properties": {
+        "branchId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "adminId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "offerId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "departTime": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "note": { "type": "string", "maxLength": 500 },
+    "attachment": { "type": "string", "maxLength": 2048 }
+  },
+  "required": ["shId", "offerId", "departTime", "note", "attachment"],
+  "additionalProperties": false
+}

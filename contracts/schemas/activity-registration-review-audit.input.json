@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "requestId": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,19}$"
+    },
+    "auditStatus": {
+      "enum": [1, -1]
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": ["shId", "requestId", "auditStatus", "note"],
+  "additionalProperties": false
+}

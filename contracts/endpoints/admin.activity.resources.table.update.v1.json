@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.resources.table.update.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/banquet/updateTable",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-table-update.input.json",
+  "responseEnvelope": "errno-data"
+}

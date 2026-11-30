@@ -1,0 +1,7 @@
+{
+  "manifestVersion": 1, "id": "synthetic.execution-python", "version": "1.0.0", "hostApi": "^1.0.0", "kind": "business",
+  "runtime": { "kind": "python", "entry": "worker.py", "version": ">=3.10.0 <4" },
+  "provides": [{ "interface": "synthetic.python/v1", "operation": "run" }], "requires": [],
+  "operations": [{ "id": "run", "inputSchema": "input.json", "outputSchema": "output.json", "effect": "local", "identityType": "none", "resourceScopes": [], "retryPolicy": "never" }],
+  "contributes": [], "limits": { "timeoutMs": 5000, "memoryMiB": 64, "maxProcesses": 2, "maxParallel": 4 }, "tests": { "entry": "worker.py" }
+}

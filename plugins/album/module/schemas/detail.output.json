@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "capabilityId", "status", "effect", "executionBoundary", "identity", "data", "observedAt"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "capabilityId": { "const": "album.detail" },
+    "status": { "const": "completed" },
+    "effect": { "const": "read" },
+    "executionBoundary": { "const": "isolated" },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId", "branchId", "adminId"],
+      "properties": {
+        "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "branchId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "adminId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["album", "photoList", "uplineCount", "reportFile", "reportSha256"],
+      "properties": {
+        "album": { "type": "object" },
+        "photoList": { "type": "array", "maxItems": 2000, "items": { "type": "object" } },
+        "uplineCount": { "type": "integer", "minimum": 0 },
+        "reportFile": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "reportSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "observedAt": { "type": "string", "minLength": 1, "maxLength": 64 }
+  }
+}

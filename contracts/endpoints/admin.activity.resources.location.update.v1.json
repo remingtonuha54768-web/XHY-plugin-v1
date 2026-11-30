@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.resources.location.update.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/banquet/updateResource",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-resource-location-update.input.json",
+  "responseEnvelope": "errno-data"
+}

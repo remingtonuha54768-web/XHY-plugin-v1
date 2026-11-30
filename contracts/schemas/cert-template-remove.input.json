@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "certId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "confirmCertId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+  },
+  "required": ["shId", "certId", "confirmCertId"],
+  "additionalProperties": false
+}

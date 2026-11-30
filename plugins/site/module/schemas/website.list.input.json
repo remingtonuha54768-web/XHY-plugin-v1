@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "args": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "chamberName": {
+          "type": "string"
+        },
+        "domainName": {
+          "type": "string"
+        },
+        "sslTime": {
+          "enum": [
+            "",
+            "1",
+            "3"
+          ]
+        },
+        "openHttps": {
+          "enum": [
+            "",
+            "0",
+            "1",
+            0,
+            1
+          ]
+        },
+        "passedBd": {
+          "enum": [
+            "",
+            "0",
+            "1",
+            0,
+            1
+          ]
+        }
+      }
+    }
+  }
+}

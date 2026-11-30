@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "siteId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "moduleId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "online": { "type": "boolean" }
+  },
+  "required": ["shId", "siteId", "moduleId", "online"],
+  "additionalProperties": false
+}

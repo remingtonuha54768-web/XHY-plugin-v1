@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.registrations.logs.list.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/signUp/signUpModifyLogs",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-registration-logs-list.input.json",
+  "responseEnvelope": "errno-data"
+}

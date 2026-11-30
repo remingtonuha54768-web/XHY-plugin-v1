@@ -1,0 +1,10 @@
+{
+  "manifestVersion": 1, "id": "example.echo", "version": "1.0.0", "hostApi": "^1.0.0", "kind": "business",
+  "runtime": { "kind": "node", "entry": "src/worker.mjs", "version": ">=24.0.0" },
+  "provides": [{ "interface": "example.echo/v1", "operation": "echo", "version": "1.0.0" }],
+  "requires": [],
+  "operations": [{ "id": "echo", "inputSchema": "schemas/input.json", "outputSchema": "schemas/output.json", "effect": "none", "identityType": "none", "resourceScopes": [], "retryPolicy": "never" }],
+  "contributes": [], "configSchema": "schemas/config.json",
+  "limits": { "timeoutMs": 30000, "memoryMiB": 256, "maxProcesses": 1, "maxParallel": 1 },
+  "tests": { "entry": "tests/run.mjs" }
+}

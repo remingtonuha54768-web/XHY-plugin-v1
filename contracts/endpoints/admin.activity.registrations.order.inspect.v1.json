@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.registrations.order.inspect.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/signUp/requestOrder",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-registration-order.input.json",
+  "responseEnvelope": "errno-data"
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "protocolId": "site-module-save/v1",
+  "endpoint": "/infoApp/web/updateModule",
+  "method": "POST",
+  "encoding": "json",
+  "supportedShowTypes": [
+    0,
+    3,
+    4,
+    5,
+    19
+  ],
+  "strategy": "merge-local-patch-send-complete-settings",
+  "verification": "all-settings-and-other-config-exact",
+  "serverPartialMerge": "unknown",
+  "fieldRemoval": "unsupported",
+  "nullNormalization": "unverified",
+  "scopeEvidence": [
+    {
+      "shId": "988",
+      "siteId": "1132",
+      "moduleId": "13366",
+      "observedOn": "2026-10-24",
+      "kind": "historical-online-readback",
+      "sourceRef": "docs/协会官网模块更新契约与验证.md",
+      "proved": [
+        "complete-settings-exact-readback",
+        "unchanged-settings-preserved",
+        "other-modules-preserved"
+      ]
+    },
+    {
+      "shId": "989",
+      "siteId": "1133",
+      "moduleId": "13433",
+      "showType": 3,
+      "observedOn": "2026-10-24",
+      "kind": "historical-online-readback",
+      "sourceRef": "docs/协会官网列表模块更新与验证.md",
+      "proved": [
+        "complete-settings-exact-readback"
+      ]
+    },
+    {
+      "shId": "989",
+      "siteId": "1133",
+      "moduleId": "13436",
+      "showType": 5,
+      "observedOn": "2026-10-24",
+      "kind": "historical-online-readback",
+      "sourceRef": "docs/协会官网列表模块更新与验证.md",
+      "proved": [
+        "complete-settings-exact-readback"
+      ]
+    },
+    {
+      "showType": 4,
+      "observedOn": "2026-10-25",
+      "kind": "static-source",
+      "sourceRef": "docs/协会官网列表模块更新与验证.md",
+      "proved": [
+        "json-complete-settings-encoding"
+      ]
+    },
+    {
+      "showType": 0,
+      "kind": "static-source",
+      "observedOn": "2026-10-25",
+      "sourceRef": "docs/协会官网容器与子模块验证.md",
+      "proved": [
+        "json-complete-settings-encoding"
+      ]
+    }
+  ],
+  "limitations": [
+    "No server conditional update is verified",
+    "Only showType 0, 3, 4, 5 and 19 update encoding is supported; do not infer other types",
+    "Current-runtime live validation is recorded separately in the linked report"
+  ],
+  "containerSourceRef": "docs/协会官网容器与子模块验证.md"
+}

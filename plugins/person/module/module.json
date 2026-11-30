@@ -1,0 +1,181 @@
+{
+  "manifestVersion": 1,
+  "id": "person",
+  "version": "2.0.1",
+  "hostApi": "^1.0.0",
+  "kind": "business",
+  "runtime": {
+    "kind": "node",
+    "entry": "worker.mjs",
+    "version": ">=24.0.0"
+  },
+  "provides": [
+    {
+      "interface": "person.detail/v1",
+      "operation": "detail",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "person.fields.list/v1",
+      "operation": "fields.list",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "person.list/v1",
+      "operation": "list",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "person.photos.preview/v1",
+      "operation": "photos.preview",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "person.photos.upload/v1",
+      "operation": "photos.upload",
+      "version": "2.0.0"
+    },
+    {
+      "interface": "person.photos.verify/v1",
+      "operation": "photos.verify",
+      "version": "2.0.0"
+    }
+  ],
+  "requires": [
+    {
+      "interface": "xhy.identity/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.read/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.write/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.upload/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    }
+  ],
+  "operations": [
+    {
+      "id": "detail",
+      "group": "core",
+      "summary": "个人详情只读模块（原生 isolated，person.detail）",
+      "inputSchema": "schemas/detail.input.json",
+      "outputSchema": "schemas/detail.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "fields.list",
+      "group": "fields",
+      "summary": "个人表单字段只读模块（原生 isolated，person.fields.list）",
+      "inputSchema": "schemas/fields.list.input.json",
+      "outputSchema": "schemas/fields.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "list",
+      "group": "core",
+      "summary": "个人列表只读框架模块（原生 isolated，person.list）",
+      "inputSchema": "schemas/list.input.json",
+      "outputSchema": "schemas/list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "photos.preview",
+      "group": "photos",
+      "summary": "个人免冠寸照批量预检（原生 isolated 只读）",
+      "inputSchema": "schemas/photos.preview.input.json",
+      "outputSchema": "schemas/photos.preview.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 2
+      }
+    },
+    {
+      "id": "photos.upload",
+      "group": "photos",
+      "summary": "个人免冠寸照批量上传与登记（原生 isolated + COS 受控上传）",
+      "inputSchema": "schemas/photos.upload.input.json",
+      "outputSchema": "schemas/photos.upload.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "person-photos"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 300000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "photos.verify",
+      "group": "photos",
+      "summary": "个人免冠寸照上传结果只读回查（原生 isolated）",
+      "inputSchema": "schemas/photos.verify.input.json",
+      "outputSchema": "schemas/photos.verify.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 180000,
+        "maxParallel": 2
+      }
+    }
+  ],
+  "contributes": [],
+  "configSchema": "schemas/config.json",
+  "limits": {
+    "timeoutMs": 120000,
+    "memoryMiB": 512,
+    "maxProcesses": 8,
+    "maxParallel": 2
+  },
+  "tests": {
+    "entry": "selftest.mjs"
+  }
+}

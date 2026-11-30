@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1, "id": "minimal", "bundles": ["base.bundle.json"],
+  "modules": [{ "id": "example.echo", "version": "1.0.0", "config": { "prefix": "profile:" } }],
+  "bindings": {}
+}

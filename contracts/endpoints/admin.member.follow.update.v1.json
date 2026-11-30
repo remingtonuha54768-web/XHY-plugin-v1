@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.follow.update.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/memberFollow/update",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/member-follow-update.input.json",
+  "responseEnvelope": "errno-data"
+}

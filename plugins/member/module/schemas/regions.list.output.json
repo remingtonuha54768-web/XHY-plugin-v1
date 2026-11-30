@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "capabilityId",
+    "status",
+    "effect",
+    "executionBoundary",
+    "identity",
+    "data",
+    "observedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "capabilityId": {
+      "const": "member.regions.list"
+    },
+    "status": {
+      "const": "completed"
+    },
+    "effect": {
+      "const": "read"
+    },
+    "executionBoundary": {
+      "const": "isolated"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shId",
+        "branchId",
+        "adminId"
+      ],
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "branchId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^[0-9]{1,20}$"
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provinceCount",
+        "regionCount",
+        "provinces",
+        "reportFile",
+        "reportSha256"
+      ],
+      "properties": {
+        "provinceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "regionCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provinces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "regionCode",
+              "regionName",
+              "childrenCount"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "regionCode": {
+                "type": "string"
+              },
+              "regionName": {
+                "type": "string"
+              },
+              "childrenCount": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "reportFile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "reportSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "observedAt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    }
+  }
+}

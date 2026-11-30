@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "capabilityId", "status", "effect", "executionBoundary", "identity", "data", "observedAt"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "capabilityId": { "const": "cert.template.fields.inspect" },
+    "status": { "const": "completed" },
+    "effect": { "const": "read" },
+    "executionBoundary": { "const": "isolated" },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shId", "branchId", "adminId"],
+      "properties": {
+        "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "branchId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "adminId": { "type": "string", "pattern": "^[0-9]{1,20}$" }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formId", "pageCount", "fieldCount", "pages", "reportFile", "reportSha256"],
+      "properties": {
+        "formId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+        "pageCount": { "type": "integer", "minimum": 0 },
+        "fieldCount": { "type": "integer", "minimum": 0 },
+        "pages": { "type": "array", "items": { "type": "object" } },
+        "reportFile": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "reportSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "observedAt": { "type": "string", "minLength": 1, "maxLength": 64 }
+  }
+}

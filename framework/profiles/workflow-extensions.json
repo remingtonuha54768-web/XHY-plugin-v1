@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1, "id": "local-extensions",
+  "modules": [
+    { "id": "synthetic.transform-node", "version": "1.0.0", "config": {} },
+    { "id": "synthetic.extension-node", "version": "1.0.0", "config": { "fail": true } },
+    { "id": "synthetic.extension-python", "version": "1.0.0", "config": {} }
+  ],
+  "bindings": { "synthetic.text/v1": "synthetic.transform-node" }
+}

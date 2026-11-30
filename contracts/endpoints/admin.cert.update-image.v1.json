@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.cert.update-image.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/cert/updateMemberCertImg",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/cert-update-image.input.json",
+  "responseEnvelope": "errno-data"
+}

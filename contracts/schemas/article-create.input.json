@@ -1,0 +1,100 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "branchId": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "categoryIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]+$"
+      }
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publishTime": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publishStatus": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "contentUrl": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "thumbImg": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "foreword": {
+      "type": "string"
+    },
+    "openOuterLink": {
+      "type": "boolean"
+    },
+    "remoteUrl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resourceType": {
+      "const": 0
+    },
+    "showViews": {
+      "type": "boolean"
+    },
+    "minaShowH5": {
+      "type": "boolean"
+    },
+    "publicStatus": {
+      "const": 1
+    },
+    "openAudioLink": {
+      "const": false
+    },
+    "visible": {
+      "const": 3
+    },
+    "draft": {
+      "type": "string"
+    },
+    "tagId": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "shId",
+    "categoryIds",
+    "title",
+    "publishTime",
+    "publishStatus",
+    "contentUrl"
+  ],
+  "additionalProperties": false
+}

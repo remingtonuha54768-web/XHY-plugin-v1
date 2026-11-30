@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "exportType": { "enum": ["default", "fileExcel"] },
+    "fieldIds": { "type": "array", "minItems": 1, "maxItems": 50, "items": { "type": "string", "pattern": "^[0-9]{1,20}$" } },
+    "exportTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "page": { "const": 1 },
+    "size": { "type": "integer", "minimum": 1, "maximum": 10000000 }
+  },
+  "required": ["shId", "exportType", "fieldIds", "exportTitle", "page", "size"],
+  "additionalProperties": false
+}

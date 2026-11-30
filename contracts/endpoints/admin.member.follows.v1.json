@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.follows.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/memberFollow/list",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/member-follows.input.json",
+  "responseEnvelope": "errno-data"
+}

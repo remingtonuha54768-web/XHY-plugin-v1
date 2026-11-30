@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "verified-read-profile",
+  "platformProviders": [
+    {
+      "id": "xhy-admin-prod",
+      "kind": "xhy-admin",
+      "origin": "https://www.shanghuiyi.com",
+      "sessionDir": "C:\\Users\\<用户名>\\AppData\\Local\\XiehuiyiAdminTools\\chamber-sessions",
+      "protectScript": "<仓库绝对路径>\\protect.ps1",
+      "frameworkDigest": "<当前 frameworkDigest>"
+    }
+  ],
+  "modules": [{ "id": "verified-read", "version": "1.0.0", "allowEffects": ["externalRead"], "config": {} }],
+  "bindings": {}
+}

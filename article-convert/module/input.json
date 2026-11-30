@@ -1,0 +1,19 @@
+{
+  "type": "object", "additionalProperties": false,
+  "required": ["records","shId","categoryIds","identity","publication","partial","acceptPartial"],
+  "properties": {
+    "records": {"type":"array","minItems":1,"maxItems":15,"items":{
+      "type":"object","required":["url","title","content"],
+      "properties": {
+        "url":{"type":"string","maxLength":8192},"title":{"type":"string","minLength":1,"maxLength":1000},
+        "content":{"type":"string","minLength":1,"maxLength":200000},
+        "publishTime":{"type":"string","maxLength":32},"publish_date":{"type":"string","maxLength":32},"publish_time":{"type":"string","maxLength":32},
+        "thumbImg":{"type":"string","maxLength":8192},"oldHtmlId":{"type":["string","null"],"maxLength":1000},"id":{"type":["string","null"],"maxLength":1000}
+      }
+    }},
+    "shId":{"type":"string","pattern":"^[0-9]+$","maxLength":100},
+    "categoryIds":{"type":"array","minItems":1,"maxItems":50,"items":{"type":"string","pattern":"^[0-9]+$","maxLength":100}},
+    "identity":{"type":"object","additionalProperties":false,"properties":{"branchId":{"type":"string","pattern":"^[0-9]+$","maxLength":100},"adminId":{"type":"string","pattern":"^[0-9]+$","maxLength":100}}},
+    "publication":{"enum":["draft","published"]},"partial":{"type":"boolean"},"acceptPartial":{"type":"boolean"}
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "target": {
+      "type": "object",
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "shId"
+      ],
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "branchId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "branchId",
+        "adminId"
+      ],
+      "additionalProperties": false
+    },
+    "args": {
+      "type": "object",
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "settingsId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "expectedSettings": {
+          "type": "object",
+          "properties": {
+            "showMobile": {
+              "type": "boolean"
+            },
+            "showRoom": {
+              "type": "boolean"
+            },
+            "canEditPrintInfo": {
+              "type": "boolean"
+            },
+            "printUnitPrice": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:|[0-9]+(?:[.][0-9]*)?|[.][0-9]+)$"
+                },
+                {
+                  "type": "number",
+                  "minimum": 0
+                }
+              ]
+            },
+            "feeName": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "showMobile",
+            "showRoom",
+            "canEditPrintInfo",
+            "printUnitPrice",
+            "feeName"
+          ],
+          "additionalProperties": false
+        },
+        "changes": {
+          "type": "object",
+          "properties": {
+            "showMobile": {
+              "type": "boolean"
+            },
+            "showRoom": {
+              "type": "boolean"
+            },
+            "canEditPrintInfo": {
+              "type": "boolean"
+            },
+            "printUnitPrice": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:|[0-9]+(?:[.][0-9]*)?|[.][0-9]+)$"
+                },
+                {
+                  "type": "number",
+                  "minimum": 0
+                }
+              ]
+            },
+            "feeName": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        }
+      },
+      "required": [
+        "activityId",
+        "settingsId",
+        "expectedSettings",
+        "changes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "target",
+    "identity",
+    "args"
+  ],
+  "additionalProperties": false
+}

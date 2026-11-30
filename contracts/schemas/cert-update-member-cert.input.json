@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "certId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "memberCertId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "companyId": { "type": "string" },
+    "userId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "noticeReceiver": { "type": "boolean" },
+    "awardStatus": { "enum": [0, 1] },
+    "answers": { "type": "array" }
+  },
+  "required": ["shId", "certId", "memberCertId", "companyId", "userId", "noticeReceiver", "awardStatus", "answers"],
+  "additionalProperties": false
+}

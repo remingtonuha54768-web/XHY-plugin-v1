@@ -1,0 +1,8 @@
+{
+  "manifestVersion": 1, "id": "synthetic.transform-node", "version": "1.0.0", "hostApi": "^1.0.0", "kind": "business",
+  "runtime": { "kind": "node", "entry": "worker.mjs", "version": ">=24.0.0" },
+  "provides": [{ "interface": "synthetic.text/v1", "operation": "transform" }], "requires": [],
+  "operations": [{ "id": "transform", "inputSchema": "value.json", "outputSchema": "value.json", "effect": "local", "identityType": "none", "resourceScopes": [], "retryPolicy": "never" }],
+  "configSchema": "config.json", "contributes": [],
+  "limits": { "timeoutMs": 20000, "memoryMiB": 512, "maxProcesses": 4, "maxParallel": 4 }, "tests": { "entry": "worker.mjs" }
+}

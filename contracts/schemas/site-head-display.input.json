@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "siteId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "showWeather": { "type": "boolean" },
+    "showMemberCount": { "type": "boolean" }
+  },
+  "required": ["shId", "siteId", "showWeather", "showMemberCount"],
+  "additionalProperties": false
+}

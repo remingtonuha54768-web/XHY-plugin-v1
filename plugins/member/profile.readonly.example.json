@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "member-readonly-native-profile",
+  "platformProviders": [
+    {
+      "id": "xhy-admin-prod",
+      "kind": "xhy-admin",
+      "origin": "https://www.shanghuiyi.com",
+      "sessionDir": "C:\\Users\\<用户名>\\AppData\\Local\\XiehuiyiAdminTools\\chamber-sessions",
+      "protectScript": "D:\\DSH-XHY-plugin\\protect.ps1",
+      "frameworkDigest": "<当前 frameworkDigest>"
+    },
+    {
+      "id": "xhy-super-prod",
+      "kind": "xhy-super",
+      "origin": "https://www.shanghuiyi.com",
+      "credentialFile": "C:\\Users\\<用户名>\\AppData\\Local\\XiehuiyiAdminTools\\super-session.dpapi",
+      "protectScript": "D:\\DSH-XHY-plugin\\protect.ps1",
+      "chamberSessionDir": "C:\\Users\\<用户名>\\AppData\\Local\\XiehuiyiAdminTools\\chamber-sessions",
+      "frameworkDigest": "<当前 frameworkDigest>"
+    }
+  ],
+  "modules": [
+    {
+      "id": "member",
+      "version": "2.0.1",
+      "allowEffects": ["externalRead"],
+      "config": {
+        "schemaVersion": 1
+      }
+    }
+  ],
+  "bindings": {}
+}

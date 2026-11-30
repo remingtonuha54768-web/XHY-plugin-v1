@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.article.batch-delete.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/infoApp/article/batchDelete",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/article-delete.input.json",
+  "responseEnvelope": "errno-data"
+}

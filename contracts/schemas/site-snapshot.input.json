@@ -1,0 +1,222 @@
+{
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "target",
+    "identity",
+    "site",
+    "publicSettings",
+    "modules",
+    "categories",
+    "slides",
+    "content",
+    "coverage",
+    "snapshotDigest",
+    "status",
+    "complete",
+    "checkedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "site-inspect/v1"
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "siteId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        }
+      },
+      "required": [
+        "shId",
+        "siteId"
+      ],
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "shId",
+        "branchId",
+        "adminId"
+      ],
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "branchId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "adminId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        }
+      }
+    },
+    "site": {
+      "type": "object"
+    },
+    "publicSettings": {
+      "type": "object",
+      "required": [
+        "global",
+        "head",
+        "foot",
+        "navigation"
+      ],
+      "properties": {
+        "global": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "head": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "foot": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "navigation": {
+          "type": "array"
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "parentId",
+          "showType",
+          "settings",
+          "online"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "parentId": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "showType": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "settings": {
+            "type": "object"
+          },
+          "online": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "enum": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "categorySn"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "categorySn": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          }
+        }
+      }
+    },
+    "slides": {
+      "type": "object"
+    },
+    "content": {
+      "type": "array"
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "modules": {
+          "type": "boolean"
+        },
+        "categories": {
+          "type": "boolean"
+        },
+        "slides": {
+          "type": "boolean"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "modules",
+        "categories",
+        "slides",
+        "content"
+      ]
+    },
+    "snapshotDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "partial"
+      ]
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "checkedAt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": true
+}

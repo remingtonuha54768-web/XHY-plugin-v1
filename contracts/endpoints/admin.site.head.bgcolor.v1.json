@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.site.head.bgcolor.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/infoApp/web/updateHeadSetting",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/site-head-bgcolor.input.json",
+  "responseEnvelope": "errno-data"
+}

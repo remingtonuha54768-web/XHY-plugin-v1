@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "platform": "win32",
+  "arch": "x64",
+  "compiler": "Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+  "compilerFileVersion": "14.8.10001.0",
+  "compilerSha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3"
+}

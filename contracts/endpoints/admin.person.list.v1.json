@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.person.list.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/user/manage/getPersonList",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/person-list.input.json",
+  "responseEnvelope": "errno-data",
+  "responseValidatorId": "person-list-data-v1"
+}

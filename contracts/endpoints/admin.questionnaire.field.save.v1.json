@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.questionnaire.field.save.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/form/save",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/questionnaire-field-save.input.json",
+  "responseEnvelope": "errno-data"
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.registrations.tags.add.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/activityTag/batchAddTags",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-registration-tags-change.input.json",
+  "responseEnvelope": "errno-data"
+}

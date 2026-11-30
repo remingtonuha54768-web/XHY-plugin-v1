@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.site.delete.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/infoApp/web/deleteModule",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/site-delete.request.json",
+  "responseEnvelope": "errno-data"
+}

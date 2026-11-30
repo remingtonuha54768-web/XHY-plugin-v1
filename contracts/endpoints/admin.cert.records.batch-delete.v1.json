@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.cert.records.batch-delete.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/cert/deleteMemberCerts",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/cert-records-batch-delete.input.json",
+  "responseEnvelope": "errno-data"
+}

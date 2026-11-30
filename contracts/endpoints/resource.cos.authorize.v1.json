@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "resource.cos.authorize.v1",
+  "service": "resource",
+  "method": "POST",
+  "path": "/cos/authV2",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/article-authorize.input.json",
+  "responseEnvelope": "errno-data"
+}

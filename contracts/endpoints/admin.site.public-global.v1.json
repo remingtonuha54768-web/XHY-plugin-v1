@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.site.public-global.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/infoApp/web/updateGlobalSetting",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/site-public-global.request.json",
+  "responseEnvelope": "errno-data"
+}

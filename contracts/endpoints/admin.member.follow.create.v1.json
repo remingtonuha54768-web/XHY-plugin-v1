@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.follow.create.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/memberFollow/createByMember",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/member-follow-create.input.json",
+  "responseEnvelope": "errno-data"
+}

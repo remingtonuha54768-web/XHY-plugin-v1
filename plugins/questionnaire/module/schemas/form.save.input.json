@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "target": {
+      "type": "object",
+      "properties": {
+        "shId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "branchId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "shId"
+      ],
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "adminId": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        }
+      },
+      "required": [
+        "adminId"
+      ],
+      "additionalProperties": false
+    },
+    "args": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "questionnaireId": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "formId": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "mode": {
+              "const": "create"
+            },
+            "pageId": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "paramType": {
+              "enum": [
+                "input",
+                "radio"
+              ]
+            },
+            "fieldName": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "tipMsg": {
+              "type": "string"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "limits": {
+              "type": "object",
+              "properties": {
+                "minLimitLength": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "maxLimitLength": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [],
+              "additionalProperties": false,
+              "minProperties": 1
+            },
+            "options": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "t": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "t"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questionnaireId",
+            "mode",
+            "pageId",
+            "paramType",
+            "fieldName"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "paramType": {
+                    "const": "radio"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "options"
+                ],
+                "properties": {
+                  "options": {},
+                  "limits": false
+                }
+              },
+              "else": {
+                "properties": {
+                  "options": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "questionnaireId": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "formId": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "mode": {
+              "const": "edit"
+            },
+            "pageId": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "fieldId": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "fieldName": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "tipMsg": {
+              "type": "string"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "limits": {
+              "type": "object",
+              "properties": {
+                "minLimitLength": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "maxLimitLength": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [],
+              "additionalProperties": false,
+              "minProperties": 1
+            },
+            "options": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,19})$"
+                  },
+                  "t": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "t"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "questionnaireId",
+            "mode",
+            "pageId",
+            "fieldId"
+          ],
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "properties": {
+                "fieldName": {}
+              },
+              "required": [
+                "fieldName"
+              ]
+            },
+            {
+              "properties": {
+                "tipMsg": {}
+              },
+              "required": [
+                "tipMsg"
+              ]
+            },
+            {
+              "properties": {
+                "required": {}
+              },
+              "required": [
+                "required"
+              ]
+            },
+            {
+              "properties": {
+                "limits": {}
+              },
+              "required": [
+                "limits"
+              ]
+            },
+            {
+              "properties": {
+                "options": {}
+              },
+              "required": [
+                "options"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "target",
+    "identity",
+    "args"
+  ],
+  "additionalProperties": false
+}

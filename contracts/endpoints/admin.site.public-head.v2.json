@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.site.public-head.v2",
+  "service": "admin",
+  "method": "POST",
+  "path": "/infoApp/web/updateHeadSetting",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/site-public-head.v2.request.json",
+  "responseEnvelope": "errno-data"
+}

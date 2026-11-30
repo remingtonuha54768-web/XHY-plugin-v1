@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.article.create.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/infoApp/article/add",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/article-create.input.json",
+  "responseEnvelope": "errno-data"
+}

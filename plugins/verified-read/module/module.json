@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 1,
+  "id": "verified-read",
+  "version": "1.0.0",
+  "hostApi": "^1.0.0",
+  "kind": "business",
+  "runtime": { "kind": "node", "entry": "worker.mjs", "version": ">=24.0.0" },
+  "provides": [{ "interface": "xhy.verified-read.query/v1", "operation": "query", "version": "1.0.0" }],
+  "requires": [
+    { "interface": "xhy.identity/v1", "version": "^1.0.0", "optional": false, "scope": "identity" },
+    { "interface": "xhy.admin.read/v1", "version": "^1.0.0", "optional": false, "scope": "identity" }
+  ],
+  "operations": [
+    {
+      "id": "query",
+      "group": "pilot",
+      "summary": "以当前协会身份执行只读试点契约",
+      "inputSchema": "schemas/query.input.json",
+      "outputSchema": "schemas/query.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never"
+    }
+  ],
+  "contributes": [],
+  "configSchema": "schemas/config.json",
+  "limits": { "timeoutMs": 30000, "memoryMiB": 256, "maxProcesses": 4, "maxParallel": 4 },
+  "tests": { "entry": "selftest.mjs" }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["shId", "memberId", "departTime"],
+  "properties": {
+    "shId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "memberId": { "type": "string", "pattern": "^[0-9]{1,20}$" },
+    "departTime": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "note": { "type": "string" },
+    "attachment": { "type": "string" },
+    "jobName": { "type": "string" }
+  }
+}

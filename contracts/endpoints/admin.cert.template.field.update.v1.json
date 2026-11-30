@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.cert.template.field.update.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/form/save",
+  "encoding": "json",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/cert-template-field-update.input.json",
+  "responseEnvelope": "errno-data"
+}

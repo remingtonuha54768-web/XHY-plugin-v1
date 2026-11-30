@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.member.detail.v1",
+  "service": "admin",
+  "method": "GET",
+  "path": "/user/memberDetail",
+  "encoding": "query",
+  "authKind": "admin",
+  "effect": "read",
+  "scope": { "association": "shId" },
+  "requestSchemaRef": "../schemas/member-detail.input.json",
+  "responseEnvelope": "errno-data"
+}

@@ -1,0 +1,1231 @@
+{
+  "manifestVersion": 1,
+  "id": "activity",
+  "version": "2.0.1",
+  "hostApi": "^1.0.0",
+  "kind": "business",
+  "runtime": {
+    "kind": "node",
+    "entry": "worker.mjs",
+    "version": ">=24.0.0"
+  },
+  "provides": [
+    {
+      "interface": "activity.checkin.update/v1",
+      "operation": "checkin.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.checkin.batch.update/v1",
+      "operation": "checkin.batch-checkin",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.create/v1",
+      "operation": "create",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.detail.inspect/v1",
+      "operation": "detail",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.list/v1",
+      "operation": "list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.participants.list/v1",
+      "operation": "participants.list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.order.inspect/v1",
+      "operation": "payment.order",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.fees.stats.inspect/v1",
+      "operation": "payment.fees",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.fees.items.list/v1",
+      "operation": "payment.fee-items",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.print.settings.inspect/v1",
+      "operation": "print.inspect",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.print.settings.card-inspect/v1",
+      "operation": "print.card-inspect",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.print.settings.update/v1",
+      "operation": "print.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.print.settings.card-update/v1",
+      "operation": "print.card-update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.agendas.update/v1",
+      "operation": "registrations.agendas.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.answers.inspect/v1",
+      "operation": "registration.answers.inspect",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.experts.answers.inspect/v1",
+      "operation": "registration.answers.expert-inspect",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.answers.text.update/v1",
+      "operation": "registration.answers.update-text",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.config.inspect/v1",
+      "operation": "registration.config",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.agendas.list/v1",
+      "operation": "registration.agendas",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.checkin.records.list/v1",
+      "operation": "registration.records",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.logs.list/v1",
+      "operation": "registration.logs",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.experts.list/v1",
+      "operation": "registration.experts",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.pass-card.inspect/v1",
+      "operation": "registration.pass-card",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.pass-card.update/v1",
+      "operation": "registration.pass-card-update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.print.fields.list/v1",
+      "operation": "registration.print-fields",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.print.info.inspect/v1",
+      "operation": "registration.print-info",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.list/v1",
+      "operation": "registration.resources",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.resources.inspect/v1",
+      "operation": "registration.resource-allocation",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.detail/v1",
+      "operation": "registration.resource-detail",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.tables.list/v1",
+      "operation": "registration.resource-tables",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.table.users.list/v1",
+      "operation": "registration.table-users",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.customers.list/v1",
+      "operation": "registration.resource-customers",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.table.capacity.update/v1",
+      "operation": "registration.table-capacity-update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.table.name.update/v1",
+      "operation": "registration.table-name-update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.unallocated-seat.update/v1",
+      "operation": "registration.unallocated-seat-update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.display.update/v1",
+      "operation": "registration.resource-display-update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.group-visibility.update/v1",
+      "operation": "registration.resource-group-visibility-update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.name.update/v1",
+      "operation": "registration.resource-name-update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.associations.update/v1",
+      "operation": "registration.resource-associations-update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.location.update/v1",
+      "operation": "registration.resource-location-update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.resources.table.order.update/v1",
+      "operation": "registration.table-order-update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.note.update/v1",
+      "operation": "registration.note.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.note.batch.update/v1",
+      "operation": "registration.note.batch-update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.reminder.update/v1",
+      "operation": "registrations.reminder.update",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.review.list/v1",
+      "operation": "registration.review.list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.review.detail/v1",
+      "operation": "registration.review.detail",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.review.audit.preview/v1",
+      "operation": "registration.review.audit-preview",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.tags.list/v1",
+      "operation": "registration.tags.list",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.tags.add/v1",
+      "operation": "registration.tags.add",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.tags.remove/v1",
+      "operation": "registration.tags.remove",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.registrations.export/v1",
+      "operation": "registrations.export",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.remove/v1",
+      "operation": "remove",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.stats.inspect/v1",
+      "operation": "stats",
+      "version": "1.0.0"
+    },
+    {
+      "interface": "activity.update/v1",
+      "operation": "update",
+      "version": "1.0.0"
+    }
+  ],
+  "requires": [
+    {
+      "interface": "xhy.identity/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.read/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    },
+    {
+      "interface": "xhy.admin.write/v1",
+      "version": "^1.0.0",
+      "scope": "identity",
+      "optional": false
+    }
+  ],
+  "operations": [
+    {
+      "id": "checkin.update",
+      "group": "checkin",
+      "summary": "活动签到模块",
+      "inputSchema": "schemas/checkin.update.input.json",
+      "outputSchema": "schemas/checkin.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "checkin.batch-checkin",
+      "group": "checkin",
+      "summary": "活动签到模块",
+      "inputSchema": "schemas/checkin.batch-checkin.input.json",
+      "outputSchema": "schemas/checkin.batch-checkin.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "create",
+      "group": "core",
+      "summary": "活动创建模块（activity.create）",
+      "inputSchema": "schemas/create.input.json",
+      "outputSchema": "schemas/create.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "detail",
+      "group": "core",
+      "summary": "活动详情只读模块（activity.detail.inspect）",
+      "inputSchema": "schemas/detail.input.json",
+      "outputSchema": "schemas/detail.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "list",
+      "group": "core",
+      "summary": "活动列表只读模块（activity.list）",
+      "inputSchema": "schemas/list.input.json",
+      "outputSchema": "schemas/list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "participants.list",
+      "group": "participants",
+      "summary": "活动参会者列表只读模块（activity.participants.list）",
+      "inputSchema": "schemas/participants.list.input.json",
+      "outputSchema": "schemas/participants.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "payment.order",
+      "group": "payment",
+      "summary": "活动报名订单、收费统计和收费项目",
+      "inputSchema": "schemas/payment.order.input.json",
+      "outputSchema": "schemas/payment.order.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "payment.fees",
+      "group": "payment",
+      "summary": "活动报名订单、收费统计和收费项目",
+      "inputSchema": "schemas/payment.fees.input.json",
+      "outputSchema": "schemas/payment.fees.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "payment.fee-items",
+      "group": "payment",
+      "summary": "活动报名订单、收费统计和收费项目",
+      "inputSchema": "schemas/payment.fee-items.input.json",
+      "outputSchema": "schemas/payment.fee-items.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "print.inspect",
+      "group": "print",
+      "summary": "活动打印配置",
+      "inputSchema": "schemas/print.inspect.input.json",
+      "outputSchema": "schemas/print.inspect.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "print.card-inspect",
+      "group": "print",
+      "summary": "活动打印配置",
+      "inputSchema": "schemas/print.card-inspect.input.json",
+      "outputSchema": "schemas/print.card-inspect.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "print.update",
+      "group": "print",
+      "summary": "活动打印配置",
+      "inputSchema": "schemas/print.update.input.json",
+      "outputSchema": "schemas/print.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "print.card-update",
+      "group": "print",
+      "summary": "活动打印配置",
+      "inputSchema": "schemas/print.card-update.input.json",
+      "outputSchema": "schemas/print.card-update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registrations.agendas.update",
+      "group": "registrations",
+      "summary": "活动报名环节分配",
+      "inputSchema": "schemas/registrations.agendas.update.input.json",
+      "outputSchema": "schemas/registrations.agendas.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.answers.inspect",
+      "group": "registration",
+      "summary": "活动报名答案",
+      "inputSchema": "schemas/registration.answers.inspect.input.json",
+      "outputSchema": "schemas/registration.answers.inspect.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.answers.expert-inspect",
+      "group": "registration",
+      "summary": "活动报名答案",
+      "inputSchema": "schemas/registration.answers.expert-inspect.input.json",
+      "outputSchema": "schemas/registration.answers.expert-inspect.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.answers.update-text",
+      "group": "registration",
+      "summary": "活动报名答案",
+      "inputSchema": "schemas/registration.answers.update-text.input.json",
+      "outputSchema": "schemas/registration.answers.update-text.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.config",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.config.input.json",
+      "outputSchema": "schemas/registration.config.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.agendas",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.agendas.input.json",
+      "outputSchema": "schemas/registration.agendas.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.records",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.records.input.json",
+      "outputSchema": "schemas/registration.records.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.logs",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.logs.input.json",
+      "outputSchema": "schemas/registration.logs.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.experts",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.experts.input.json",
+      "outputSchema": "schemas/registration.experts.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.pass-card",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.pass-card.input.json",
+      "outputSchema": "schemas/registration.pass-card.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.pass-card-update",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.pass-card-update.input.json",
+      "outputSchema": "schemas/registration.pass-card-update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.print-fields",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.print-fields.input.json",
+      "outputSchema": "schemas/registration.print-fields.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.print-info",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.print-info.input.json",
+      "outputSchema": "schemas/registration.print-info.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.resources",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.resources.input.json",
+      "outputSchema": "schemas/registration.resources.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.resource-allocation",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.resource-allocation.input.json",
+      "outputSchema": "schemas/registration.resource-allocation.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.resource-detail",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.resource-detail.input.json",
+      "outputSchema": "schemas/registration.resource-detail.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.resource-tables",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.resource-tables.input.json",
+      "outputSchema": "schemas/registration.resource-tables.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.table-users",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.table-users.input.json",
+      "outputSchema": "schemas/registration.table-users.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.resource-customers",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.resource-customers.input.json",
+      "outputSchema": "schemas/registration.resource-customers.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.table-capacity-update",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.table-capacity-update.input.json",
+      "outputSchema": "schemas/registration.table-capacity-update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.table-name-update",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.table-name-update.input.json",
+      "outputSchema": "schemas/registration.table-name-update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.unallocated-seat-update",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.unallocated-seat-update.input.json",
+      "outputSchema": "schemas/registration.unallocated-seat-update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.resource-display-update",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.resource-display-update.input.json",
+      "outputSchema": "schemas/registration.resource-display-update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.resource-group-visibility-update",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.resource-group-visibility-update.input.json",
+      "outputSchema": "schemas/registration.resource-group-visibility-update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.resource-name-update",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.resource-name-update.input.json",
+      "outputSchema": "schemas/registration.resource-name-update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.resource-associations-update",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.resource-associations-update.input.json",
+      "outputSchema": "schemas/registration.resource-associations-update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.resource-location-update",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.resource-location-update.input.json",
+      "outputSchema": "schemas/registration.resource-location-update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.table-order-update",
+      "group": "registration",
+      "summary": "活动报名辅助查询",
+      "inputSchema": "schemas/registration.table-order-update.input.json",
+      "outputSchema": "schemas/registration.table-order-update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.note.update",
+      "group": "registration",
+      "summary": "活动报名管理员备注",
+      "inputSchema": "schemas/registration.note.update.input.json",
+      "outputSchema": "schemas/registration.note.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.note.batch-update",
+      "group": "registration",
+      "summary": "活动报名管理员备注",
+      "inputSchema": "schemas/registration.note.batch-update.input.json",
+      "outputSchema": "schemas/registration.note.batch-update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registrations.reminder.update",
+      "group": "registrations",
+      "summary": "活动报名温馨提示",
+      "inputSchema": "schemas/registrations.reminder.update.input.json",
+      "outputSchema": "schemas/registrations.reminder.update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.review.list",
+      "group": "registration",
+      "summary": "活动报名审核查询",
+      "inputSchema": "schemas/registration.review.list.input.json",
+      "outputSchema": "schemas/registration.review.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.review.detail",
+      "group": "registration",
+      "summary": "活动报名审核查询",
+      "inputSchema": "schemas/registration.review.detail.input.json",
+      "outputSchema": "schemas/registration.review.detail.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.review.audit-preview",
+      "group": "registration",
+      "summary": "活动报名审核查询",
+      "inputSchema": "schemas/registration.review.audit-preview.input.json",
+      "outputSchema": "schemas/registration.review.audit-preview.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.tags.list",
+      "group": "registration",
+      "summary": "活动报名标签",
+      "inputSchema": "schemas/registration.tags.list.input.json",
+      "outputSchema": "schemas/registration.tags.list.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "registration.tags.add",
+      "group": "registration",
+      "summary": "活动报名标签",
+      "inputSchema": "schemas/registration.tags.add.input.json",
+      "outputSchema": "schemas/registration.tags.add.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registration.tags.remove",
+      "group": "registration",
+      "summary": "活动报名标签",
+      "inputSchema": "schemas/registration.tags.remove.input.json",
+      "outputSchema": "schemas/registration.tags.remove.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 240000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "registrations.export",
+      "group": "registrations",
+      "summary": "活动报名名单导出模块（activity.registrations.export）",
+      "inputSchema": "schemas/registrations.export.input.json",
+      "outputSchema": "schemas/registrations.export.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "remove",
+      "group": "core",
+      "summary": "活动删除模块（activity.remove）",
+      "inputSchema": "schemas/remove.input.json",
+      "outputSchema": "schemas/remove.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    },
+    {
+      "id": "stats",
+      "group": "core",
+      "summary": "活动签到统计只读模块（activity.stats.inspect）",
+      "inputSchema": "schemas/stats.input.json",
+      "outputSchema": "schemas/stats.output.json",
+      "effect": "externalRead",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 60000,
+        "maxParallel": 4
+      }
+    },
+    {
+      "id": "update",
+      "group": "core",
+      "summary": "活动编辑模块（activity.update）",
+      "inputSchema": "schemas/update.input.json",
+      "outputSchema": "schemas/update.output.json",
+      "effect": "externalWrite",
+      "identityType": "association",
+      "executor": "isolated",
+      "resourceScopes": [
+        "activity"
+      ],
+      "retryPolicy": "never",
+      "limits": {
+        "timeoutMs": 120000,
+        "maxParallel": 1
+      }
+    }
+  ],
+  "contributes": [],
+  "configSchema": "schemas/config.json",
+  "limits": {
+    "timeoutMs": 120000,
+    "memoryMiB": 512,
+    "maxProcesses": 8,
+    "maxParallel": 2
+  },
+  "tests": {
+    "entry": "selftest.mjs"
+  }
+}

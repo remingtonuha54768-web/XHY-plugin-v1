@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "contractId": "admin.activity.registrations.note.update.v1",
+  "service": "admin",
+  "method": "POST",
+  "path": "/activity_user/updateNote",
+  "encoding": "form",
+  "authKind": "admin",
+  "effect": "write",
+  "scope": {
+    "association": "shId"
+  },
+  "requestSchemaRef": "../schemas/activity-registration-note-update.input.json",
+  "responseEnvelope": "errno-data"
+}

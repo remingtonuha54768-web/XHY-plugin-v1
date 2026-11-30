@@ -1,0 +1,125 @@
+{
+  "type": "object",
+  "properties": {
+    "shId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "siteId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "parentId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "showType": {
+      "enum": [
+        0,
+        3,
+        4,
+        5,
+        19
+      ]
+    },
+    "settings": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "shId",
+    "siteId",
+    "parentId",
+    "showType",
+    "settings"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "showType": {
+            "const": 19
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "settings": {
+            "type": "object",
+            "properties": {
+              "customerContent": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "customerContent"
+            ]
+          }
+        }
+      },
+      "else": {
+        "if": {
+          "properties": {
+            "showType": {
+              "const": 0
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "settings": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "widthType": {
+                  "type": "number"
+                },
+                "moduleWidth": {
+                  "type": "string"
+                },
+                "moduleBgColor": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "title"
+              ]
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "settings": {
+              "type": "object",
+              "properties": {
+                "categorySn": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9]+$"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "categorySn",
+                "title"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

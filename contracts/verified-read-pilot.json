@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "contractIds": [
+    "admin.cert.template.defaults.inspect.v1",
+    "admin.member.tags.batch.v1",
+    "admin.site.slides.list.v1"
+  ]
+}

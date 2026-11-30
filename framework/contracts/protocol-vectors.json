@@ -1,0 +1,3531 @@
+{
+  "schemaVersion": 1,
+  "scope": "Shared Node/Python xhy-bus/1 codec, schema and per-attempt state contracts; no durable business execution",
+  "frames": [
+    {
+      "name": "split Unicode with long ID",
+      "chunks": [
+        "{\"id\":\"9223372036854775807\",\"text\":\"中",
+        "文\"}\n"
+      ],
+      "accept": true,
+      "values": [
+        {
+          "id": "9223372036854775807",
+          "text": "中文"
+        }
+      ]
+    },
+    {
+      "name": "two complete frames",
+      "chunks": [
+        "{\"a\":1}\n{\"b\":2}\n"
+      ],
+      "accept": true,
+      "values": [
+        {
+          "a": 1
+        },
+        {
+          "b": 2
+        }
+      ]
+    },
+    {
+      "name": "invalid JSON",
+      "chunks": [
+        "{bad}\n"
+      ],
+      "accept": false
+    },
+    {
+      "name": "empty frame",
+      "chunks": [
+        "\n"
+      ],
+      "accept": false
+    },
+    {
+      "name": "infinite parsed number",
+      "chunks": [
+        "{\"value\":1e999}\n"
+      ],
+      "accept": false
+    },
+    {
+      "name": "unsafe integer",
+      "chunks": [
+        "{\"id\":9223372036854775807}\n"
+      ],
+      "accept": false
+    },
+    {
+      "name": "truncated frame",
+      "chunks": [
+        "{\"a\":1}"
+      ],
+      "accept": false
+    },
+    {
+      "name": "invalid UTF-8",
+      "hexChunks": [
+        "ff0a"
+      ],
+      "accept": false
+    },
+    {
+      "name": "split UTF-8 bytes",
+      "hexChunks": [
+        "7b2274223a22e4",
+        "b8ad227d0a"
+      ],
+      "accept": true,
+      "values": [
+        {
+          "t": "中"
+        }
+      ]
+    },
+    {
+      "name": "unfinished frame exceeds bound",
+      "chunks": [
+        "12345678",
+        "9"
+      ],
+      "maxBytes": 9,
+      "accept": false
+    },
+    {
+      "name": "duplicate escaped key",
+      "chunks": [
+        "{\"id\":\"first\",\"\\u0069d\":\"second\"}\n"
+      ],
+      "accept": false
+    },
+    {
+      "name": "nested duplicate key",
+      "chunks": [
+        "{\"x\":{\"n\":1,\"n\":2}}\n"
+      ],
+      "accept": false
+    },
+    {
+      "name": "unpaired surrogate",
+      "chunks": [
+        "{\"text\":\"\\ud800\"}\n"
+      ],
+      "accept": false
+    },
+    {
+      "name": "escaped surrogate pair",
+      "chunks": [
+        "{\"text\":\"\\ud83d\\ude00\"}\n"
+      ],
+      "accept": true,
+      "values": [
+        {
+          "text": "😀"
+        }
+      ]
+    },
+    {
+      "name": "depth budget",
+      "chunks": [
+        "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\n"
+      ],
+      "accept": false
+    },
+    {
+      "name": "BOM is not JSON whitespace",
+      "hexChunks": [
+        "efbbbf7b7d0a"
+      ],
+      "accept": false
+    },
+    {
+      "name": "CRLF transport",
+      "chunks": [
+        "{\"value\":0.5}\r\n"
+      ],
+      "accept": true,
+      "values": [
+        {
+          "value": 0.5
+        }
+      ]
+    }
+  ],
+  "correlation": {
+    "runId": "run-1",
+    "invocationId": "inv-1",
+    "attemptId": "attempt-1"
+  },
+  "pin": {
+    "moduleId": "example.echo",
+    "moduleVersion": "1.0.0",
+    "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "runtime": {
+      "kind": "node",
+      "version": "26.13.0",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "operations": [
+      "echo"
+    ]
+  },
+  "sessions": [
+    {
+      "name": "service and artifact happy path",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "ok",
+            "output": {
+              "ok": true
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "a1",
+            "path": "stage/output.txt",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          }
+        },
+        {
+          "sender": "host",
+          "type": "artifact.committed",
+          "payload": {
+            "requestId": "a1",
+            "artifact": {
+              "artifactId": "artifact-1",
+              "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 6,
+              "mediaType": "text/plain"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "result",
+          "payload": {
+            "output": {
+              "sourceId": "9223372036854775807"
+            },
+            "artifacts": [
+              {
+                "artifactId": "artifact-1",
+                "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                "bytes": 6,
+                "mediaType": "text/plain"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "unknown required feature",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "future/9"
+            ],
+            "requiredFeatures": [
+              "future/9"
+            ]
+          },
+          "reject": "protocolMismatch"
+        }
+      ]
+    },
+    {
+      "name": "unknown optional feature is ignored",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "future/9"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": null
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "result",
+          "payload": {
+            "output": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "unoffered ready feature",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1"
+            ]
+          },
+          "reject": "protocolMismatch"
+        }
+      ]
+    },
+    {
+      "name": "required feature omitted",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1"
+            ],
+            "requiredFeatures": [
+              "services/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": []
+          },
+          "reject": "protocolMismatch"
+        }
+      ]
+    },
+    {
+      "name": "unnegotiated service grant",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {},
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "duplicate service grants",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {},
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              },
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "write grant requires effects negotiation",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {},
+            "services": [
+              {
+                "serviceHandle": "write-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalWrite"
+              }
+            ]
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unknown service handle",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "other",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "write needs stable effect id",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "write-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalWrite"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "write-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "read cannot invent effect",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            },
+            "effectId": "effect-1"
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "duplicate answered request",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "ok",
+            "output": {
+              "ok": true
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "request IDs shared across message families",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "ok",
+            "output": {
+              "ok": true
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "s1",
+            "path": "stage/output.txt",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unmatched response",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "ok",
+            "output": {
+              "ok": true
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "worker cannot manufacture response",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "ok",
+            "output": {
+              "ok": true
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "response cannot include retry authorization",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "error",
+            "error": {
+              "code": "identityDenied",
+              "phase": "service",
+              "message": "Access denied",
+              "retryable": true
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "revocation fences new requests but allows prior response",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.revoked",
+          "payload": {
+            "serviceHandle": "read-1",
+            "error": {
+              "code": "identityDenied",
+              "phase": "service",
+              "message": "Access denied"
+            }
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "ok",
+            "output": {
+              "ok": true
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s2",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          },
+          "reject": "protocolViolation"
+        },
+        {
+          "sender": "worker",
+          "type": "result",
+          "payload": {
+            "output": {}
+          }
+        }
+      ]
+    },
+    {
+      "name": "write response requires receipt",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "write-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalWrite"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "write-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            },
+            "effectId": "effect-1"
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "ok",
+            "output": {
+              "ok": true
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "receipt cannot change effect id",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "write-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalWrite"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "write-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            },
+            "effectId": "effect-1"
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "ok",
+            "output": {
+              "ok": true
+            },
+            "receipt": {
+              "effectId": "other",
+              "outcome": "accepted",
+              "verification": "not_run",
+              "receiptDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unknown is not verification passed",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "write-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalWrite"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "write-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            },
+            "effectId": "effect-1"
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "ok",
+            "output": {
+              "ok": true
+            },
+            "receipt": {
+              "effectId": "effect-1",
+              "outcome": "unknown",
+              "verification": "passed",
+              "receiptDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "accepted and verification failed remain separate",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "write-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalWrite"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "write-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            },
+            "effectId": "effect-1"
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "ok",
+            "output": {
+              "ok": true
+            },
+            "receipt": {
+              "effectId": "effect-1",
+              "outcome": "accepted",
+              "verification": "failed",
+              "receiptDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "result",
+          "payload": {
+            "output": {}
+          }
+        }
+      ]
+    },
+    {
+      "name": "not-sent does not authorize replay",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "write-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalWrite"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "write-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            },
+            "effectId": "effect-1"
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "ok",
+            "output": {
+              "ok": true
+            },
+            "receipt": {
+              "effectId": "effect-1",
+              "outcome": "not_sent",
+              "verification": "not_run",
+              "receiptDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s2",
+            "serviceHandle": "write-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            },
+            "effectId": "effect-1"
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "cancellation keeps unknown in-flight write",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "write-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalWrite"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "write-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            },
+            "effectId": "effect-1"
+          }
+        },
+        {
+          "sender": "host",
+          "type": "cancel",
+          "payload": {
+            "reason": "test"
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "cancelled",
+          "payload": {
+            "reason": "test"
+          }
+        }
+      ]
+    },
+    {
+      "name": "late response during cancellation preserves receipt",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "write-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalWrite"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "write-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            },
+            "effectId": "effect-1"
+          }
+        },
+        {
+          "sender": "host",
+          "type": "cancel",
+          "payload": {
+            "reason": "test"
+          }
+        },
+        {
+          "sender": "host",
+          "type": "service.response",
+          "payload": {
+            "requestId": "s1",
+            "status": "ok",
+            "output": {
+              "ok": true
+            },
+            "receipt": {
+              "effectId": "effect-1",
+              "outcome": "unknown",
+              "verification": "not_run",
+              "receiptDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "cancelled",
+          "payload": {
+            "reason": "test"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cancel fences new requests",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "cancel",
+          "payload": {
+            "reason": "test"
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          },
+          "reject": "protocolViolation"
+        },
+        {
+          "sender": "worker",
+          "type": "cancelled",
+          "payload": {
+            "reason": "test"
+          }
+        }
+      ]
+    },
+    {
+      "name": "pending request blocks candidate result",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "result",
+          "payload": {
+            "output": {}
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "artifact bytes must match proposal",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "a1",
+            "path": "stage/output.txt",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          }
+        },
+        {
+          "sender": "host",
+          "type": "artifact.committed",
+          "payload": {
+            "requestId": "a1",
+            "artifact": {
+              "artifactId": "artifact-1",
+              "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "bytes": 7,
+              "mediaType": "text/plain"
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "artifact rejection settles request",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "a1",
+            "path": "stage/output.txt",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          }
+        },
+        {
+          "sender": "host",
+          "type": "artifact.rejected",
+          "payload": {
+            "requestId": "a1",
+            "error": {
+              "code": "artifactInvalid",
+              "phase": "artifact",
+              "message": "Changed file"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "result",
+          "payload": {
+            "output": {}
+          }
+        }
+      ]
+    },
+    {
+      "name": "candidate cannot forge committed artifact",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "result",
+          "payload": {
+            "output": {},
+            "artifacts": [
+              {
+                "artifactId": "artifact-1",
+                "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                "bytes": 6,
+                "mediaType": "text/plain"
+              }
+            ]
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unsafe artifact path '../outside.txt'",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "a1",
+            "path": "../outside.txt",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unsafe artifact path '/tmp/out.txt'",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "a1",
+            "path": "/tmp/out.txt",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unsafe artifact path 'C:/out.txt'",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "a1",
+            "path": "C:/out.txt",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unsafe artifact path 'stage\\\\out.txt'",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "a1",
+            "path": "stage\\out.txt",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unsafe artifact path 'stage/out.txt:stream'",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "a1",
+            "path": "stage/out.txt:stream",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unsafe artifact path 'stage/../out.txt'",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "a1",
+            "path": "stage/../out.txt",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unsafe artifact path 'stage/con.txt'",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "a1",
+            "path": "stage/con.txt",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unsafe artifact path 'stage/trailing.'",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "a1",
+            "path": "stage/trailing.",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unsafe artifact path 'stage/out\\x00.txt'",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "artifact.propose",
+          "payload": {
+            "requestId": "a1",
+            "path": "stage/out\u0000.txt",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "bytes": 6,
+            "mediaType": "text/plain"
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "pending request budget",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "read-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalRead"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s0",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s2",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s3",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s4",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s5",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s6",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s7",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s8",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s9",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s10",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s11",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s12",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s13",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s14",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s15",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "overflow",
+            "serviceHandle": "read-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "bootstrap failure before hello",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "error",
+          "payload": {
+            "error": {
+              "code": "workerCrashed",
+              "phase": "runtime",
+              "message": "Worker failed"
+            }
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": []
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "unknown error code",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "error",
+          "payload": {
+            "error": {
+              "code": "invented",
+              "phase": "runtime",
+              "message": "bad"
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "error preserves unknown effect",
+      "steps": [
+        {
+          "sender": "worker",
+          "type": "hello",
+          "payload": {
+            "moduleId": "example.echo",
+            "moduleVersion": "1.0.0",
+            "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "runtime": {
+              "kind": "node",
+              "version": "26.13.0",
+              "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "operations": [
+              "echo"
+            ],
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ],
+            "requiredFeatures": []
+          }
+        },
+        {
+          "sender": "host",
+          "type": "ready",
+          "payload": {
+            "features": [
+              "services/1",
+              "artifacts/1",
+              "effects/1"
+            ]
+          }
+        },
+        {
+          "sender": "host",
+          "type": "invoke",
+          "payload": {
+            "operation": "echo",
+            "input": {
+              "text": "中文",
+              "sourceId": "9223372036854775807"
+            },
+            "services": [
+              {
+                "serviceHandle": "write-1",
+                "interface": "test.normalize/v1",
+                "operation": "normalize",
+                "effect": "externalWrite"
+              }
+            ]
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "service.request",
+          "payload": {
+            "requestId": "s1",
+            "serviceHandle": "write-1",
+            "input": {
+              "sourceId": "9223372036854775807"
+            },
+            "effectId": "effect-1"
+          }
+        },
+        {
+          "sender": "worker",
+          "type": "error",
+          "payload": {
+            "error": {
+              "code": "deadlineExceeded",
+              "phase": "invoke",
+              "message": "Deadline exceeded"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "inbound sequence mismatch",
+      "steps": [
+        {
+          "inject": {
+            "receiver": "host",
+            "message": {
+              "runId": "run-1",
+              "invocationId": "inv-1",
+              "attemptId": "attempt-1",
+              "protocol": "xhy-bus/1",
+              "sequence": 99,
+              "type": "hello",
+              "payload": {
+                "moduleId": "example.echo",
+                "moduleVersion": "1.0.0",
+                "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "runtime": {
+                  "kind": "node",
+                  "version": "26.13.0",
+                  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                },
+                "operations": [
+                  "echo"
+                ],
+                "features": []
+              }
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "inbound attemptId mismatch",
+      "steps": [
+        {
+          "inject": {
+            "receiver": "host",
+            "message": {
+              "runId": "run-1",
+              "invocationId": "inv-1",
+              "attemptId": "old-attempt",
+              "protocol": "xhy-bus/1",
+              "sequence": 1,
+              "type": "hello",
+              "payload": {
+                "moduleId": "example.echo",
+                "moduleVersion": "1.0.0",
+                "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "runtime": {
+                  "kind": "node",
+                  "version": "26.13.0",
+                  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                },
+                "operations": [
+                  "echo"
+                ],
+                "features": []
+              }
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "inbound runId mismatch",
+      "steps": [
+        {
+          "inject": {
+            "receiver": "host",
+            "message": {
+              "runId": "foreign-run",
+              "invocationId": "inv-1",
+              "attemptId": "attempt-1",
+              "protocol": "xhy-bus/1",
+              "sequence": 1,
+              "type": "hello",
+              "payload": {
+                "moduleId": "example.echo",
+                "moduleVersion": "1.0.0",
+                "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "runtime": {
+                  "kind": "node",
+                  "version": "26.13.0",
+                  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                },
+                "operations": [
+                  "echo"
+                ],
+                "features": []
+              }
+            }
+          },
+          "reject": "protocolViolation"
+        }
+      ]
+    },
+    {
+      "name": "inbound protocol mismatch",
+      "steps": [
+        {
+          "inject": {
+            "receiver": "host",
+            "message": {
+              "runId": "run-1",
+              "invocationId": "inv-1",
+              "attemptId": "attempt-1",
+              "protocol": "xhy-bus/9",
+              "sequence": 1,
+              "type": "hello",
+              "payload": {
+                "moduleId": "example.echo",
+                "moduleVersion": "1.0.0",
+                "packageDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "runtime": {
+                  "kind": "node",
+                  "version": "26.13.0",
+                  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                },
+                "operations": [
+                  "echo"
+                ],
+                "features": []
+              }
+            }
+          },
+          "reject": "protocolMismatch"
+        }
+      ]
+    }
+  ]
+}

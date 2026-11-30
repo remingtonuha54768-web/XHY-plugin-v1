@@ -1,0 +1,637 @@
+{
+  "schemaVersion": 1,
+  "domains": [
+    {
+      "id": "legacy-cli",
+      "prefixes": [
+        "@root"
+      ],
+      "dependsOn": [
+        "core",
+        "reusable-domain",
+        "article-convert"
+      ],
+      "workflows": [
+        "session",
+        "generic-request",
+        "person",
+        "album",
+        "member",
+        "field-pool",
+        "website-ssl",
+        "mms"
+      ],
+      "tests": [
+        "npm test"
+      ]
+    },
+    {
+      "id": "core",
+      "prefixes": [
+        "packages/core/",
+        "contracts/"
+      ],
+      "dependsOn": [
+        "legacy-cli",
+        "distribution"
+      ],
+      "workflows": [],
+      "tests": [
+        "npm test"
+      ]
+    },
+    {
+      "id": "reusable-domain",
+      "prefixes": [
+        "packages/domain/"
+      ],
+      "dependsOn": [
+        "core",
+        "legacy-cli",
+        "distribution"
+      ],
+      "workflows": [
+        "person.list",
+        "album.create",
+        "member.fields.update",
+        "article.migrate",
+        "site.build"
+      ],
+      "tests": [
+        "npm test"
+      ]
+    },
+    {
+      "id": "declare",
+      "prefixes": [
+        "declare/"
+      ],
+      "dependsOn": [],
+      "workflows": [
+        "project",
+        "workflow",
+        "mms-test",
+        "export"
+      ],
+      "tests": [
+        "npm --prefix declare test"
+      ]
+    },
+    {
+      "id": "offer-import",
+      "prefixes": [
+        "offer-import/"
+      ],
+      "dependsOn": [],
+      "workflows": [
+        "import",
+        "link",
+        "reconcile"
+      ],
+      "tests": [
+        "node --test offer-import/tests/*.test.cjs"
+      ]
+    },
+    {
+      "id": "cert-image-update",
+      "prefixes": [
+        "cert-image-update/"
+      ],
+      "dependsOn": [],
+      "workflows": [
+        "certificate-image",
+        "certificate-photo",
+        "person-photo"
+      ],
+      "tests": [
+        "node --test cert-image-update/tests/*.test.cjs"
+      ]
+    },
+    {
+      "id": "distribution",
+      "prefixes": [
+        "scripts/",
+        "distribution/",
+        "packaging/"
+      ],
+      "dependsOn": [
+        "legacy-cli",
+        "core",
+        "reusable-domain",
+        "declare",
+        "offer-import",
+        "cert-image-update",
+        "wechat-article",
+        "framework",
+        "article-convert"
+      ],
+      "workflows": [
+        "build",
+        "install",
+        "recovery",
+        "cleanup"
+      ],
+      "tests": [
+        "npm test"
+      ]
+    },
+    {
+      "id": "skills",
+      "prefixes": [
+        "skills/",
+        "agents/"
+      ],
+      "dependsOn": [
+        "distribution"
+      ],
+      "workflows": [
+        "association-session",
+        "association-person",
+        "interface-maintenance",
+        "unified-skill",
+        "association-article"
+      ],
+      "tests": [
+        "node --test tests/skills.test.cjs"
+      ]
+    },
+    {
+      "id": "verification",
+      "prefixes": [
+        "tests/",
+        "test-fixtures/",
+        "docs/",
+        "examples/"
+      ],
+      "dependsOn": [
+        "distribution",
+        "skills"
+      ],
+      "workflows": [],
+      "tests": [
+        "npm test",
+        "npm run test:framework:host -- --baseline <verified-evidence> --out <new-outputs-directory>",
+        "npm run test:framework:host-expiry -- --baseline <verified-evidence> --out <new-outputs-directory>"
+      ]
+    },
+    {
+      "id": "wechat-article",
+      "prefixes": [
+        "wechat-article/"
+      ],
+      "dependsOn": [
+        "reusable-domain"
+      ],
+      "workflows": [
+        "wechat.crawl",
+        "wechat.media",
+        "wechat.export",
+        "wechat.open-publish"
+      ],
+      "tests": [
+        "npm run test:wechat"
+      ]
+    },
+    {
+      "id": "framework",
+      "prefixes": [
+        "framework/"
+      ],
+      "dependsOn": [],
+      "workflows": [
+        "plugin.compose",
+        "module.inspect",
+        "profile.explain",
+        "protocol.contract"
+      ],
+      "tests": [
+        "npm --prefix framework test"
+      ]
+    },
+    {
+      "id": "article-convert",
+      "prefixes": [
+        "article-convert/"
+      ],
+      "dependsOn": [
+        "framework",
+        "wechat-article"
+      ],
+      "workflows": [
+        "article.input-export"
+      ],
+      "tests": [
+        "node --test tests/article-convert.test.cjs",
+        "npm run test:article-module -- --baseline <verified-release.json> --out <new-output-directory>",
+        "npm run test:article-cli -- --baseline <verified-framework.json> --module-evidence <verified-module.json> --out <new-output-directory>",
+        "npm run test:article-skill -- --baseline <framework.json> --module-evidence <module.json> --supplement <cross-stage.json> --volume <volume.json> --out <new-directory>"
+      ]
+    },
+    {
+      "id": "plugin-activity",
+      "prefixes": [
+        "plugins/activity/"
+      ],
+      "dependsOn": [
+        "framework",
+        "legacy-cli",
+        "reusable-domain"
+      ],
+      "workflows": [
+        "activity.checkin.update",
+        "activity.checkin.batch.update",
+        "activity.create",
+        "activity.detail.inspect",
+        "activity.list",
+        "activity.participants.list",
+        "activity.registrations.order.inspect",
+        "activity.fees.stats.inspect",
+        "activity.fees.items.list",
+        "activity.print.settings.inspect",
+        "activity.print.settings.card-inspect",
+        "activity.print.settings.update",
+        "activity.print.settings.card-update",
+        "activity.registrations.agendas.update",
+        "activity.registrations.answers.inspect",
+        "activity.registrations.experts.answers.inspect",
+        "activity.registrations.answers.text.update",
+        "activity.registrations.config.inspect",
+        "activity.agendas.list",
+        "activity.checkin.records.list",
+        "activity.registrations.logs.list",
+        "activity.registrations.experts.list",
+        "activity.registrations.pass-card.inspect",
+        "activity.registrations.pass-card.update",
+        "activity.registrations.print.fields.list",
+        "activity.registrations.print.info.inspect",
+        "activity.resources.list",
+        "activity.registrations.resources.inspect",
+        "activity.resources.detail",
+        "activity.resources.tables.list",
+        "activity.resources.table.users.list",
+        "activity.resources.customers.list",
+        "activity.resources.table.capacity.update",
+        "activity.resources.table.name.update",
+        "activity.resources.unallocated-seat.update",
+        "activity.resources.display.update",
+        "activity.resources.group-visibility.update",
+        "activity.resources.name.update",
+        "activity.resources.associations.update",
+        "activity.resources.location.update",
+        "activity.resources.table.order.update",
+        "activity.registrations.note.update",
+        "activity.registrations.note.batch.update",
+        "activity.registrations.reminder.update",
+        "activity.registrations.review.list",
+        "activity.registrations.review.detail",
+        "activity.registrations.review.audit.preview",
+        "activity.tags.list",
+        "activity.registrations.tags.add",
+        "activity.registrations.tags.remove",
+        "activity.registrations.export",
+        "activity.remove",
+        "activity.stats.inspect",
+        "activity.update"
+      ],
+      "tests": [
+        "node plugins/activity/module/selftest.mjs"
+      ]
+    },
+    {
+      "id": "plugin-album",
+      "prefixes": [
+        "plugins/album/"
+      ],
+      "dependsOn": [
+        "framework",
+        "legacy-cli",
+        "reusable-domain"
+      ],
+      "workflows": [
+        "album.detail",
+        "album.list",
+        "album.publish",
+        "album.unpublish",
+        "album.create"
+      ],
+      "tests": [
+        "node plugins/album/module/selftest.mjs"
+      ]
+    },
+    {
+      "id": "plugin-article",
+      "prefixes": [
+        "plugins/article/"
+      ],
+      "dependsOn": [
+        "framework",
+        "legacy-cli",
+        "reusable-domain"
+      ],
+      "workflows": [
+        "article.body.edit",
+        "article.body.upload",
+        "article.categories",
+        "article.category.create",
+        "article.category.online",
+        "article.category.remove",
+        "article.category.settings",
+        "article.category.sort",
+        "article.category.update",
+        "article.copy",
+        "article.delete",
+        "article.detail",
+        "article.draft.create",
+        "article.drafts.create",
+        "article.edit",
+        "article.list",
+        "article.news.export",
+        "article.publish",
+        "article.schedules.cancel",
+        "article.schedules.create",
+        "article.migrate"
+      ],
+      "tests": [
+        "node plugins/article/module/selftest.mjs"
+      ]
+    },
+    {
+      "id": "plugin-cert",
+      "prefixes": [
+        "plugins/cert/"
+      ],
+      "dependsOn": [
+        "framework",
+        "legacy-cli",
+        "reusable-domain"
+      ],
+      "workflows": [
+        "cert.records.detail",
+        "cert.records.image.clear",
+        "cert.images.preview",
+        "cert.images.update",
+        "cert.records.field.update",
+        "cert.records.status.update",
+        "cert.records.list",
+        "cert.records.batch.delete",
+        "cert.records.batch.online",
+        "cert.template.create",
+        "cert.template.default",
+        "cert.templates.detail",
+        "cert.template.field.remove",
+        "cert.template.field.required",
+        "cert.template.field.save",
+        "cert.template.field.update",
+        "cert.template.fields.inspect",
+        "cert.template.page.add",
+        "cert.template.page.remove",
+        "cert.template.page.update",
+        "cert.template.remove",
+        "cert.template.update",
+        "cert.templates.list"
+      ],
+      "tests": [
+        "node plugins/cert/module/selftest.mjs"
+      ]
+    },
+    {
+      "id": "plugin-invoice",
+      "prefixes": [
+        "plugins/invoice/"
+      ],
+      "dependsOn": [
+        "framework",
+        "legacy-cli",
+        "reusable-domain"
+      ],
+      "workflows": [
+        "invoice.detail.inspect",
+        "invoice.orders.list",
+        "invoice.orders.export",
+        "invoice.orders.mark-invoiced.preview",
+        "invoice.orders.mark-invoiced"
+      ],
+      "tests": [
+        "node plugins/invoice/module/selftest.mjs",
+        "node --test tests/invoice-native.test.cjs tests/invoice-mark-invoiced.test.cjs"
+      ]
+    },
+    {
+      "id": "plugin-journal",
+      "prefixes": [
+        "plugins/journal/"
+      ],
+      "dependsOn": [
+        "framework",
+        "legacy-cli",
+        "reusable-domain"
+      ],
+      "workflows": [
+        "journal.categories",
+        "journal.delete",
+        "journal.edit",
+        "journal.list",
+        "journal.publish"
+      ],
+      "tests": [
+        "node plugins/journal/module/selftest.mjs"
+      ]
+    },
+    {
+      "id": "plugin-member",
+      "prefixes": [
+        "plugins/member/"
+      ],
+      "dependsOn": [
+        "framework",
+        "legacy-cli",
+        "reusable-domain"
+      ],
+      "workflows": [
+        "member.applications.list",
+        "member.applications.detail",
+        "member.applications.audit",
+        "member.batch.allocate-admin",
+        "member.batch.depart",
+        "member.batch.expire",
+        "member.batch.member-no",
+        "member.batch.payed-to",
+        "member.create",
+        "member.depart",
+        "member.export",
+        "member.fees.import",
+        "member.fees.inspect",
+        "member.fields.list",
+        "member.fields.update",
+        "member.follows.create",
+        "member.follows.delete",
+        "member.follows.types.list",
+        "member.follows.update",
+        "member.follows.list",
+        "member.import",
+        "member.inspect",
+        "member.list",
+        "member.offers.batch.depart",
+        "member.offers.delete",
+        "member.offers.depart",
+        "member.offers.detail",
+        "member.offers.quick.create",
+        "member.offers.transfer",
+        "member.offers.list",
+        "member.regions.list",
+        "member.tags.list",
+        "member.tags.update"
+      ],
+      "tests": [
+        "node plugins/member/module/selftest.mjs"
+      ]
+    },
+    {
+      "id": "plugin-person",
+      "prefixes": [
+        "plugins/person/"
+      ],
+      "dependsOn": [
+        "framework",
+        "legacy-cli",
+        "reusable-domain"
+      ],
+      "workflows": [
+        "person.detail",
+        "person.fields.list",
+        "person.list"
+      ],
+      "tests": [
+        "node plugins/person/module/selftest.mjs"
+      ]
+    },
+    {
+      "id": "plugin-questionnaire",
+      "prefixes": [
+        "plugins/questionnaire/"
+      ],
+      "dependsOn": [
+        "framework",
+        "legacy-cli",
+        "reusable-domain"
+      ],
+      "workflows": [
+        "questionnaire.answers.export",
+        "questionnaire.copy",
+        "questionnaire.create",
+        "questionnaire.delete",
+        "questionnaire.detail",
+        "questionnaire.field.required",
+        "questionnaire.field.sort",
+        "questionnaire.answers.list",
+        "questionnaire.answers.stats",
+        "questionnaire.field.save",
+        "questionnaire.list",
+        "questionnaire.publish",
+        "questionnaire.questions.inspect",
+        "questionnaire.update"
+      ],
+      "tests": [
+        "node plugins/questionnaire/module/selftest.mjs"
+      ]
+    },
+    {
+      "id": "plugin-site",
+      "prefixes": [
+        "plugins/site/"
+      ],
+      "dependsOn": [
+        "framework",
+        "legacy-cli",
+        "reusable-domain"
+      ],
+      "workflows": [
+        "site.footer.bgcolor",
+        "site.footer.contact",
+        "site.footer.contact-info",
+        "site.footer.inspect",
+        "site.footer.meta",
+        "site.footer.qr",
+        "site.footer.qr-images",
+        "site.footer.update",
+        "site.global.inspect",
+        "site.global.update",
+        "site.head.bgcolor",
+        "site.head.display",
+        "site.head.logo",
+        "site.head.nav",
+        "site.head.style",
+        "site.head.update",
+        "site.inspect",
+        "site.module.create",
+        "site.module.online",
+        "site.module.remove",
+        "site.module.settings",
+        "site.module.update",
+        "site.nav.update",
+        "site.build"
+      ],
+      "tests": [
+        "node plugins/site/module/selftest.mjs"
+      ]
+    },
+    {
+      "id": "plugin-verified-read",
+      "prefixes": [
+        "plugins/verified-read/"
+      ],
+      "dependsOn": [
+        "framework",
+        "core"
+      ],
+      "workflows": [
+        "verified-read.query"
+      ],
+      "tests": [
+        "node --test tests/verified-read.test.cjs",
+        "npm run catalog:check"
+      ]
+    },
+    {
+      "id": "dsh-plugin",
+      "prefixes": [
+        "dsh-plugin/"
+      ],
+      "dependsOn": [
+        "framework",
+        "core",
+        "plugin-verified-read"
+      ],
+      "workflows": [
+        "dsh.tools",
+        "dsh.task-console",
+        "dsh.api-search",
+        "dsh.verified-read",
+        "dsh.batch-read",
+        "dsh.bundle"
+      ],
+      "tests": [
+        "npm run test:dsh-plugin"
+      ]
+    }
+  ],
+  "exclusions": [
+    ".git",
+    "node_modules",
+    "outputs",
+    "xhy-admin-bk",
+    ".private",
+    ".codex",
+    ".agents",
+    ".venv",
+    "__pycache__",
+    ".pytest_cache"
+  ],
+  "dynamicRequests": "Generic request parameters and external consumers are runtime inputs, not statically registered endpoint contracts. Domain-level impact is conservative.",
+  "pathExclusions": [
+    "framework/dist",
+    "COPY-MANIFEST.md",
+    "docs/未收录能力扩展与逃生舱实现文档.md",
+    "docs/未收录能力扩展与逃生舱设计方案.md"
+  ]
+}
